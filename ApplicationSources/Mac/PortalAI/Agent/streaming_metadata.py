@@ -67,14 +67,21 @@ def inspect(path):
 def summarize(path):
     from native_streaming import model_files
     values=[inspect(p) for p in model_files(path)]
-    architectures={v['metadata'].get('general.architecture') for v in values}
-    if len(architectures)!=1 or None in architectures:raise ValueError('GGUF shards disagree on architecture')
+    # GGUF split writers normally retain full model metadata only in shard 0.
+    # Later shards carry split identity and tensor descriptors, not architecture.
+    architecture=values[0]['metadata'].get('general.architecture')
+    if not isinstance(architecture,str) or not architecture:raise ValueError('First GGUF shard has no architecture')
+    for index,value in enumerate(values):
+        metadata=value['metadata']
+        if metadata.get('general.architecture',architecture)!=architecture:raise ValueError('GGUF shards disagree on architecture')
+        if len(values)>1 and (metadata.get('split.no')!=index or metadata.get('split.count')!=len(values)):
+            raise ValueError('GGUF shard identity does not match the complete split set')
     layers={}
     for value in values:
         for row in value['tensors']:
             match=re.match(r'(blk\.\d+)\.ffn_(?:up|down|gate|gate_up)_exps(?:\.|$)',row['name'])
             if match:layers[match[1]]=layers.get(match[1],0)+row['bytes']
-    return {'architecture':architectures.pop(),'metadata':values[0]['metadata'],
+    return {'architecture':architecture,'metadata':values[0]['metadata'],
             **{key:sum(v[key] for v in values) for key in ('file_bytes','expert_bytes','non_expert_bytes')},
             'largest_expert_layer_bytes':max(layers.values(),default=0),
             'largest_expert_tensor_bytes':max(v['largest_expert_tensor_bytes'] for v in values)}

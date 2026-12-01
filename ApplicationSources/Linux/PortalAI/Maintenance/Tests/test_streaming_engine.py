@@ -82,4 +82,10 @@ class StreamingAdmission(unittest.TestCase):
         self.assertIn('--cpu-moe',result);self.assertIn('--moe-cache-mib',result)
         self.assertEqual(result[result.index('--moe-cache-cpu-share')+1],'0')
 
+    def test_invalid_metadata_becomes_an_explained_rejection(self):
+        with patch.object(engine,'runtime',return_value=(ROOT/'engine',{'architectures':['test']})),patch.object(engine,'metadata',side_effect=ValueError('invalid split identity')):
+            result=engine.placement(ROOT,{'layers':40,'path':'model.gguf'},95*G,4*G,{'ram_available_bytes':28*G},{'backend':'cuda','gpu':{'free_bytes':24*G}},'auto')
+        self.assertFalse(result['allowed'])
+        self.assertIn('invalid split identity',result['reason'])
+
 if __name__=='__main__':unittest.main()

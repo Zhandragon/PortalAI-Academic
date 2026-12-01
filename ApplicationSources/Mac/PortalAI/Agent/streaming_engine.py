@@ -78,7 +78,9 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     if mode=='resident':return normal
     gpu=backend.get('gpu')
     if not gpu or backend['backend']=='cpu':return normal
-    details=metadata(Path(root)/model['path'])
+    try:details=metadata(Path(root)/model['path'])
+    except (OSError,ValueError,RuntimeError) as exc:
+        return {'allowed':False,'reason':'Cannot inspect the complete model for expert streaming: '+str(exc)}
     if details['architecture'] not in record['architectures']:
         return unavailable('Expert streaming has not been validated for this model architecture.')
     dense=details['non_expert_bytes'];experts=details['expert_bytes']

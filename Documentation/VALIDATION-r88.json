@@ -16,22 +16,24 @@
   },
   "focused_application_tests": {
     "Full_Windows": {
-      "tests": 188,
-      "skipped": 1,
-      "passed": true
+      "tests": 195,
+      "passed": true,
+      "skipped": 1
     },
     "Academic_Windows": {
-      "tests": 175,
-      "skipped": 1,
-      "passed": true
+      "tests": 182,
+      "passed": true,
+      "skipped": 1
     },
     "Linux_policy_on_Windows": {
-      "tests": 81,
-      "passed": true
+      "tests": 88,
+      "passed": true,
+      "skipped": 0
     },
     "Mac_policy_on_Windows": {
-      "tests": 81,
-      "passed": true
+      "tests": 88,
+      "passed": true,
+      "skipped": 0
     }
   },
   "installer_regression_tests": {
@@ -176,8 +178,8 @@
       "edition": "Full",
       "trial": false,
       "archive": "PortalAI-Full-Windows-Installer-2026.12.01-Desktop-r88.zip",
-      "sha256": "dfbd208bf3245fdbd6c8bad42e6b9654c0b4b89b9dd1a4b889555f335d07b09a",
-      "payload_files": 14754,
+      "sha256": "1b84f1258a7210b6f84423aa5bec80324cf4b951d1c0fdddf3dc1fa7b1857323",
+      "payload_files": 14755,
       "changed_source_files": [
         "Agent/chat_model_switch.py",
         "Agent/chat_selection.py",
@@ -205,6 +207,7 @@
         "Maintenance/Tests/test_startup_settings.py",
         "Maintenance/Tests/test_streaming_download.py",
         "Maintenance/Tests/test_streaming_engine.py",
+        "Maintenance/Tests/test_streaming_metadata.py",
         "Maintenance/Tests/test_vulkan_hardware.py",
         "Tools/install_native_streaming.py",
         "Tools/smoke_chat_handoff.py",
@@ -223,8 +226,8 @@
       "edition": "Full",
       "platform": "Linux",
       "archive": "PortalAI-Full-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
-      "sha256": "9952bf667fc1c035f322dc3a736e03c0446cef0cb6c7f1349ea0fb98d687be5f",
-      "bytes": 532284726,
+      "sha256": "6eb0c3947a93531b0fc0b1b849a896d3fdd7727590866d7991c9216999191483",
+      "bytes": 532285993,
       "previous_sha256": "8bcb476e31ca993fbda374d32a7411fb5a9d41db28996e95b6d5ae06db17a8ba",
       "changed_members": [
         "PortalAI/Agent/chat_model_switch.py",
@@ -241,6 +244,7 @@
         "PortalAI/Maintenance/Tests/test_runtime_policy.py",
         "PortalAI/ControlCenter/release_version.py",
         "PortalAI/Tools/choose_optional_models.py",
+        "PortalAI/Maintenance/Tests/test_streaming_metadata.py",
         "PortalAI/Agent/metal_hardware.py",
         "PortalAI/Agent/native_streaming.py",
         "PortalAI/Agent/streaming_downloads.json",
@@ -249,20 +253,20 @@
         "PortalAI/Agent/streaming_models.json",
         "PortalAI/Agent/streaming_runtimes.json",
         "PortalAI/Agent/vulkan_hardware.py",
+        "PortalAI/ControlCenter/app_tour.py",
+        "PortalAI/ControlCenter/performance_guidance.py",
         "PortalAI/Documentation/Native_Streaming_r88.txt",
+        "PortalAI/Documentation/Onboarding_r76.txt",
+        "PortalAI/Documentation/Performance_Coding.md",
         "PortalAI/Maintenance/Tests/test_metal_memory.py",
         "PortalAI/Maintenance/Tests/test_native_streaming.py",
+        "PortalAI/Maintenance/Tests/test_performance_guidance.py",
         "PortalAI/Maintenance/Tests/test_streaming_download.py",
         "PortalAI/Maintenance/Tests/test_streaming_engine.py",
         "PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
-        "PortalAI/Tools/install_native_streaming.py",
-        "PortalAI/ControlCenter/app_tour.py",
-        "PortalAI/ControlCenter/performance_guidance.py",
-        "PortalAI/Documentation/Onboarding_r76.txt",
-        "PortalAI/Documentation/Performance_Coding.md",
-        "PortalAI/Maintenance/Tests/test_performance_guidance.py"
+        "PortalAI/Tools/install_native_streaming.py"
       ],
-      "payload_members": 4674,
+      "payload_members": 4675,
       "dependency_pins_unchanged": true,
       "unmodified_payload_members_verified": true,
       "native_recipient_execution": false
@@ -272,8 +276,8 @@
       "edition": "Full",
       "platform": "Mac",
       "archive": "PortalAI-Full-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
-      "sha256": "a13fa18f6e2d2732ce2d6bbb6787867d36303d433c131fd585bfd97f3433f28f",
-      "bytes": 589071403,
+      "sha256": "3edb64bf5092912a0e234fa2c0ee486fd372830d8b52465e07c5632eb8ea6686",
+      "bytes": 589072635,
       "previous_sha256": "fe74cfa40b0a39b36ec3c26034f899a68643cf9981bcfc06a497dcfd67d4d0d1",
       "changed_members": [
         "PortalAI/Agent/chat_model_switch.py",
@@ -290,6 +294,8 @@
         "PortalAI/Maintenance/Tests/test_runtime_policy.py",
         "PortalAI/ControlCenter/release_version.py",
         "PortalAI/Tools/choose_optional_models.py",
+        "PortalAI/Maintenance/Tests/test_streaming_metadata.py",
+        "PortalAI/Agent/metal_hardware.py",
         "PortalAI/Agent/native_streaming.py",
         "PortalAI/Agent/streaming_downloads.json",
         "PortalAI/Agent/streaming_engine.py",
@@ -297,21 +303,20 @@
         "PortalAI/Agent/streaming_models.json",
         "PortalAI/Agent/streaming_runtimes.json",
         "PortalAI/Agent/vulkan_hardware.py",
+        "PortalAI/ControlCenter/app_tour.py",
+        "PortalAI/ControlCenter/performance_guidance.py",
         "PortalAI/Documentation/Native_Streaming_r88.txt",
+        "PortalAI/Documentation/Onboarding_r76.txt",
+        "PortalAI/Documentation/Performance_Coding.md",
         "PortalAI/Maintenance/Tests/test_metal_memory.py",
         "PortalAI/Maintenance/Tests/test_native_streaming.py",
+        "PortalAI/Maintenance/Tests/test_performance_guidance.py",
         "PortalAI/Maintenance/Tests/test_streaming_download.py",
         "PortalAI/Maintenance/Tests/test_streaming_engine.py",
         "PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
-        "PortalAI/Tools/install_native_streaming.py",
-        "PortalAI/Agent/metal_hardware.py",
-        "PortalAI/ControlCenter/app_tour.py",
-        "PortalAI/ControlCenter/performance_guidance.py",
-        "PortalAI/Documentation/Onboarding_r76.txt",
-        "PortalAI/Documentation/Performance_Coding.md",
-        "PortalAI/Maintenance/Tests/test_performance_guidance.py"
+        "PortalAI/Tools/install_native_streaming.py"
       ],
-      "payload_members": 2327,
+      "payload_members": 2328,
       "dependency_pins_unchanged": true,
       "unmodified_payload_members_verified": true,
       "native_recipient_execution": false
@@ -321,8 +326,8 @@
       "edition": "Academic",
       "trial": false,
       "archive": "PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip",
-      "sha256": "8957119a0bc717c0a50c7d49da990747f4a5ec543c83967feab4b01e34d6769e",
-      "payload_files": 14741,
+      "sha256": "339d116e88d67e71d67b8f1dd8aacd57bf6231e300bfab2683e9bb08d58b7eca",
+      "payload_files": 14742,
       "changed_source_files": [
         "Agent/chat_model_switch.py",
         "Agent/chat_selection.py",
@@ -351,6 +356,7 @@
         "Maintenance/Tests/test_startup_settings.py",
         "Maintenance/Tests/test_streaming_download.py",
         "Maintenance/Tests/test_streaming_engine.py",
+        "Maintenance/Tests/test_streaming_metadata.py",
         "Maintenance/Tests/test_vulkan_hardware.py",
         "Tools/install_native_streaming.py",
         "Tools/smoke_chat_handoff.py"
@@ -368,8 +374,8 @@
       "edition": "Academic",
       "platform": "Linux",
       "archive": "PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
-      "sha256": "b401cefabb7b3db29c116617a279990b68ea09d1e620d934ccc5b897d5d75d73",
-      "bytes": 532297182,
+      "sha256": "406bae2cce8ea0ded21610c04c49108d3cee9744e8bfce6ff59fbfa6b4dd7dfb",
+      "bytes": 532298078,
       "previous_sha256": "fcfc9f3a3deaf1f89d5f71ff4387b1984d3872782f7c71f3858c86abb45795a4",
       "changed_members": [
         "PortalAI/Agent/chat_model_switch.py",
@@ -386,6 +392,7 @@
         "PortalAI/Maintenance/Tests/test_runtime_policy.py",
         "PortalAI/ControlCenter/release_version.py",
         "PortalAI/Tools/choose_optional_models.py",
+        "PortalAI/Maintenance/Tests/test_streaming_metadata.py",
         "PortalAI/Agent/metal_hardware.py",
         "PortalAI/Agent/native_streaming.py",
         "PortalAI/Agent/streaming_downloads.json",
@@ -394,20 +401,20 @@
         "PortalAI/Agent/streaming_models.json",
         "PortalAI/Agent/streaming_runtimes.json",
         "PortalAI/Agent/vulkan_hardware.py",
+        "PortalAI/ControlCenter/app_tour.py",
+        "PortalAI/ControlCenter/performance_guidance.py",
         "PortalAI/Documentation/Native_Streaming_r88.txt",
+        "PortalAI/Documentation/Onboarding_r76.txt",
+        "PortalAI/Documentation/Performance_Coding.md",
         "PortalAI/Maintenance/Tests/test_metal_memory.py",
         "PortalAI/Maintenance/Tests/test_native_streaming.py",
+        "PortalAI/Maintenance/Tests/test_performance_guidance.py",
         "PortalAI/Maintenance/Tests/test_streaming_download.py",
         "PortalAI/Maintenance/Tests/test_streaming_engine.py",
         "PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
-        "PortalAI/Tools/install_native_streaming.py",
-        "PortalAI/ControlCenter/app_tour.py",
-        "PortalAI/ControlCenter/performance_guidance.py",
-        "PortalAI/Documentation/Onboarding_r76.txt",
-        "PortalAI/Documentation/Performance_Coding.md",
-        "PortalAI/Maintenance/Tests/test_performance_guidance.py"
+        "PortalAI/Tools/install_native_streaming.py"
       ],
-      "payload_members": 4664,
+      "payload_members": 4665,
       "dependency_pins_unchanged": true,
       "unmodified_payload_members_verified": true,
       "native_recipient_execution": false
@@ -417,8 +424,8 @@
       "edition": "Academic",
       "platform": "Mac",
       "archive": "PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
-      "sha256": "30875671991e3fb3d08e38398726fea1daf5134aa17db37fee77d50895c13981",
-      "bytes": 589065956,
+      "sha256": "02bf3a028ea8eb9314c5690c7961a84ad767a1237fd67a75c5b13ca2984e4f3b",
+      "bytes": 589067228,
       "previous_sha256": "1ab145d3c038a5b411a731a421978fbe7fd7e755af9b14cc5c1245a6322f4065",
       "changed_members": [
         "PortalAI/Agent/chat_model_switch.py",
@@ -435,6 +442,7 @@
         "PortalAI/Maintenance/Tests/test_runtime_policy.py",
         "PortalAI/ControlCenter/release_version.py",
         "PortalAI/Tools/choose_optional_models.py",
+        "PortalAI/Maintenance/Tests/test_streaming_metadata.py",
         "PortalAI/Agent/metal_hardware.py",
         "PortalAI/Agent/native_streaming.py",
         "PortalAI/Agent/streaming_downloads.json",
@@ -443,20 +451,20 @@
         "PortalAI/Agent/streaming_models.json",
         "PortalAI/Agent/streaming_runtimes.json",
         "PortalAI/Agent/vulkan_hardware.py",
+        "PortalAI/ControlCenter/app_tour.py",
+        "PortalAI/ControlCenter/performance_guidance.py",
         "PortalAI/Documentation/Native_Streaming_r88.txt",
+        "PortalAI/Documentation/Onboarding_r76.txt",
+        "PortalAI/Documentation/Performance_Coding.md",
         "PortalAI/Maintenance/Tests/test_metal_memory.py",
         "PortalAI/Maintenance/Tests/test_native_streaming.py",
+        "PortalAI/Maintenance/Tests/test_performance_guidance.py",
         "PortalAI/Maintenance/Tests/test_streaming_download.py",
         "PortalAI/Maintenance/Tests/test_streaming_engine.py",
         "PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
-        "PortalAI/Tools/install_native_streaming.py",
-        "PortalAI/ControlCenter/app_tour.py",
-        "PortalAI/ControlCenter/performance_guidance.py",
-        "PortalAI/Documentation/Onboarding_r76.txt",
-        "PortalAI/Documentation/Performance_Coding.md",
-        "PortalAI/Maintenance/Tests/test_performance_guidance.py"
+        "PortalAI/Tools/install_native_streaming.py"
       ],
-      "payload_members": 2317,
+      "payload_members": 2318,
       "dependency_pins_unchanged": true,
       "unmodified_payload_members_verified": true,
       "native_recipient_execution": false
@@ -466,8 +474,8 @@
       "edition": "Full",
       "trial": true,
       "archive": "PortalAI-Full-Trial-Windows-Installer-2026.12.01-Desktop-r88.zip",
-      "sha256": "b3491df0386fe1e7089561d1ee08e72d0cceaafa2a42a78c3b93709c7da2ef10",
-      "payload_files": 14757,
+      "sha256": "f45837c4c5135a76a370ca04993273ef6d4bf3cd5ad26cb96a83b1d941ea1088",
+      "payload_files": 14758,
       "changed_source_files": [
         "Agent/chat_model_switch.py",
         "Agent/chat_selection.py",
@@ -504,6 +512,7 @@
         "Maintenance/Tests/test_startup_settings.py",
         "Maintenance/Tests/test_streaming_download.py",
         "Maintenance/Tests/test_streaming_engine.py",
+        "Maintenance/Tests/test_streaming_metadata.py",
         "Maintenance/Tests/test_vulkan_hardware.py",
         "Tools/install_native_streaming.py",
         "Tools/portable_update.py",
@@ -518,5 +527,13 @@
       "minimum_and_full_install_plans_passed": true,
       "recipient_install_tested": false
     }
-  ]
+  ],
+  "split_metadata_acceptance": {
+    "first_shard_model_metadata_only": true,
+    "mismatched_architecture_and_split_identity_rejected": true,
+    "live_E_Qwen_full_residency_admitted": true,
+    "live_E_GLM_full_residency_refused": true,
+    "live_E_GLM_manual_cache_and_warning_admitted": true,
+    "metadata_error_reported_without_GUI_exception": true
+  }
 }
