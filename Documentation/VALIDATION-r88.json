@@ -535,5 +535,91 @@
     "live_E_GLM_full_residency_refused": true,
     "live_E_GLM_manual_cache_and_warning_admitted": true,
     "metadata_error_reported_without_GUI_exception": true
-  }
+  },
+  "storefront_payload_reconstruction": [
+    {
+      "kind": "full",
+      "platform": "Linux",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r88",
+      "packaging_revision": "2026.12.01-PayHip-online18",
+      "verified_payload_members": 4675,
+      "full_baseline_sha256": "6eb0c3947a93531b0fc0b1b849a896d3fdd7727590866d7991c9216999191483",
+      "shared_runtime_sha256": "406bae2cce8ea0ded21610c04c49108d3cee9744e8bfce6ff59fbfa6b4dd7dfb",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "full",
+      "platform": "Mac",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r88",
+      "packaging_revision": "2026.12.01-PayHip-online18",
+      "verified_payload_members": 2328,
+      "full_baseline_sha256": "3edb64bf5092912a0e234fa2c0ee486fd372830d8b52465e07c5632eb8ea6686",
+      "shared_runtime_sha256": "02bf3a028ea8eb9314c5690c7961a84ad767a1237fd67a75c5b13ca2984e4f3b",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "full",
+      "platform": "Windows",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r88",
+      "packaging_revision": "2026.12.01-PayHip-online18",
+      "verified_payload_members": 14755,
+      "full_baseline_sha256": "1b84f1258a7210b6f84423aa5bec80324cf4b951d1c0fdddf3dc1fa7b1857323",
+      "shared_runtime_sha256": "339d116e88d67e71d67b8f1dd8aacd57bf6231e300bfab2683e9bb08d58b7eca",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "trial",
+      "platform": "Linux",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r88",
+      "packaging_revision": "2026.12.01-Trial-online15",
+      "verified_payload_members": 4678,
+      "full_baseline_sha256": "6eb0c3947a93531b0fc0b1b849a896d3fdd7727590866d7991c9216999191483",
+      "shared_runtime_sha256": "406bae2cce8ea0ded21610c04c49108d3cee9744e8bfce6ff59fbfa6b4dd7dfb",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    },
+    {
+      "kind": "trial",
+      "platform": "Mac",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r88",
+      "packaging_revision": "2026.12.01-Trial-online15",
+      "verified_payload_members": 2331,
+      "full_baseline_sha256": "3edb64bf5092912a0e234fa2c0ee486fd372830d8b52465e07c5632eb8ea6686",
+      "shared_runtime_sha256": "02bf3a028ea8eb9314c5690c7961a84ad767a1237fd67a75c5b13ca2984e4f3b",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    },
+    {
+      "kind": "trial",
+      "platform": "Windows",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r88",
+      "packaging_revision": "2026.12.01-Trial-online15",
+      "verified_payload_members": 14758,
+      "full_baseline_sha256": "1b84f1258a7210b6f84423aa5bec80324cf4b951d1c0fdddf3dc1fa7b1857323",
+      "shared_runtime_sha256": "339d116e88d67e71d67b8f1dd8aacd57bf6231e300bfab2683e9bb08d58b7eca",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    }
+  ]
 }
