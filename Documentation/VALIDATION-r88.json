@@ -621,5 +621,13 @@
       "matches_trial_inventory": true,
       "trial_duration_hours": 72
     }
-  ]
+  ],
+  "planner_selected_GLM_cache_acceptance": {
+    "passed": true,
+    "scope": "Production planner command startup and one-token computation; not a throughput or answer-quality benchmark",
+    "cache_mib": 8480,
+    "ready_seconds": 57.67099999999846,
+    "tokens_predicted": 1,
+    "owned_process_stopped": true
+  }
 }
