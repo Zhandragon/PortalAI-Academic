@@ -1,0 +1,294 @@
+{
+  "version": "2026.12.01-Desktop-r89",
+  "host": {
+    "cpu": "Intel i9-12900KF",
+    "ram_gib": 32,
+    "gpu": "NVIDIA RTX 3090",
+    "vram_gib": 24,
+    "os": "Windows x64"
+  },
+  "edition_variants": {
+    "Full": "Lucid merged abliterated UD-Q2_K_XL",
+    "Trial": "same model as Full",
+    "Academic": "standard upstream UD-IQ2_XXS"
+  },
+  "model_selection_evidence": "GLM-VARIANT-SELECTION-r89.json",
+  "quality_benchmark_performed": false,
+  "focused_application_tests": {
+    "Full_Windows": {
+      "tests": 149,
+      "skipped": 3,
+      "passed": true
+    },
+    "Academic_Windows": {
+      "tests": 136,
+      "skipped": 3,
+      "passed": true
+    },
+    "Linux_and_Mac_source_on_Windows": {
+      "edition_platform_runs": 4,
+      "tests_per_run": 45,
+      "skipped_per_run": 1,
+      "passed": true
+    }
+  },
+  "academic_baseline_test_note": "Eight Full-only uncensored-preference assertions fail identically on r88 and r89 Academic. Applicable shared and Academic-specific tests pass.",
+  "installer_regression": [
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_bundle_archive_layout",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_download_bundles",
+      "tests": 17,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_install_destination",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_complete_models",
+      "tests": 13,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_bundled_companions",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_suite_installer",
+      "tests": 26,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_storage_preflight",
+      "tests": 18,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_model_choices",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_custom_models",
+      "tests": 4,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_archive_allowlist",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_installer_progress",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_glm_variant_catalog",
+      "tests": 1,
+      "passed": true
+    }
+  ],
+  "current_installer_copy_tests_passed": true,
+  "independent_native_engine": {
+    "unchanged_since_r88": true,
+    "prior_validation": "VALIDATION-r88.json",
+    "polystrata_dependency": false
+  },
+  "pinned_full_download": {
+    "repo": "mrfakename/GLM-5.3-Flash-abliterated-GGUF",
+    "revision": "b62602be42f9b3a2a7786053f6dc60544c4ee79f",
+    "bytes": 108720071552,
+    "shards": 4,
+    "all_sha256_verified": true
+  },
+  "abliterated_native_acceptance": {
+    "scope": "Production planner startup and eight-token computation on CUDA/Vulkan; not a capability/refusal benchmark",
+    "passed": true,
+    "runs": [
+      {
+        "backend": "cuda",
+        "passed": true,
+        "cache_mib": 6655,
+        "ready_seconds": 63.14100000000326,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1,
+          "prompt_ms": 10201.27,
+          "prompt_per_token_ms": 10201.27,
+          "prompt_per_second": 0.09802701036243526,
+          "predicted_n": 8,
+          "predicted_ms": 17127.475,
+          "predicted_per_token_ms": 2446.782142857143,
+          "predicted_per_second": 0.4087000564881864
+        },
+        "tokens_predicted": 8,
+        "owned_process_stopped": true
+      },
+      {
+        "backend": "vulkan",
+        "passed": true,
+        "cache_mib": 8198,
+        "ready_seconds": 64.3440000000046,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1,
+          "prompt_ms": 10707.502,
+          "prompt_per_token_ms": 10707.502,
+          "prompt_per_second": 0.09339246446089854,
+          "predicted_n": 8,
+          "predicted_ms": 17578.005,
+          "predicted_per_token_ms": 2511.1435714285717,
+          "predicted_per_second": 0.39822494077115117
+        },
+        "tokens_predicted": 8,
+        "owned_process_stopped": true
+      }
+    ]
+  },
+  "installer_builds": [
+    {
+      "version": "2026.12.01-Desktop-r89",
+      "edition": "Academic",
+      "trial": false,
+      "sha256": "14a7c3bb2b811352ee5517930da9a37f4b14953d3aca635c68f9f779c367f989",
+      "payload_files": 14745,
+      "existing_component_pins_unchanged": true,
+      "optional_streaming_added": true,
+      "bundled_new_model_bytes": 0,
+      "native_installer_unchanged": true,
+      "archive_and_payload_verified": true,
+      "minimum_and_full_install_plans_passed": true,
+      "recipient_install_tested": false
+    },
+    {
+      "version": "2026.12.01-Desktop-r89",
+      "edition": "Academic",
+      "platform": "Linux",
+      "sha256": "e55cbd8e708697365e2177898d194277b548ab0c326982eb1fc9a961359d687d",
+      "bytes": 532303628,
+      "previous_sha256": "fcfc9f3a3deaf1f89d5f71ff4387b1984d3872782f7c71f3858c86abb45795a4",
+      "payload_members": 4668,
+      "dependency_pins_unchanged": true,
+      "unmodified_payload_members_verified": true,
+      "native_recipient_execution": false
+    },
+    {
+      "version": "2026.12.01-Desktop-r89",
+      "edition": "Academic",
+      "platform": "Mac",
+      "sha256": "7b9110c05bfb41e928f50de67ae390745309fe483ff518897d4846264ebeb89d",
+      "bytes": 589069217,
+      "previous_sha256": "1ab145d3c038a5b411a731a421978fbe7fd7e755af9b14cc5c1245a6322f4065",
+      "payload_members": 2321,
+      "dependency_pins_unchanged": true,
+      "unmodified_payload_members_verified": true,
+      "native_recipient_execution": false
+    }
+  ],
+  "storefront_reconstruction": [
+    {
+      "kind": "full",
+      "platform": "Linux",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r89",
+      "packaging_revision": "2026.12.01-PayHip-online19",
+      "verified_payload_members": 4678,
+      "full_baseline_sha256": "dbdf818dd8e65258397d98838104747d5444c50519c0cfbefe4b09b3710c09a3",
+      "shared_runtime_sha256": "e55cbd8e708697365e2177898d194277b548ab0c326982eb1fc9a961359d687d",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "full",
+      "platform": "Mac",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r89",
+      "packaging_revision": "2026.12.01-PayHip-online19",
+      "verified_payload_members": 2331,
+      "full_baseline_sha256": "de8afb09826c4ec4ab62a21a06b920f641260dcfc67d6e69120790f33620757e",
+      "shared_runtime_sha256": "7b9110c05bfb41e928f50de67ae390745309fe483ff518897d4846264ebeb89d",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "full",
+      "platform": "Windows",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r89",
+      "packaging_revision": "2026.12.01-PayHip-online19",
+      "verified_payload_members": 14758,
+      "full_baseline_sha256": "2cae3868ab8627aa7ffba52ae55e385a519e61f953da4835518f61e5e81dcc6e",
+      "shared_runtime_sha256": "14a7c3bb2b811352ee5517930da9a37f4b14953d3aca635c68f9f779c367f989",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "trial",
+      "platform": "Linux",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r89",
+      "packaging_revision": "2026.12.01-Trial-online16",
+      "verified_payload_members": 4681,
+      "full_baseline_sha256": "dbdf818dd8e65258397d98838104747d5444c50519c0cfbefe4b09b3710c09a3",
+      "shared_runtime_sha256": "e55cbd8e708697365e2177898d194277b548ab0c326982eb1fc9a961359d687d",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    },
+    {
+      "kind": "trial",
+      "platform": "Mac",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r89",
+      "packaging_revision": "2026.12.01-Trial-online16",
+      "verified_payload_members": 2334,
+      "full_baseline_sha256": "de8afb09826c4ec4ab62a21a06b920f641260dcfc67d6e69120790f33620757e",
+      "shared_runtime_sha256": "7b9110c05bfb41e928f50de67ae390745309fe483ff518897d4846264ebeb89d",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    },
+    {
+      "kind": "trial",
+      "platform": "Windows",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r89",
+      "packaging_revision": "2026.12.01-Trial-online16",
+      "verified_payload_members": 14761,
+      "full_baseline_sha256": "2cae3868ab8627aa7ffba52ae55e385a519e61f953da4835518f61e5e81dcc6e",
+      "shared_runtime_sha256": "14a7c3bb2b811352ee5517930da9a37f4b14953d3aca635c68f9f779c367f989",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    }
+  ],
+  "physical_radeon_linux_gpu_metal_acceptance": false
+}

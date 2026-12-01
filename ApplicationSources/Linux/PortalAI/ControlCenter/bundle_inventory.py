@@ -22,6 +22,12 @@ MODEL_LABELS = {"qwen1.7-abliterated-q8": "Qwen 3 · 1.7B Abliterated · Q8_0 ·
                 "qwen-vl4-abliterated-q4": "Qwen 3 VL · 4B Abliterated · image companion"}
 
 
+MODEL_LABELS.update({
+    'qwen36-moe-q3': 'Qwen 3.6 - 35B-A3B Standard - Q3_K_M',
+    'glm53-flash-iq2xxs': 'GLM 5.3 Flash Standard - IQ2_XXS (experimental)',
+    'glm53-flash-abliterated-q2xl': 'GLM 5.3 Flash Abliterated (Lucid) - Q2_K_XL (experimental)',
+})
+
 def file_state(path):
     """Public inventory is advisory; one unavailable component must not stop login."""
     try:
@@ -43,6 +49,13 @@ def inventory(root, *, policy=None):
         p = portable_path(root, model["path"])
         projector = portable_path(root, model["projector"]) if model.get("projector") else None
         state, size = file_state(p)
+        if state == 'INSTALLED' and p.suffix.lower() == '.gguf':
+            try:
+                from native_streaming import weight_bytes
+                size = weight_bytes(p)
+            except FileNotFoundError:state = 'MISSING'
+            except PermissionError:state = 'INACCESSIBLE'
+            except (OSError,ValueError,RuntimeError):state = 'UNAVAILABLE'
         if state == 'INSTALLED' and projector is not None:
             state, _ = file_state(projector)
         installed = state == 'INSTALLED'

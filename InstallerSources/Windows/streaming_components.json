@@ -322,7 +322,7 @@
     },
     {
       "id": "glm53-flash-iq2xxs",
-      "label": "GLM 5.3 Flash 2-bit (94.85 GiB; experimental)",
+      "label": "GLM 5.3 Flash Standard - IQ2_XXS - 94.85 GiB - experimental",
       "required": false,
       "depends_on": [
         "native-streaming-engine"

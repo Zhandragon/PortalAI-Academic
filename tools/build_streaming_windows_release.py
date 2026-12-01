@@ -13,8 +13,8 @@ import shutil
 import sys
 import zipfile
 
-VERSION = '2026.12.01-Desktop-r88'
-GUIDE = 'Documentation/Native_Streaming_r88.txt'
+VERSION = '2026.12.01-Desktop-r89'
+GUIDE = 'Documentation/GLM_Variants_r89.txt'
 
 def sha(path):
     with Path(path).open('rb') as stream:
@@ -57,7 +57,7 @@ def build(repo, previous, stage, runtime_root, trial=False):
         overlay.update(trial_builder.sources('Windows'))
     rows = []
     old_rows = {row['member']: row for row in release['payload']['members']}
-    replacement = stage/'payload-r88.zip'
+    replacement = stage/'payload-r89.zip'
     with zipfile.ZipFile(package/'payload.zip') as src:
         # An overlay may import a first-party module omitted by an older payload.
         # Fail before building an apparently valid but unusable installer.
@@ -96,7 +96,7 @@ def build(repo, previous, stage, runtime_root, trial=False):
     release.update(distribution_version=VERSION, release='PortalAI-'+VERSION+'-suite-'+edition+('-Trial' if trial else '')+'-Windows', supersedes_release=old)
     upgrade = {**release['upgrade'], **json.loads((package/'upgrade.json').read_text())}
     upgrade['version'] = VERSION
-    upgrade['compatible_versions'] = list(dict.fromkeys(upgrade.get('compatible_versions', [])+[old]))
+    upgrade['compatible_versions'] = list(dict.fromkeys(upgrade.get('compatible_versions', [])+[old,'2026.12.01-Desktop-r88']))
     release['upgrade'] = upgrade
     release['streaming_memory_workflow'] = {'guide':'PortalAI Windows/'+GUIDE,'automatic_action_replay':False,'native_other_platforms_tested':False}
     assert json.dumps(release['components'], sort_keys=True) == original_components

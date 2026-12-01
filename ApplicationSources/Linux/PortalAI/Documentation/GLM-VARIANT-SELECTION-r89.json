@@ -1,0 +1,35 @@
+{
+  "version": "2026.12.01-Desktop-r89",
+  "decision": {
+    "Full": "mrfakename/GLM-5.3-Flash-abliterated-GGUF",
+    "Trial": "same merged weights as Full",
+    "Academic": "unsloth/GLM-5.3-Flash-GGUF"
+  },
+  "full_quantization": "UD-Q2_K_XL",
+  "full_bytes": 108720071552,
+  "revision": "b62602be42f9b3a2a7786053f6dc60544c4ee79f",
+  "reason": "A documented low-refusal merged model with restrained edits, compatible GGUF architecture and a four-shard quantization that fits both portable drives while retaining their storage reserves.",
+  "evidence_scope": "No comparable independent head-to-head benchmark establishes a universal least-refusal or least-capability-loss winner. Published Lucid refusal and benign-distribution measurements are for Q8. They do not establish unchanged intelligence or the quality of this Q2 quantization. Local startup/computation acceptance is not a capability benchmark.",
+  "alternatives": [
+    {
+      "model": "orcarouter GLM-5.3-Flash-Uncensored",
+      "finding": "Publisher reports small capability benchmark deltas for FP8 and higher refusal rates on its own sets. Different tests and precision prevent a direct ranking."
+    },
+    {
+      "model": "GCSA abliterated LoRA / merged variants",
+      "finding": "Adapter integration would require expert-cache compatibility testing. Available merged higher-precision downloads exceed the intended D drive reserve."
+    },
+    {
+      "model": "Huihui GLM-5.3-Flash abliterated",
+      "finding": "Available documentation lacks a directly comparable capability/refusal evaluation."
+    }
+  ],
+  "sources": [
+    "https://huggingface.co/mrfakename/GLM-5.3-Flash-abliterated-GGUF",
+    "https://huggingface.co/orcarouter/GLM-5.3-Flash-Uncensored-FP8",
+    "https://huggingface.co/GCSA-AiLab/GLM-5.3-Flash-Abliterated-LoRA-GGUF/blob/main/docs/technical-en.md",
+    "https://huggingface.co/huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF"
+  ],
+  "portability": "The r88 independent cache/runtime is unchanged. Physical Radeon, Linux GPU and Metal acceptance remains a separate hardware task.",
+  "storage": "Download directly to the selected drive; reuse split GGUF files without conversion; optional weights are not embedded in installers."
+}

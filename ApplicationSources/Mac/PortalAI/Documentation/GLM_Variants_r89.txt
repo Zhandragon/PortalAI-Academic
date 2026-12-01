@@ -1,0 +1,21 @@
+PortalAI r89: GLM edition variants
+
+This Academic edition offers GLM 5.3 Flash Standard - IQ2_XXS - 94.85 GiB - experimental.
+Full and its trial use the community Lucid abliterated model. Academic uses the standard upstream model.
+Chat and Settings display the exact variant and quantization. The GLM Uncensored toggle
+requires the matching installed GLM counterpart; it never silently selects a Qwen model.
+All split shards are required; Installed reports their combined size.
+GLM remains experimental and manual-only. Hardware scanning, GPU/RAM budgets,
+speed warnings and impossible-load refusals remain in force. Changing edition
+does not make a large model suitable for a small CPU-only computer.
+
+Full publisher: https://huggingface.co/mrfakename/GLM-5.3-Flash-abliterated-GGUF
+Pinned revision: b62602be42f9b3a2a7786053f6dc60544c4ee79f
+Academic publisher: https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF
+MIT notices apply to both. No adapter is needed for the merged Full weights.
+Published refusal and benign-distribution results use Q8, not this Q2 download.
+They are not proof of unchanged general intelligence or a head-to-head ranking.
+See Documentation/GLM-VARIANT-SELECTION-r89.json in the source release for the selection rationale.
+
+Optional models are downloaded to the destination drive after explicit selection.
+Installers contain metadata and runtime components, not a second 100 GiB weight copy.

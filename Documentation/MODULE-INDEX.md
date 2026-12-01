@@ -82,8 +82,10 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Agent/media_policy.py](../ApplicationSources/Windows/PortalAI/Agent/media_policy.py) | Conservative admission and local model selection for portable media jobs. |
 | [Agent/media_precision.py](../ApplicationSources/Windows/PortalAI/Agent/media_precision.py) | Workload-specific precision checks without changing the common FP16 probe. |
 | [Agent/media_server.py](../ApplicationSources/Windows/PortalAI/Agent/media_server.py) | No module overview; see source and symbol inventory. |
+| [Agent/media_timing.py](../ApplicationSources/Windows/PortalAI/Agent/media_timing.py) | Bounded scalar phase timings: no model imports, samples, identifiers or files. |
 | [Agent/media_url.py](../ApplicationSources/Windows/PortalAI/Agent/media_url.py) | Convert a PortableAI local media path into a loopback preview URL. |
 | [Agent/memory_tools.py](../ApplicationSources/Windows/PortalAI/Agent/memory_tools.py) | No module overview; see source and symbol inventory. |
+| [Agent/metal_hardware.py](../ApplicationSources/Windows/PortalAI/Agent/metal_hardware.py) | Query Metal's public unified-memory property without host Python packages. |
 | [Agent/mission_accounts.py](../ApplicationSources/Windows/PortalAI/Agent/mission_accounts.py) | Explicit dedicated accounts for full missions; simulations are clearly labelled. |
 | [Agent/mission_activity.py](../ApplicationSources/Windows/PortalAI/Agent/mission_activity.py) | Bounded progress evidence for a mission; never an execution checkpoint. |
 | [Agent/mission_catalog.py](../ApplicationSources/Windows/PortalAI/Agent/mission_catalog.py) | Private mission presentation metadata; never an execution or Stop policy. |
@@ -117,6 +119,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Agent/music_understanding_runtime.py](../ApplicationSources/Windows/PortalAI/Agent/music_understanding_runtime.py) | Offline Linux specialist admission and isolated portable worker launch. |
 | [Agent/native_export_grants.py](../ApplicationSources/Windows/PortalAI/Agent/native_export_grants.py) | Process-local, single-use export destinations registered by the real GUI. |
 | [Agent/native_flux.py](../ApplicationSources/Windows/PortalAI/Agent/native_flux.py) | Bounded FLUX Klein 4B generation/editing on bundled CPU/Vulkan engines. |
+| [Agent/native_streaming.py](../ApplicationSources/Windows/PortalAI/Agent/native_streaming.py) | Portable native inference planning; no model copies or host dependencies. |
 | [Agent/native_video.py](../ApplicationSources/Windows/PortalAI/Agent/native_video.py) | Bounded Wan 1.3B text-to-video on native Vulkan or CPU, with CPU T5/VAE. |
 | [Agent/nice_voice.py](../ApplicationSources/Windows/PortalAI/Agent/nice_voice.py) | Expressive Nice voice using the existing SSD-local Qwen TTS runtime. |
 | [Agent/open_computer_use.py](../ApplicationSources/Windows/PortalAI/Agent/open_computer_use.py) | Portable iFurySt/open-computer-use UIA adapter inside Desktop's grants. |
@@ -138,6 +141,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Agent/profile_shutdown.py](../ApplicationSources/Windows/PortalAI/Agent/profile_shutdown.py) | Fail-closed process quiescence for profile recovery and sealing. |
 | [Agent/profile_tool_hydration.py](../ApplicationSources/Windows/PortalAI/Agent/profile_tool_hydration.py) | Prepare ordinary filesystem paths before unmanaged media/science libraries. |
 | [Agent/profile_workspace.py](../ApplicationSources/Windows/PortalAI/Agent/profile_workspace.py) | Verified encrypted profile snapshots, independent of model/runtime directories. |
+| [Agent/qwen_image_edit.py](../ApplicationSources/Windows/PortalAI/Agent/qwen_image_edit.py) | Optional Qwen 2511 editor: bounded native multi-reference Comfy graph. |
 | [Agent/qwen_voice_acceleration.py](../ApplicationSources/Windows/PortalAI/Agent/qwen_voice_acceleration.py) | Optional CUDA graph for Qwen's fixed fifteen residual codec predictions. |
 | [Agent/qwen_voice_stream.py](../ApplicationSources/Windows/PortalAI/Agent/qwen_voice_stream.py) | Incremental audio decoding for the installed Qwen3 12 Hz custom voice. |
 | [Agent/qwen_vram_watchdog.py](../ApplicationSources/Windows/PortalAI/Agent/qwen_vram_watchdog.py) | No module overview; see source and symbol inventory. |
@@ -158,6 +162,8 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Agent/sfx_amd_bridge.py](../ApplicationSources/Windows/PortalAI/Agent/sfx_amd_bridge.py) | Small MMAudio on isolated ROCm; CPU path is an explicit validation facility. |
 | [Agent/sfx_bridge.py](../ApplicationSources/Windows/PortalAI/Agent/sfx_bridge.py) | No module overview; see source and symbol inventory. |
 | [Agent/skill_packs.py](../ApplicationSources/Windows/PortalAI/Agent/skill_packs.py) | Reviewed portable skill bundles with immutable files and isolated dependencies. |
+| [Agent/streaming_engine.py](../ApplicationSources/Windows/PortalAI/Agent/streaming_engine.py) | PortalAI-owned policy for its independent native expert-cache implementation. |
+| [Agent/streaming_metadata.py](../ApplicationSources/Windows/PortalAI/Agent/streaming_metadata.py) | Bounded GGUF metadata inspection for PortalAI's independent streaming planner. |
 | [Agent/structured_generation.py](../ApplicationSources/Windows/PortalAI/Agent/structured_generation.py) | Bounded JSON-Schema generation: backend constraint plus independent validation. |
 | [Agent/stt_bridge.py](../ApplicationSources/Windows/PortalAI/Agent/stt_bridge.py) | No module overview; see source and symbol inventory. |
 | [Agent/stt_worker.py](../ApplicationSources/Windows/PortalAI/Agent/stt_worker.py) | No module overview; see source and symbol inventory. |
@@ -176,6 +182,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Agent/voice_memory.py](../ApplicationSources/Windows/PortalAI/Agent/voice_memory.py) | Bounded voice admission with the existing owned-model lease and recovery. |
 | [Agent/voice_policy.py](../ApplicationSources/Windows/PortalAI/Agent/voice_policy.py) | Installed voice capacity, effort linking and explicit independent TTS choices. |
 | [Agent/voice_prewarm.py](../ApplicationSources/Windows/PortalAI/Agent/voice_prewarm.py) | Bounded CPU preparation while listening/thinking; never allocates VRAM. |
+| [Agent/vulkan_hardware.py](../ApplicationSources/Windows/PortalAI/Agent/vulkan_hardware.py) | Read Vulkan's physical device type; do not infer dedicated RAM from a brand. |
 | [Agent/web_capabilities.py](../ApplicationSources/Windows/PortalAI/Agent/web_capabilities.py) | Structured page reader, stateful browser and bounded HTTP API operations. |
 | [Agent/web_image_quality.py](../ApplicationSources/Windows/PortalAI/Agent/web_image_quality.py) | Small, advisory image checks: source association is not face recognition. |
 | [Agent/web_research.py](../ApplicationSources/Windows/PortalAI/Agent/web_research.py) | Bounded public research, data previews and inert file/media discovery. |
@@ -266,6 +273,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [ControlCenter/mcp_workspace_ui.py](../ApplicationSources/Windows/PortalAI/ControlCenter/mcp_workspace_ui.py) | On-demand MCP sign-in and resource/prompt dialogs. |
 | [ControlCenter/media_choices.py](../ApplicationSources/Windows/PortalAI/ControlCenter/media_choices.py) | Human-readable descriptions of bundled routes, not hardware admission claims. |
 | [ControlCenter/media_devices.py](../ApplicationSources/Windows/PortalAI/ControlCenter/media_devices.py) | Portable desktop media I/O; capture endpoints are checked when opened. |
+| [ControlCenter/media_planning.py](../ApplicationSources/Windows/PortalAI/ControlCenter/media_planning.py) | Request-local media planning, observed references and staged image edits. |
 | [ControlCenter/media_tool_api.py](../ApplicationSources/Windows/PortalAI/ControlCenter/media_tool_api.py) | Small structured media interface over the existing registered CLI workers. |
 | [ControlCenter/memory_items_ui.py](../ApplicationSources/Windows/PortalAI/ControlCenter/memory_items_ui.py) | Selectable retained memory observations and exact-fragment deletion. |
 | [ControlCenter/memory_resolution.py](../ApplicationSources/Windows/PortalAI/ControlCenter/memory_resolution.py) | Explicit corrections and conservative same-key conflict handling; no extra model. |
@@ -305,6 +313,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [ControlCenter/portable_workspace_ui.py](../ApplicationSources/Windows/PortalAI/ControlCenter/portable_workspace_ui.py) | Native project and skill management, sharing the existing Workspace sheet. |
 | [ControlCenter/portableai_common.py](../ApplicationSources/Windows/PortalAI/ControlCenter/portableai_common.py) | No module overview; see source and symbol inventory. |
 | [ControlCenter/portal_frontend_v15136.py](../ApplicationSources/Windows/PortalAI/ControlCenter/portal_frontend_v15136.py) | No module overview; see source and symbol inventory. |
+| [ControlCenter/portal_navigation.py](../ApplicationSources/Windows/PortalAI/ControlCenter/portal_navigation.py) | Account-checked access to real PortalAI navigation and Projection controls. |
 | [ControlCenter/profile_context.py](../ApplicationSources/Windows/PortalAI/ControlCenter/profile_context.py) | Immutable login capture for GUI stores and jobs; no user hot-swapping. |
 | [ControlCenter/profile_diagnostics.py](../ApplicationSources/Windows/PortalAI/ControlCenter/profile_diagnostics.py) | Account-aware crash logging; close diagnostic handles before vault sealing. |
 | [ControlCenter/profile_exports.py](../ApplicationSources/Windows/PortalAI/ControlCenter/profile_exports.py) | Explicit verified plaintext exports; never overwrite another file or profile. |
@@ -448,6 +457,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 
 | Source | Overview |
 | --- | --- |
+| [Maintenance/Benchmarks/image_workflow_cpu.py](../ApplicationSources/Windows/PortalAI/Maintenance/Benchmarks/image_workflow_cpu.py) | Replay planner transitions and image previews without a model, network or GUI. |
 | [Maintenance/Tests/Test_MusicUnderstanding_v15_40b.bat](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/Test_MusicUnderstanding_v15_40b.bat) | Source script; inspect its comments and entry points. |
 | [Maintenance/Tests/Test_MusicUnderstanding_v15_40c.bat](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/Test_MusicUnderstanding_v15_40c.bat) | Source script; inspect its comments and entry points. |
 | [Maintenance/Tests/Test_MusicUnderstanding_v15_40d.bat](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/Test_MusicUnderstanding_v15_40d.bat) | Source script; inspect its comments and entry points. |
@@ -455,6 +465,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/mission_worker_fixture.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/mission_worker_fixture.py) | Deterministic test worker. Production supervision never selects this file. |
 | [Maintenance/Tests/record_refresh_fixture.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/record_refresh_fixture.py) | Wait for asynchronous record displays in real Tk fixtures, with a deadline. |
 | [Maintenance/Tests/supervisor_process_fixture.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/supervisor_process_fixture.py) | Isolated real-process supervisor fixture using the deterministic test worker. |
+| [Maintenance/Tests/test_academic_streaming_preferences.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_academic_streaming_preferences.py) | Academic constraints survive encrypted memory-placement preferences. |
 | [Maintenance/Tests/test_account_connections.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_account_connections.py) | Synthetic accounts and service clients only; no owner records or live sends. |
 | [Maintenance/Tests/test_account_gate.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_account_gate.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_account_mail_adapter.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_account_mail_adapter.py) | Dedicated-mail protocol contracts with simulated TLS clients; no messages sent. |
@@ -526,6 +537,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_crash_recovery.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_crash_recovery.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_crash_smoke_guard.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_crash_smoke_guard.py) | Post-crash test harness must not supersede a user Stop or a newer model. |
 | [Maintenance/Tests/test_dependency_profile_paths.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_dependency_profile_paths.py) | Dependency maintenance uses synthetic profile roots and mocked child imports. |
+| [Maintenance/Tests/test_desktop_followup.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_desktop_followup.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_diagnostic_catalog.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_diagnostic_catalog.py) | Diagnostic selectors must describe actual scope and preserve failure evidence. |
 | [Maintenance/Tests/test_diagnostic_selector.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_diagnostic_selector.py) | Real Tk interaction with the in-window diagnostic selector; no model work. |
 | [Maintenance/Tests/test_dialogue_portable.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_dialogue_portable.py) | No GPU/model execution: stage admission, real file publication and recovery. |
@@ -539,6 +551,8 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_executable_recovery_tk.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_executable_recovery_tk.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_file_inspection.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_file_inspection.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_fresh_install_accounts.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_fresh_install_accounts.py) | Fresh-install account gates with public startup state and real private evidence. |
+| [Maintenance/Tests/test_generated_output_paths.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_generated_output_paths.py) | Generated-file destination recovery, using disposable account fixtures only. |
+| [Maintenance/Tests/test_glm_variants.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_glm_variants.py) | Edition migration, GUI split-file inventory, and pinned download regression tests. |
 | [Maintenance/Tests/test_gui_diagnostic_status.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_gui_diagnostic_status.py) | Execute real GUI report branches against synthetic events, without a login. |
 | [Maintenance/Tests/test_gui_maintenance.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_gui_maintenance.py) | Guard against destructive cleanup, false-success reports and stale settings. |
 | [Maintenance/Tests/test_gui_polish.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_gui_polish.py) | Regression checks for live theme changes, passive branding and stepped inputs. |
@@ -554,6 +568,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_idle_shutdown.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_idle_shutdown.py) | Idle background resources must finish before verified account sealing. |
 | [Maintenance/Tests/test_image_effort.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_image_effort.py) | Exercise the actual image CLI parser and route bodies without model execution. |
 | [Maintenance/Tests/test_image_lookup_limits.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_image_lookup_limits.py) | Bounded image search and per-turn chat loops; no live requests/models. |
+| [Maintenance/Tests/test_image_search_recovery.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_image_search_recovery.py) | Public image fallback, failed-page evidence, and request URL regressions. |
 | [Maintenance/Tests/test_inline_chat_images.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_inline_chat_images.py) | Real Tk/FFmpeg assistant-image rendering with disposable output files. |
 | [Maintenance/Tests/test_installer_upgrade.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_installer_upgrade.py) | Exercise the production Windows upgrade entry on an older, private-data fixture. |
 | [Maintenance/Tests/test_integration.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_integration.py) | Schema, artifact and real HTTP API boundary/recovery regressions. |
@@ -580,11 +595,16 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_low_power_support.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_low_power_support.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_macos_runtime.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_macos_runtime.py) | Host-independent checks for macOS backend selection and account-stop planning. |
 | [Maintenance/Tests/test_maintenance_tools.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_maintenance_tools.py) | No module overview; see source and symbol inventory. |
+| [Maintenance/Tests/test_media_command_recovery.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_command_recovery.py) | Regressions from Nice's live inspect/available_tools command loop. |
 | [Maintenance/Tests/test_media_defaults.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_defaults.py) | Saved route selection, explicit overrides and unchanged post-handoff admission. |
+| [Maintenance/Tests/test_media_fast_path.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_fast_path.py) | Image orchestration shortcuts preserve evidence and execution preconditions. |
+| [Maintenance/Tests/test_media_planning.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_planning.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_media_policy.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_policy.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_media_preview_seek.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_preview_seek.py) | Bounded loopback playback ranges; only synthetic account/files are used. |
+| [Maintenance/Tests/test_media_timing.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_timing.py) | Metrics preserve exceptions and serialized GPU cleanup without using a GPU. |
 | [Maintenance/Tests/test_media_tool_api.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_tool_api.py) | Structured calls for compact/full models use literal argv and existing guards. |
 | [Maintenance/Tests/test_memory_items.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_memory_items.py) | Selective forgetting preserves other sources and rejects stale/late writes. |
+| [Maintenance/Tests/test_metal_memory.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_metal_memory.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_mission_accounts.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_mission_accounts.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_mission_autonomous_recovery.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_mission_autonomous_recovery.py) | Opt-in adaptive scheduling without replay, permission or Stop bypass. |
 | [Maintenance/Tests/test_mission_catalog.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_mission_catalog.py) | Reversible mission-list deletion never removes checkpoints or changes execution. |
@@ -614,9 +634,11 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_native_controls_registration.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_controls_registration.py) | A local-only GUI tab must not disable the existing HA page protocol. |
 | [Maintenance/Tests/test_native_flux.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_flux.py) | Native model selection, admission and literal command/route regressions. |
 | [Maintenance/Tests/test_native_history.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_history.py) | No module overview; see source and symbol inventory. |
+| [Maintenance/Tests/test_native_image_search.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_image_search.py) | Native image lookup preserves bounded providers, evidence and account guards. |
 | [Maintenance/Tests/test_native_media_player.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_media_player.py) | Synthetic Tk playback controls plus short, silent bundled FFplay evidence. |
 | [Maintenance/Tests/test_native_publication.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_publication.py) | Real synthetic login markers guard the shared native media publication path. |
 | [Maintenance/Tests/test_native_rich_chat.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_rich_chat.py) | Focused rich reads using genuine disposable accounts; no live chat/inference. |
+| [Maintenance/Tests/test_native_streaming.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_streaming.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_native_ui_state.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_ui_state.py) | Read-only exporter: real disposable authentication/profile, no production data. |
 | [Maintenance/Tests/test_native_upload_v2.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_upload_v2.py) | Synthetic bytes through the real Manager HTTP client, InputAdapter handler, |
 | [Maintenance/Tests/test_native_video.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_video.py) | No module overview; see source and symbol inventory. |
@@ -643,6 +665,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_portable_pip_runner.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_portable_pip_runner.py) | The shim changes only installed RECORD path spelling, then restores pip. |
 | [Maintenance/Tests/test_portable_profile_paths.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_portable_profile_paths.py) | Windows path-length portability with real encrypted synthetic workspaces. |
 | [Maintenance/Tests/test_portable_update.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_portable_update.py) | Real file transactions on disposable old/current fixtures, without owner accounts. |
+| [Maintenance/Tests/test_portal_navigation.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_portal_navigation.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_privacy_conversion.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_privacy_conversion.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_privacy_storage_budget.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_privacy_storage_budget.py) | Configured SSD reserves apply to both plaintext snapshots and conversion. |
 | [Maintenance/Tests/test_privacy_ui_tk.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_privacy_ui_tk.py) | Disposable UI fixtures: no production account authentication or mutations. |
@@ -678,6 +701,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_public_bootstrap.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_public_bootstrap.py) | Public startup retains preflight and rejects one-off mission migration arguments. |
 | [Maintenance/Tests/test_public_repair_packaging.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_public_repair_packaging.py) | Public Windows runtime wheelhouse scope; no installation or account access. |
 | [Maintenance/Tests/test_public_scan_reports.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_public_scan_reports.py) | Public read-only checks must not reopen shared private report directories. |
+| [Maintenance/Tests/test_qwen_image_edit.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_qwen_image_edit.py) | Optional model admission, actual ordered conditioning and opt-in installation. |
 | [Maintenance/Tests/test_qwen_runtime_consolidation.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_qwen_runtime_consolidation.py) | Regression coverage for retired runtime references and installer forwarding. |
 | [Maintenance/Tests/test_radeon_recovery.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_radeon_recovery.py) | No-model regressions for Radeon cleanup, restoration and precision admission. |
 | [Maintenance/Tests/test_recent_tool_evidence.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_recent_tool_evidence.py) | Newest tool evidence stays useful without widening context admission. |
@@ -715,16 +739,24 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_source_evidence.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_source_evidence.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_source_navigation.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_source_navigation.py) | Behavioral navigation checks using unrelated synthetic source features. |
 | [Maintenance/Tests/test_source_routes.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_source_routes.py) | Observed dispatcher navigation using unrelated synthetic features. |
+| [Maintenance/Tests/test_startup_effort_sync.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_startup_effort_sync.py) | Saved choices win; only a current Automatic startup supplies a display hint. |
 | [Maintenance/Tests/test_startup_settings.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_startup_settings.py) | Settings/Startup integration with disposable files and owned lifecycle fixtures. |
 | [Maintenance/Tests/test_status_storage_feedback.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_status_storage_feedback.py) | Sleeping model semantics and live storage summaries without real accounts. |
 | [Maintenance/Tests/test_stop_ownership.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_stop_ownership.py) | A stale PID marker must not turn Stop-all into an unrelated process killer. |
+| [Maintenance/Tests/test_streaming_download.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_download.py) | No module overview; see source and symbol inventory. |
+| [Maintenance/Tests/test_streaming_engine.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_engine.py) | No module overview; see source and symbol inventory. |
+| [Maintenance/Tests/test_streaming_metadata.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_metadata.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_suite_installer.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_suite_installer.py) | Offline suite boundary, download, archive and publication regression tests. |
 | [Maintenance/Tests/test_suite_ui_tk.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_suite_ui_tk.py) | Real Tk controls; maintenance actions use mocks or disposable roots. |
 | [Maintenance/Tests/test_suite_utilities.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_suite_utilities.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_task_progress.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_task_progress.py) | Intent, recurrent progress, real worker routing and context/account boundaries. |
+| [Maintenance/Tests/test_telemetry_warmup.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_telemetry_warmup.py) | Warmup delivers real short-window history without speeding up inventory. |
+| [Maintenance/Tests/test_tool_preflight.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_preflight.py) | Local rejection cannot become an external-effect receipt or block correction. |
 | [Maintenance/Tests/test_tool_process_stop.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_process_stop.py) | Real owned child/grandchild cancellation, with no desktop input or model. |
 | [Maintenance/Tests/test_tool_protocol.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_protocol.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_tool_protocol_recovery.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_protocol_recovery.py) | Format-only inference repair; printed commands are never executed or replayed. |
+| [Maintenance/Tests/test_tool_serialization_guard.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_serialization_guard.py) | General JSON framing and verified-download recovery; no model or live account. |
+| [Maintenance/Tests/test_tool_truncation_recovery.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_truncation_recovery.py) | Bounded format recovery with synthetic model frames; no real media generation. |
 | [Maintenance/Tests/test_tts_cli.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tts_cli.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_tts_policy.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tts_policy.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_ui_style_cache.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_ui_style_cache.py) | Presentation reuse must avoid global repaints without retaining stale data. |
@@ -745,6 +777,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_voice_stop_races.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_voice_stop_races.py) | Stop hands-free during restoration, concurrent capture teardown, and Tk liveness. |
 | [Maintenance/Tests/test_voice_streaming.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_voice_streaming.py) | Streaming reserve, cancellation, portability and CPU preloading regressions. |
 | [Maintenance/Tests/test_voice_visualizer.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_voice_visualizer.py) | Real Tk rendering, PCM state, and muted capture using disposable audio. |
+| [Maintenance/Tests/test_vulkan_hardware.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_vulkan_hardware.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_wallet_rpc_identity.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_wallet_rpc_identity.py) | The public RPC receives an honest product identity and retains redirect guards. |
 | [Maintenance/Tests/test_web_agents.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_agents.py) | Synthetic account/HTTP fixtures only; no owner data or live model jobs. |
 | [Maintenance/Tests/test_web_images.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_images.py) | Real parsing/publication contracts; no external network or production profiles. |
@@ -921,6 +954,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Tools/import_media_variants.py](../ApplicationSources/Windows/PortalAI/Tools/import_media_variants.py) | Install optional, pinned media alternatives without replacing standard weights. |
 | [Tools/import_musetalk_onnx.py](../ApplicationSources/Windows/PortalAI/Tools/import_musetalk_onnx.py) | Pinned official DWPose export for portable MuseTalk preprocessing. |
 | [Tools/import_native_flux.py](../ApplicationSources/Windows/PortalAI/Tools/import_native_flux.py) | Install pinned Klein 4B CPU/Vulkan assets without replacing existing models. |
+| [Tools/import_qwen_image_edit.py](../ApplicationSources/Windows/PortalAI/Tools/import_qwen_image_edit.py) | Optional model downloads; never invoked automatically by image generation. |
 | [Tools/import_radeon_edit_assets.py](../ApplicationSources/Windows/PortalAI/Tools/import_radeon_edit_assets.py) | Import pinned instruction editing and small VACE assets, with publisher hashes. |
 | [Tools/import_small_sfx.py](../ApplicationSources/Windows/PortalAI/Tools/import_small_sfx.py) | Pinned small MMAudio model, sharing existing VAE/CLIP/Synchformer weights. |
 | [Tools/import_small_video.py](../ApplicationSources/Windows/PortalAI/Tools/import_small_video.py) | Pinned native Wan 1.3B video profile and quantized text encoder. |
@@ -929,6 +963,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Tools/import_voice_assets.py](../ApplicationSources/Windows/PortalAI/Tools/import_voice_assets.py) | Install pinned CPU speech assets into an isolated, relocatable SSD folder. |
 | [Tools/initialize_profiles.py](../ApplicationSources/Windows/PortalAI/Tools/initialize_profiles.py) | Explicit one-time owner migration, after verified source recovery snapshots. |
 | [Tools/install_linux_clean.py](../ApplicationSources/Windows/PortalAI/Tools/install_linux_clean.py) | Install and verify PortalAI's small, portable Linux core layers. |
+| [Tools/install_native_streaming.py](../ApplicationSources/Windows/PortalAI/Tools/install_native_streaming.py) | Install optional pinned native streaming assets onto this portable drive. |
 | [Tools/install_workspace_runtime.py](../ApplicationSources/Windows/PortalAI/Tools/install_workspace_runtime.py) | Install pinned Workspace assets with this SSD's Python, never host packages. |
 | [Tools/installed_feature_checks.py](../ApplicationSources/Windows/PortalAI/Tools/installed_feature_checks.py) | Bounded public-file checks for current features; never imports model runtimes. |
 | [Tools/installer_core.py](../ApplicationSources/Windows/PortalAI/Tools/installer_core.py) | Clean-install engine. No account creation, pairing, elevation or process control. |
@@ -1029,6 +1064,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Tools/smoke_native_worker.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_native_worker.py) | Exercise the shared media worker and cancellation without model/GPU loading. |
 | [Tools/smoke_native_workflows.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_native_workflows.py) | Focused native-form integration on a real disposable account/GUI only. |
 | [Tools/smoke_navigation.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_navigation.py) | Actual launcher navigation on a disposable account; never the user's GUI. |
+| [Tools/smoke_nice_desktop.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_nice_desktop.py) | Actual Nice tool loop against explicitly authorized windows. |
 | [Tools/smoke_open_computer_use.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_open_computer_use.py) | UIA-only test against a disposable nonactivating window; no physical input. |
 | [Tools/smoke_persistence.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_persistence.py) | Real process restart/crash tests in isolated SSD folders; no live model needed. |
 | [Tools/smoke_persistence_lifecycle.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_persistence_lifecycle.py) | Verify explicit Stop pauses armed work across a normal native restart. |
@@ -1044,6 +1080,8 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Tools/smoke_schedules.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_schedules.py) | Real model: two scheduled runs, scoped memory and a controller restart. |
 | [Tools/smoke_science_opencl.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_science_opencl.py) | Real protein minimization on CPU and OpenCL, with exact chat restoration. |
 | [Tools/smoke_settings_surfaces.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_settings_surfaces.py) | Capture only synthetic settings windows; no accounts, models or hardware probes. |
+| [Tools/smoke_shutdown_components.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_shutdown_components.py) | Live Stop helper acceptance against disposable, proved-owned worker trees. |
+| [Tools/smoke_startup_runtime.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_startup_runtime.py) | Disposable native GUI checks for model observations and telemetry event delivery. |
 | [Tools/smoke_startup_settings.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_startup_settings.py) | Actual Controls/Settings widgets on a disposable account; model helper is simulated. |
 | [Tools/smoke_supervised_model.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_supervised_model.py) | Real local-model supervision, recursion, diagnostics and nested VM jobs. |
 | [Tools/smoke_vace_reference_cpu.py](../ApplicationSources/Windows/PortalAI/Tools/smoke_vace_reference_cpu.py) | Synthetic CPU graph inference only; never claims physical Radeon validation. |

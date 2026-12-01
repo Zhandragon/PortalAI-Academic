@@ -85,7 +85,8 @@ def effective(root, baseline):
     baseline = enforce_policy(baseline)
     context = capture(root)
     if context is None:
-        return baseline
+        from streaming_engine import resolve_selection
+        return resolve_selection(root, baseline)
     path = private_path(root, RELATIVE, context=context)
     try:
         if path.stat().st_size > 16384:
@@ -97,7 +98,8 @@ def effective(root, baseline):
         raise ProfileLocked('Login ended while reading model settings')
     result = merge(baseline, saved)
     result['_profile_id'] = context[0]
-    return result
+    from streaming_engine import resolve_selection
+    return resolve_selection(root, result)
 
 
 def save(root, changes):

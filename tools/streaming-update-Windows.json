@@ -1,7 +1,12 @@
 {
-  "version": "2026.12.01-Desktop-r88",
+  "version": "2026.12.01-Desktop-r89",
   "status": "validated",
   "files": [
+    {
+      "path": "Agent/academic_policy.py",
+      "bytes": 8382,
+      "sha256": "0816e4cd28df1b1d4161f3344c71059ea518d0d04c438c6ceae14878d69f055d"
+    },
     {
       "path": "Agent/chat_model_switch.py",
       "bytes": 22599,
@@ -9,8 +14,8 @@
     },
     {
       "path": "Agent/chat_selection.py",
-      "bytes": 2547,
-      "sha256": "7c4ff108458d920a809db6558195b4003f4f7cabd72051252ce4b53dcc8ed6a0"
+      "bytes": 2817,
+      "sha256": "02925acb2308bac6f1fc708b3b6896cb5780bf1e7f8c9fc774c035ba537b158d"
     },
     {
       "path": "Agent/effort_policy.py",
@@ -24,8 +29,8 @@
     },
     {
       "path": "Agent/model_preferences.py",
-      "bytes": 6509,
-      "sha256": "6635c8cddc7010b87fcb84fc824445e6cd2a69ac6e3d5043a948a77753de281d"
+      "bytes": 6665,
+      "sha256": "21168a46d242463a5f21e7e93822d7d9b4334f1354d79d85a3bee45604ea7df6"
     },
     {
       "path": "Agent/native_streaming.py",
@@ -39,13 +44,13 @@
     },
     {
       "path": "Agent/streaming_downloads.json",
-      "bytes": 59695,
-      "sha256": "506b25748e83bffa07a060dd9c701d5bebc73fe9b231667922c0ef6b7e0a2f0c"
+      "bytes": 59709,
+      "sha256": "02b5deb05cec08c5ce19b82fd7ff199079eef7a553243ed81702d0fcf3f9f14f"
     },
     {
       "path": "Agent/streaming_engine.py",
-      "bytes": 7693,
-      "sha256": "6357533bb1393d79fa70bb5ee13b2a3d91decf83871277ac8f108c230755ec41"
+      "bytes": 8773,
+      "sha256": "90f2a861bbcdc82bfd88f01ff52757809bd30da2b5e10104b1a577a86c478067"
     },
     {
       "path": "Agent/streaming_metadata.py",
@@ -54,8 +59,8 @@
     },
     {
       "path": "Agent/streaming_models.json",
-      "bytes": 1182,
-      "sha256": "200a4b54b3f96439cab6e03988e4d80d2591bf589df76d0a30f3979ca4063b8a"
+      "bytes": 1380,
+      "sha256": "129bb956d9cf4e28e0eb9158155c25d2c88d3dc7cf50be0dbadadf29e663918e"
     },
     {
       "path": "Agent/streaming_runtimes.json",
@@ -68,6 +73,11 @@
       "sha256": "58e8942d12e7546be3adac9a0753d600f06565e26805039a6e434b203126666d"
     },
     {
+      "path": "ControlCenter/bundle_inventory.py",
+      "bytes": 17695,
+      "sha256": "09306b691d7c91a6e5b3c4ddca0b2ba47cf91e5978ef26db9689df2b2b28915a"
+    },
+    {
       "path": "ControlCenter/chat_effort_ui.py",
       "bytes": 24606,
       "sha256": "a1e88e64f9d70651aaea7b5ccde5221fc3bce06a4d4e323cea5da9c3dbcfbd8c"
@@ -75,7 +85,7 @@
     {
       "path": "ControlCenter/release_version.py",
       "bytes": 91,
-      "sha256": "4696bad92f2b22557e390c1bd72595636e5df2d1ef0d870b76845f715c1a9306"
+      "sha256": "04e75e88cfb8b187d32d6c191d511c97f02fc9be59901e1a6b8f0ab4ccdd7b4b"
     },
     {
       "path": "ControlCenter/settings_page.py",
@@ -83,9 +93,19 @@
       "sha256": "cc0c0d3146c9b59e43a4777c8a90357a3590bff02335889fa328198f87c9a757"
     },
     {
+      "path": "Documentation/GLM-VARIANT-SELECTION-r89.json",
+      "bytes": 2230,
+      "sha256": "602757a13c725dd5d5543e3cedec1e482e4462d8bec634683c4fe79ecb5115b9"
+    },
+    {
+      "path": "Documentation/GLM_Variants_r89.txt",
+      "bytes": 1418,
+      "sha256": "16f48dedda6fa2f56d837eac36859b50f1161782821bb18826830abab049fd7d"
+    },
+    {
       "path": "Documentation/Native_Streaming_r88.txt",
-      "bytes": 5012,
-      "sha256": "98f0520f24c123047b73d2e88e75640374549c18faed68c08e13fe264243d1af"
+      "bytes": 5139,
+      "sha256": "2ab162ff3e98ce6b780e378fd1374580883ffb8bedfdc23afb8e024b1e324fd1"
     },
     {
       "path": "Maintenance/Tests/test_academic_streaming_preferences.py",
@@ -101,6 +121,11 @@
       "path": "Maintenance/Tests/test_effort_policy.py",
       "bytes": 15687,
       "sha256": "71a8d00bec22c98a6d520042933a87d4521f0d7ca07f06529f93de9a44323499"
+    },
+    {
+      "path": "Maintenance/Tests/test_glm_variants.py",
+      "bytes": 7733,
+      "sha256": "5012ff7be709d75d4ec42d0abaf8676621396ec50ad30e2ea3ab2ba7ee85e8ca"
     },
     {
       "path": "Maintenance/Tests/test_metal_memory.py",
@@ -159,11 +184,13 @@
     }
   ],
   "validation": {
-    "independent_cache_cuda_and_vulkan_numerical": true,
-    "owned_lifecycle_and_tool_handoff": true,
-    "effort_settings_gui_sync": true,
-    "policy_regression": true,
+    "edition_catalog_and_gui_regression": true,
+    "tests": 136,
+    "skipped": 3,
+    "prior_runtime_unchanged": true,
+    "prior_standard_glm_acceptance_reused": true,
+    "abliterated_native_acceptance": false,
     "physical_radeon_linux_mac_gpu_tested": false,
-    "whole_glm_download_sha256_verified": true
+    "academic_full_preference_tests": "Eight Full-only expectation failures reproduced on r88 baseline; Academic preference tests pass."
   }
 }

@@ -1,9 +1,9 @@
 {
   "scope": "Tracked and new non-vendored code under ApplicationSources only; not a live-drive or binary-release audit.",
   "files_per_platform": {
-    "Linux": 832,
-    "Mac": 807,
-    "Windows": 1009
+    "Linux": 845,
+    "Mac": 820,
+    "Windows": 1047
   },
   "python_files_without_module_overview": [
     "ApplicationSources/Linux/PortalAI/Agent/_common.py",
@@ -75,6 +75,7 @@
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_low_power_support.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_maintenance_tools.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_media_policy.py",
+    "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_metal_memory.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_mission_accounts.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_mission_context.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_mission_modes.py",
@@ -85,6 +86,7 @@
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_music_understanding_v15_40c.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_music_understanding_v15_40d.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_native_history.py",
+    "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_native_streaming.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_native_video.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_persistence_supervisor.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_plannotate_tool.py",
@@ -98,12 +100,16 @@
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_sfx_amd_bridge.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_small_model_chat.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_source_evidence.py",
+    "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_streaming_download.py",
+    "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_streaming_engine.py",
+    "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_streaming_metadata.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_suite_utilities.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_tool_protocol.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_tts_cli.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_tts_policy.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_vision_thumbnail.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_vm_runner.py",
+    "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_web_recovery.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_web_research.py",
     "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_web_research_evidence.py",
@@ -198,6 +204,7 @@
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_low_power_support.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_maintenance_tools.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_media_policy.py",
+    "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_metal_memory.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_mission_accounts.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_mission_context.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_mission_modes.py",
@@ -208,6 +215,7 @@
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_music_understanding_v15_40c.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_music_understanding_v15_40d.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_native_history.py",
+    "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_native_streaming.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_native_video.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_persistence_supervisor.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_plannotate_tool.py",
@@ -221,12 +229,16 @@
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_sfx_amd_bridge.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_small_model_chat.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_source_evidence.py",
+    "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_streaming_download.py",
+    "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_streaming_engine.py",
+    "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_streaming_metadata.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_suite_utilities.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_tool_protocol.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_tts_cli.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_tts_policy.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_vision_thumbnail.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_vm_runner.py",
+    "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_web_recovery.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_web_research.py",
     "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_web_research_evidence.py",
@@ -313,6 +325,7 @@
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_vision_policy.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_coding_model_route.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_crash_recovery.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_desktop_followup.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_effort_policy.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_effort_smoke_cleanup.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_endurance_status.py",
@@ -323,7 +336,9 @@
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_linux_media_ui.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_low_power_support.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_maintenance_tools.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_planning.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_policy.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_metal_memory.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_mission_accounts.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_mission_context.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_mission_modes.py",
@@ -334,10 +349,12 @@
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_music_understanding_v15_40c.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_music_understanding_v15_40d.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_history.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_streaming.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_video.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_persistence_supervisor.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_plain_profiles.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_plannotate_tool.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_portal_navigation.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_privacy_conversion.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_profile_diagnostics.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_profile_exports.py",
@@ -349,6 +366,9 @@
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_sfx_amd_bridge.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_small_model_chat.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_source_evidence.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_download.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_engine.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_metadata.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_suite_utilities.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_protocol.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tts_cli.py",
@@ -356,6 +376,7 @@
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_vision_thumbnail.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_vm_runner.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_voice_policy.py",
+    "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_recovery.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_research.py",
     "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_research_evidence.py",
@@ -458,53 +479,53 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/academic_policy.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "a27a4d3b4c4ccf59a77edc40a4926cf0583e6a107713c397c6e1cefdc10cf7e6",
-      "lines": 150,
+      "sha256": "218df0f9fe3daeaa4dd4714ae858081a59ac901f79720e90134d6650827c48a6",
+      "lines": 151,
       "overview": "Policy compiled into the Academic edition; no preference or environment opt-out.",
       "symbols": [
         {
           "name": "blocked_name",
-          "line": 28,
+          "line": 29,
           "kind": "FunctionDef"
         },
         {
           "name": "asset_allowed",
-          "line": 36,
+          "line": 37,
           "kind": "FunctionDef"
         },
         {
           "name": "require_asset",
-          "line": 52,
+          "line": 53,
           "kind": "FunctionDef"
         },
         {
           "name": "standard_selection",
-          "line": 57,
+          "line": 58,
           "kind": "FunctionDef"
         },
         {
           "name": "enforce_policy",
-          "line": 61,
+          "line": 62,
           "kind": "FunctionDef"
         },
         {
           "name": "instruction_suffix",
-          "line": 72,
+          "line": 73,
           "kind": "FunctionDef"
         },
         {
           "name": "check_workflow",
-          "line": 86,
+          "line": 87,
           "kind": "FunctionDef"
         },
         {
           "name": "validate_installer_manifest",
-          "line": 123,
+          "line": 124,
           "kind": "FunctionDef"
         },
         {
           "name": "bind_help",
-          "line": 133,
+          "line": 134,
           "kind": "FunctionDef"
         }
       ]
@@ -1518,8 +1539,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/chat_model_switch.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "1aa44b69b6e840010c7d40c7c8567e3f66843a3b00153572c2e6f334c77d4497",
-      "lines": 338,
+      "sha256": "025951e4c6f550c5d17e787d174304ecd959c7c27b6c24ae18789a0a400e0445",
+      "lines": 341,
       "overview": "Apply chat effort between requests with owned, generation-fenced model recovery.",
       "symbols": [
         {
@@ -1549,32 +1570,32 @@
         },
         {
           "name": "_require_idle",
-          "line": 108,
+          "line": 109,
           "kind": "FunctionDef"
         },
         {
           "name": "_spawn",
-          "line": 129,
+          "line": 130,
           "kind": "FunctionDef"
         },
         {
           "name": "_result",
-          "line": 159,
+          "line": 160,
           "kind": "FunctionDef"
         },
         {
           "name": "_saved_admitted_plan",
-          "line": 170,
+          "line": 171,
           "kind": "FunctionDef"
         },
         {
           "name": "prepare_startup",
-          "line": 196,
+          "line": 197,
           "kind": "FunctionDef"
         },
         {
           "name": "prepare_chat",
-          "line": 203,
+          "line": 204,
           "kind": "FunctionDef"
         }
       ]
@@ -1623,8 +1644,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/chat_selection.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "c3993cdf1eaa7fd201a2f1773bb7082e0874d1474623a924d690cb7c20892834",
-      "lines": 48,
+      "sha256": "8e2078629bc10ecd5cf26c59a810f51886d45130f27720e47bbd60f3ed5c584b",
+      "lines": 50,
       "overview": "Shared size/variant mapping for the chat slider and model Settings.",
       "symbols": [
         {
@@ -1893,8 +1914,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/effort_policy.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "7b9aced1a831ad6ace9eaf30a79b07a285b0a579451f1a9e03d8ecc56989b45f",
-      "lines": 381,
+      "sha256": "39033d485e2983bdba52396b901bab31fe9a0f843836de3da0d9cb4b78f2b440",
+      "lines": 391,
       "overview": "Chat effort preferences and admission, without launching or reconfiguring models.",
       "symbols": [
         {
@@ -1939,47 +1960,47 @@
         },
         {
           "name": "_model_for",
-          "line": 140,
+          "line": 142,
           "kind": "FunctionDef"
         },
         {
           "name": "_plan",
-          "line": 177,
+          "line": 179,
           "kind": "FunctionDef"
         },
         {
           "name": "capabilities",
-          "line": 219,
+          "line": 226,
           "kind": "FunctionDef"
         },
         {
           "name": "require_chat_plan",
-          "line": 261,
+          "line": 268,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_preferences",
-          "line": 276,
+          "line": 286,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_effort",
-          "line": 302,
+          "line": 312,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_environment",
-          "line": 330,
+          "line": 340,
           "kind": "FunctionDef"
         },
         {
           "name": "image_steps",
-          "line": 348,
+          "line": 358,
           "kind": "FunctionDef"
         },
         {
           "name": "sd15_workflow_steps",
-          "line": 372,
+          "line": 382,
           "kind": "FunctionDef"
         }
       ]
@@ -3184,6 +3205,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Linux/PortalAI/Agent/metal_hardware.py",
+      "platform": "Linux",
+      "component": "Agent",
+      "sha256": "334884f22da1bbd6eebbb8227e24379e4977499ce0cb60d734c4ef875c3db7f9",
+      "lines": 30,
+      "overview": "Query Metal's public unified-memory property without host Python packages.",
+      "symbols": [
+        {
+          "name": "unified_devices",
+          "line": 5,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Linux/PortalAI/Agent/mission_accounts.py",
       "platform": "Linux",
       "component": "Agent",
@@ -3677,8 +3713,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/model_preferences.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "ef6799c1f1c40a5b027b8ab00f1ac4867654213915a418ed12939661206e9afd",
-      "lines": 127,
+      "sha256": "a38573e780f2b0d9dc80800722ac0f0b8091f8ca9a4a3c4a53c90ba13e884f62",
+      "lines": 133,
       "overview": "Portable, profile-scoped model choices; public assets/reserves stay shared.",
       "symbols": [
         {
@@ -3688,27 +3724,27 @@
         },
         {
           "name": "media_variant",
-          "line": 33,
+          "line": 34,
           "kind": "FunctionDef"
         },
         {
           "name": "validate",
-          "line": 38,
+          "line": 39,
           "kind": "FunctionDef"
         },
         {
           "name": "merge",
-          "line": 60,
+          "line": 64,
           "kind": "FunctionDef"
         },
         {
           "name": "effective",
-          "line": 69,
+          "line": 73,
           "kind": "FunctionDef"
         },
         {
           "name": "save",
-          "line": 89,
+          "line": 95,
           "kind": "FunctionDef"
         }
       ]
@@ -4299,6 +4335,41 @@
         {
           "name": "edit",
           "line": 106,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Agent/native_streaming.py",
+      "platform": "Linux",
+      "component": "Agent",
+      "sha256": "96340f24b237f5b39bc178861685d6a411429fe977fd637eac21b751ef492b24",
+      "lines": 105,
+      "overview": "Portable native inference planning; no model copies or host dependencies.",
+      "symbols": [
+        {
+          "name": "model_files",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "weight_bytes",
+          "line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "placement",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "describe",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "io_lower_bound",
+          "line": 97,
           "kind": "FunctionDef"
         }
       ]
@@ -5021,8 +5092,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/runtime_policy.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "68c06051a2c2a5cf694d58c056d00e92c59f87dcf954d9547130bc2b38663007",
-      "lines": 460,
+      "sha256": "604e4d152335a5b55e57336e7d002ffe5fddbd032a130f7e680a9ec32b65e7fb",
+      "lines": 474,
       "overview": "Portable hardware/model selection. Standard library only; no host installs.",
       "symbols": [
         {
@@ -5047,87 +5118,87 @@
         },
         {
           "name": "load_effective_policy",
-          "line": 88,
+          "line": 90,
           "kind": "FunctionDef"
         },
         {
           "name": "model_variant",
-          "line": 93,
+          "line": 95,
           "kind": "FunctionDef"
         },
         {
           "name": "automatic_models",
-          "line": 97,
+          "line": 99,
           "kind": "FunctionDef"
         },
         {
           "name": "atomic_json",
-          "line": 108,
+          "line": 110,
           "kind": "FunctionDef"
         },
         {
           "name": "portable_env",
-          "line": 121,
+          "line": 123,
           "kind": "FunctionDef"
         },
         {
           "name": "run_probe",
-          "line": 144,
+          "line": 146,
           "kind": "FunctionDef"
         },
         {
           "name": "_windows_memory_status",
-          "line": 157,
+          "line": 159,
           "kind": "FunctionDef"
         },
         {
           "name": "memory_info",
-          "line": 169,
+          "line": 171,
           "kind": "FunctionDef"
         },
         {
           "name": "detect_hardware",
-          "line": 190,
+          "line": 192,
           "kind": "FunctionDef"
         },
         {
           "name": "storage_budget",
-          "line": 210,
+          "line": 212,
           "kind": "FunctionDef"
         },
         {
           "name": "require_space",
-          "line": 225,
+          "line": 227,
           "kind": "FunctionDef"
         },
         {
           "name": "runtime_candidates",
-          "line": 232,
+          "line": 234,
           "kind": "FunctionDef"
         },
         {
           "name": "runtime_installation_issues",
-          "line": 245,
+          "line": 247,
           "kind": "FunctionDef"
         },
         {
           "name": "choose_backend",
-          "line": 269,
+          "line": 271,
           "kind": "FunctionDef"
         },
         {
           "name": "select_model",
-          "line": 322,
+          "line": 331,
           "kind": "FunctionDef"
         },
         {
           "name": "build_plan",
-          "line": 395,
+          "line": 407,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_plan",
-          "line": 414,
+          "line": 428,
           "kind": "FunctionDef"
         }
       ]
@@ -5843,6 +5914,66 @@
           "name": "SfxBridge",
           "line": 23,
           "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Agent/streaming_engine.py",
+      "platform": "Linux",
+      "component": "Agent",
+      "sha256": "90f2a861bbcdc82bfd88f01ff52757809bd30da2b5e10104b1a577a86c478067",
+      "lines": 148,
+      "overview": "PortalAI-owned policy for its independent native expert-cache implementation.",
+      "symbols": [
+        {
+          "name": "resolve_selection",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "register_installed",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "runtime",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "metadata",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "placement",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "command_options",
+          "line": 139,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Agent/streaming_metadata.py",
+      "platform": "Linux",
+      "component": "Agent",
+      "sha256": "b495f9baaa8f4389baa607fce675fc27583ff085d690b2f7ea5ee72941ebcfe3",
+      "lines": 87,
+      "overview": "Bounded GGUF metadata inspection for PortalAI's independent streaming planner.",
+      "symbols": [
+        {
+          "name": "inspect",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "summarize",
+          "line": 67,
+          "kind": "FunctionDef"
         }
       ]
     },
@@ -6603,6 +6734,26 @@
           "name": "VoiceBridge",
           "line": 23,
           "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Agent/vulkan_hardware.py",
+      "platform": "Linux",
+      "component": "Agent",
+      "sha256": "58e8942d12e7546be3adac9a0753d600f06565e26805039a6e434b203126666d",
+      "lines": 48,
+      "overview": "Read Vulkan's physical device type; do not infer dedicated RAM from a brand.",
+      "symbols": [
+        {
+          "name": "device_types",
+          "line": 7,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "shared_memory",
+          "line": 45,
+          "kind": "FunctionDef"
         }
       ]
     },
@@ -7730,28 +7881,28 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/bundle_inventory.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "998fcfb8082fb2b7a2c2052e697650d9671defdfc76fa739060e1a17a27c85d8",
-      "lines": 203,
+      "sha256": "f63d82c767f680fd2d5b278a972659972a0e109bad810ac1ff9eefa82575120d",
+      "lines": 216,
       "overview": "Current portable capabilities for Settings, Installed and diagnostics.",
       "symbols": [
         {
           "name": "file_state",
-          "line": 25,
+          "line": 31,
           "kind": "FunctionDef"
         },
         {
           "name": "inventory",
-          "line": 38,
+          "line": 44,
           "kind": "FunctionDef"
         },
         {
           "name": "installed_rows",
-          "line": 57,
+          "line": 70,
           "kind": "FunctionDef"
         },
         {
           "name": "media_model_files",
-          "line": 183,
+          "line": 196,
           "kind": "FunctionDef"
         }
       ]
@@ -7845,8 +7996,8 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/chat_effort_ui.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "b364ebf41295576273341f07f5715bfd27321d805ed7be12c420c70c20183701",
-      "lines": 350,
+      "sha256": "052fed29f4eeb47c35223aa69e0b3149df00ebd706e231cfea0580bd1e59dabd",
+      "lines": 364,
       "overview": "Compact chat effort controls; model switching is delegated to the lifecycle API.",
       "symbols": [
         {
@@ -10854,7 +11005,7 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/release_version.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "62307ff0ff7964d9c268fd6a2a416530a5bfdb0d32d70eb3767bff0b1eb6dbde",
+      "sha256": "dd23d4bd0c0cf5c51a0f7dc985524788c433d9c9759170cdb013f921d493b07f",
       "lines": 2,
       "overview": "Verified PortalAI distribution version.",
       "symbols": []
@@ -11078,8 +11229,8 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/settings_page.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "8cd23d894bbba7e3c3c2f2d0e0e8b7220a7a841ccd68c3b27d5b075dac6d15d2",
-      "lines": 470,
+      "sha256": "1b8937e980d4260647d18eef55fb187eb9ca63e1997ff1881c493ff7da61fd27",
+      "lines": 475,
       "overview": "Visible themed settings, independent of the GUI's lifecycle buttons.",
       "symbols": [
         {
@@ -11089,37 +11240,37 @@
         },
         {
           "name": "model_inventory_note",
-          "line": 25,
+          "line": 26,
           "kind": "FunctionDef"
         },
         {
           "name": "save_settings",
-          "line": 30,
+          "line": 31,
           "kind": "FunctionDef"
         },
         {
           "name": "media_fit",
-          "line": 54,
+          "line": 56,
           "kind": "FunctionDef"
         },
         {
           "name": "SettingsPage",
-          "line": 94,
+          "line": 96,
           "kind": "ClassDef"
         },
         {
           "name": "validated_storage",
-          "line": 403,
+          "line": 408,
           "kind": "FunctionDef"
         },
         {
           "name": "save_storage_settings",
-          "line": 416,
+          "line": 421,
           "kind": "FunctionDef"
         },
         {
           "name": "StorageReservesPage",
-          "line": 423,
+          "line": 428,
           "kind": "ClassDef"
         }
       ]
@@ -13825,8 +13976,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_effort_policy.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "cd0c8007b05901cc844b7ae6ed07b25d41b75060d09284005c2e000332a3092c",
-      "lines": 290,
+      "sha256": "469b19c39f8a41794ef3ede039622a8de0777cb88a5173eebad8d52448b53887",
+      "lines": 292,
       "overview": "",
       "symbols": [
         {
@@ -13906,6 +14057,21 @@
       "symbols": [
         {
           "name": "FreshInstallAccountsTests",
+          "line": 15,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_glm_variants.py",
+      "platform": "Linux",
+      "component": "Maintenance",
+      "sha256": "5012ff7be709d75d4ec42d0abaf8676621396ec50ad30e2ea3ab2ba7ee85e8ca",
+      "lines": 112,
+      "overview": "Edition migration, GUI split-file inventory, and pinned download regression tests.",
+      "symbols": [
+        {
+          "name": "GLMVariantTests",
           "line": 15,
           "kind": "ClassDef"
         }
@@ -14602,6 +14768,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_metal_memory.py",
+      "platform": "Linux",
+      "component": "Maintenance",
+      "sha256": "99c3f42ebbe9816a50ff9c62b79c82b41fed5d1b8bcfaff876737b650eed51a9",
+      "lines": 28,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "MetalMemory",
+          "line": 9,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_mission_accounts.py",
       "platform": "Linux",
       "component": "Maintenance",
@@ -15146,6 +15327,21 @@
       "symbols": [
         {
           "name": "RichTests",
+          "line": 13,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_native_streaming.py",
+      "platform": "Linux",
+      "component": "Maintenance",
+      "sha256": "4f052c99ef55e04a8f33e0735be53dc0ab4d55ad7851b7e60978c8a93a21b282",
+      "lines": 83,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "NativeMemoryTests",
           "line": 13,
           "kind": "ClassDef"
         }
@@ -16210,8 +16406,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_runtime_policy.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "bb8aa147bcd39e33e0af54bdaf0ba25c4e8ba097ea50a45ba35b73289ea12215",
-      "lines": 163,
+      "sha256": "df65f42911cf4800358957628f0f96e9a0424dafe485197faf3e253b70e6d3d4",
+      "lines": 165,
       "overview": "",
       "symbols": [
         {
@@ -16612,6 +16808,56 @@
       ]
     },
     {
+      "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_streaming_download.py",
+      "platform": "Linux",
+      "component": "Maintenance",
+      "sha256": "be030ae4ef51354155ce6a72f000f66699baab09de3b85b70a8dac6b52500545",
+      "lines": 40,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "DownloadIntegrity",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_streaming_engine.py",
+      "platform": "Linux",
+      "component": "Maintenance",
+      "sha256": "fc7d1739c9ced10588e30ade6b89b4b1f7edc5615a52949e2bb5f6da7dd519d7",
+      "lines": 91,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "StreamingAdmission",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_streaming_metadata.py",
+      "platform": "Linux",
+      "component": "Maintenance",
+      "sha256": "c6294e68fc73ad83166109724077797e34440cad21f7f8fe24e9c07fbc17a574",
+      "lines": 46,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "string",
+          "line": 7,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "SplitMetadata",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_suite_installer.py",
       "platform": "Linux",
       "component": "Maintenance",
@@ -16932,6 +17178,21 @@
         {
           "name": "VMTests",
           "line": 14,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
+      "platform": "Linux",
+      "component": "Maintenance",
+      "sha256": "f9eb2575a16e16ca2b31f3652202122b7d2cfed620be20b03207a88f5c3a3919",
+      "lines": 18,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "PhysicalMemory",
+          "line": 7,
           "kind": "ClassDef"
         }
       ]
@@ -18866,8 +19127,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Tools/choose_optional_models.py",
       "platform": "Linux",
       "component": "Tools",
-      "sha256": "ca317a927be80eaefc5dbe90f16f85f0c8d5af942720ec57c1f326136e300992",
-      "lines": 118,
+      "sha256": "7809a8043c1b38fba1f5fec06b7e25acd6f76581d1f225fce9161d8fcd38772b",
+      "lines": 121,
       "overview": "Native installer model choices. Downloads happen only after explicit review.",
       "symbols": [
         {
@@ -20005,6 +20266,56 @@
         {
           "name": "main",
           "line": 179,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Linux/PortalAI/Tools/install_native_streaming.py",
+      "platform": "Linux",
+      "component": "Tools",
+      "sha256": "e5847d4ac25c4f36d058126b7749619c45a5bfffbf1ec9b5bbb329ceba32b39e",
+      "lines": 137,
+      "overview": "Install optional pinned native streaming assets onto this portable drive.",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "catalog",
+          "line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "runtime_key",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "progress",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_runtime",
+          "line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_model",
+          "line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_selection",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "choose",
+          "line": 100,
           "kind": "FunctionDef"
         }
       ]
@@ -23409,53 +23720,53 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/academic_policy.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "a27a4d3b4c4ccf59a77edc40a4926cf0583e6a107713c397c6e1cefdc10cf7e6",
-      "lines": 150,
+      "sha256": "218df0f9fe3daeaa4dd4714ae858081a59ac901f79720e90134d6650827c48a6",
+      "lines": 151,
       "overview": "Policy compiled into the Academic edition; no preference or environment opt-out.",
       "symbols": [
         {
           "name": "blocked_name",
-          "line": 28,
+          "line": 29,
           "kind": "FunctionDef"
         },
         {
           "name": "asset_allowed",
-          "line": 36,
+          "line": 37,
           "kind": "FunctionDef"
         },
         {
           "name": "require_asset",
-          "line": 52,
+          "line": 53,
           "kind": "FunctionDef"
         },
         {
           "name": "standard_selection",
-          "line": 57,
+          "line": 58,
           "kind": "FunctionDef"
         },
         {
           "name": "enforce_policy",
-          "line": 61,
+          "line": 62,
           "kind": "FunctionDef"
         },
         {
           "name": "instruction_suffix",
-          "line": 72,
+          "line": 73,
           "kind": "FunctionDef"
         },
         {
           "name": "check_workflow",
-          "line": 86,
+          "line": 87,
           "kind": "FunctionDef"
         },
         {
           "name": "validate_installer_manifest",
-          "line": 123,
+          "line": 124,
           "kind": "FunctionDef"
         },
         {
           "name": "bind_help",
-          "line": 133,
+          "line": 134,
           "kind": "FunctionDef"
         }
       ]
@@ -24469,8 +24780,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/chat_model_switch.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "1aa44b69b6e840010c7d40c7c8567e3f66843a3b00153572c2e6f334c77d4497",
-      "lines": 338,
+      "sha256": "025951e4c6f550c5d17e787d174304ecd959c7c27b6c24ae18789a0a400e0445",
+      "lines": 341,
       "overview": "Apply chat effort between requests with owned, generation-fenced model recovery.",
       "symbols": [
         {
@@ -24500,32 +24811,32 @@
         },
         {
           "name": "_require_idle",
-          "line": 108,
+          "line": 109,
           "kind": "FunctionDef"
         },
         {
           "name": "_spawn",
-          "line": 129,
+          "line": 130,
           "kind": "FunctionDef"
         },
         {
           "name": "_result",
-          "line": 159,
+          "line": 160,
           "kind": "FunctionDef"
         },
         {
           "name": "_saved_admitted_plan",
-          "line": 170,
+          "line": 171,
           "kind": "FunctionDef"
         },
         {
           "name": "prepare_startup",
-          "line": 196,
+          "line": 197,
           "kind": "FunctionDef"
         },
         {
           "name": "prepare_chat",
-          "line": 203,
+          "line": 204,
           "kind": "FunctionDef"
         }
       ]
@@ -24574,8 +24885,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/chat_selection.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "c3993cdf1eaa7fd201a2f1773bb7082e0874d1474623a924d690cb7c20892834",
-      "lines": 48,
+      "sha256": "8e2078629bc10ecd5cf26c59a810f51886d45130f27720e47bbd60f3ed5c584b",
+      "lines": 50,
       "overview": "Shared size/variant mapping for the chat slider and model Settings.",
       "symbols": [
         {
@@ -24844,8 +25155,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/effort_policy.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "7b9aced1a831ad6ace9eaf30a79b07a285b0a579451f1a9e03d8ecc56989b45f",
-      "lines": 381,
+      "sha256": "39033d485e2983bdba52396b901bab31fe9a0f843836de3da0d9cb4b78f2b440",
+      "lines": 391,
       "overview": "Chat effort preferences and admission, without launching or reconfiguring models.",
       "symbols": [
         {
@@ -24890,47 +25201,47 @@
         },
         {
           "name": "_model_for",
-          "line": 140,
+          "line": 142,
           "kind": "FunctionDef"
         },
         {
           "name": "_plan",
-          "line": 177,
+          "line": 179,
           "kind": "FunctionDef"
         },
         {
           "name": "capabilities",
-          "line": 219,
+          "line": 226,
           "kind": "FunctionDef"
         },
         {
           "name": "require_chat_plan",
-          "line": 261,
+          "line": 268,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_preferences",
-          "line": 276,
+          "line": 286,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_effort",
-          "line": 302,
+          "line": 312,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_environment",
-          "line": 330,
+          "line": 340,
           "kind": "FunctionDef"
         },
         {
           "name": "image_steps",
-          "line": 348,
+          "line": 358,
           "kind": "FunctionDef"
         },
         {
           "name": "sd15_workflow_steps",
-          "line": 372,
+          "line": 382,
           "kind": "FunctionDef"
         }
       ]
@@ -26135,6 +26446,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Mac/PortalAI/Agent/metal_hardware.py",
+      "platform": "Mac",
+      "component": "Agent",
+      "sha256": "334884f22da1bbd6eebbb8227e24379e4977499ce0cb60d734c4ef875c3db7f9",
+      "lines": 30,
+      "overview": "Query Metal's public unified-memory property without host Python packages.",
+      "symbols": [
+        {
+          "name": "unified_devices",
+          "line": 5,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Mac/PortalAI/Agent/mission_accounts.py",
       "platform": "Mac",
       "component": "Agent",
@@ -26628,8 +26954,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/model_preferences.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "ef6799c1f1c40a5b027b8ab00f1ac4867654213915a418ed12939661206e9afd",
-      "lines": 127,
+      "sha256": "a38573e780f2b0d9dc80800722ac0f0b8091f8ca9a4a3c4a53c90ba13e884f62",
+      "lines": 133,
       "overview": "Portable, profile-scoped model choices; public assets/reserves stay shared.",
       "symbols": [
         {
@@ -26639,27 +26965,27 @@
         },
         {
           "name": "media_variant",
-          "line": 33,
+          "line": 34,
           "kind": "FunctionDef"
         },
         {
           "name": "validate",
-          "line": 38,
+          "line": 39,
           "kind": "FunctionDef"
         },
         {
           "name": "merge",
-          "line": 60,
+          "line": 64,
           "kind": "FunctionDef"
         },
         {
           "name": "effective",
-          "line": 69,
+          "line": 73,
           "kind": "FunctionDef"
         },
         {
           "name": "save",
-          "line": 89,
+          "line": 95,
           "kind": "FunctionDef"
         }
       ]
@@ -27250,6 +27576,41 @@
         {
           "name": "edit",
           "line": 106,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Agent/native_streaming.py",
+      "platform": "Mac",
+      "component": "Agent",
+      "sha256": "96340f24b237f5b39bc178861685d6a411429fe977fd637eac21b751ef492b24",
+      "lines": 105,
+      "overview": "Portable native inference planning; no model copies or host dependencies.",
+      "symbols": [
+        {
+          "name": "model_files",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "weight_bytes",
+          "line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "placement",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "describe",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "io_lower_bound",
+          "line": 97,
           "kind": "FunctionDef"
         }
       ]
@@ -27972,8 +28333,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/runtime_policy.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "68c06051a2c2a5cf694d58c056d00e92c59f87dcf954d9547130bc2b38663007",
-      "lines": 460,
+      "sha256": "604e4d152335a5b55e57336e7d002ffe5fddbd032a130f7e680a9ec32b65e7fb",
+      "lines": 474,
       "overview": "Portable hardware/model selection. Standard library only; no host installs.",
       "symbols": [
         {
@@ -27998,87 +28359,87 @@
         },
         {
           "name": "load_effective_policy",
-          "line": 88,
+          "line": 90,
           "kind": "FunctionDef"
         },
         {
           "name": "model_variant",
-          "line": 93,
+          "line": 95,
           "kind": "FunctionDef"
         },
         {
           "name": "automatic_models",
-          "line": 97,
+          "line": 99,
           "kind": "FunctionDef"
         },
         {
           "name": "atomic_json",
-          "line": 108,
+          "line": 110,
           "kind": "FunctionDef"
         },
         {
           "name": "portable_env",
-          "line": 121,
+          "line": 123,
           "kind": "FunctionDef"
         },
         {
           "name": "run_probe",
-          "line": 144,
+          "line": 146,
           "kind": "FunctionDef"
         },
         {
           "name": "_windows_memory_status",
-          "line": 157,
+          "line": 159,
           "kind": "FunctionDef"
         },
         {
           "name": "memory_info",
-          "line": 169,
+          "line": 171,
           "kind": "FunctionDef"
         },
         {
           "name": "detect_hardware",
-          "line": 190,
+          "line": 192,
           "kind": "FunctionDef"
         },
         {
           "name": "storage_budget",
-          "line": 210,
+          "line": 212,
           "kind": "FunctionDef"
         },
         {
           "name": "require_space",
-          "line": 225,
+          "line": 227,
           "kind": "FunctionDef"
         },
         {
           "name": "runtime_candidates",
-          "line": 232,
+          "line": 234,
           "kind": "FunctionDef"
         },
         {
           "name": "runtime_installation_issues",
-          "line": 245,
+          "line": 247,
           "kind": "FunctionDef"
         },
         {
           "name": "choose_backend",
-          "line": 269,
+          "line": 271,
           "kind": "FunctionDef"
         },
         {
           "name": "select_model",
-          "line": 322,
+          "line": 331,
           "kind": "FunctionDef"
         },
         {
           "name": "build_plan",
-          "line": 395,
+          "line": 407,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_plan",
-          "line": 414,
+          "line": 428,
           "kind": "FunctionDef"
         }
       ]
@@ -28794,6 +29155,66 @@
           "name": "SfxBridge",
           "line": 23,
           "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Agent/streaming_engine.py",
+      "platform": "Mac",
+      "component": "Agent",
+      "sha256": "90f2a861bbcdc82bfd88f01ff52757809bd30da2b5e10104b1a577a86c478067",
+      "lines": 148,
+      "overview": "PortalAI-owned policy for its independent native expert-cache implementation.",
+      "symbols": [
+        {
+          "name": "resolve_selection",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "register_installed",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "runtime",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "metadata",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "placement",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "command_options",
+          "line": 139,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Agent/streaming_metadata.py",
+      "platform": "Mac",
+      "component": "Agent",
+      "sha256": "b495f9baaa8f4389baa607fce675fc27583ff085d690b2f7ea5ee72941ebcfe3",
+      "lines": 87,
+      "overview": "Bounded GGUF metadata inspection for PortalAI's independent streaming planner.",
+      "symbols": [
+        {
+          "name": "inspect",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "summarize",
+          "line": 67,
+          "kind": "FunctionDef"
         }
       ]
     },
@@ -29554,6 +29975,26 @@
           "name": "VoiceBridge",
           "line": 23,
           "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Agent/vulkan_hardware.py",
+      "platform": "Mac",
+      "component": "Agent",
+      "sha256": "58e8942d12e7546be3adac9a0753d600f06565e26805039a6e434b203126666d",
+      "lines": 48,
+      "overview": "Read Vulkan's physical device type; do not infer dedicated RAM from a brand.",
+      "symbols": [
+        {
+          "name": "device_types",
+          "line": 7,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "shared_memory",
+          "line": 45,
+          "kind": "FunctionDef"
         }
       ]
     },
@@ -30681,28 +31122,28 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/bundle_inventory.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "998fcfb8082fb2b7a2c2052e697650d9671defdfc76fa739060e1a17a27c85d8",
-      "lines": 203,
+      "sha256": "f63d82c767f680fd2d5b278a972659972a0e109bad810ac1ff9eefa82575120d",
+      "lines": 216,
       "overview": "Current portable capabilities for Settings, Installed and diagnostics.",
       "symbols": [
         {
           "name": "file_state",
-          "line": 25,
+          "line": 31,
           "kind": "FunctionDef"
         },
         {
           "name": "inventory",
-          "line": 38,
+          "line": 44,
           "kind": "FunctionDef"
         },
         {
           "name": "installed_rows",
-          "line": 57,
+          "line": 70,
           "kind": "FunctionDef"
         },
         {
           "name": "media_model_files",
-          "line": 183,
+          "line": 196,
           "kind": "FunctionDef"
         }
       ]
@@ -30796,8 +31237,8 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/chat_effort_ui.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "b364ebf41295576273341f07f5715bfd27321d805ed7be12c420c70c20183701",
-      "lines": 350,
+      "sha256": "052fed29f4eeb47c35223aa69e0b3149df00ebd706e231cfea0580bd1e59dabd",
+      "lines": 364,
       "overview": "Compact chat effort controls; model switching is delegated to the lifecycle API.",
       "symbols": [
         {
@@ -33805,7 +34246,7 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/release_version.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "62307ff0ff7964d9c268fd6a2a416530a5bfdb0d32d70eb3767bff0b1eb6dbde",
+      "sha256": "dd23d4bd0c0cf5c51a0f7dc985524788c433d9c9759170cdb013f921d493b07f",
       "lines": 2,
       "overview": "Verified PortalAI distribution version.",
       "symbols": []
@@ -34029,8 +34470,8 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/settings_page.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "8cd23d894bbba7e3c3c2f2d0e0e8b7220a7a841ccd68c3b27d5b075dac6d15d2",
-      "lines": 470,
+      "sha256": "1b8937e980d4260647d18eef55fb187eb9ca63e1997ff1881c493ff7da61fd27",
+      "lines": 475,
       "overview": "Visible themed settings, independent of the GUI's lifecycle buttons.",
       "symbols": [
         {
@@ -34040,37 +34481,37 @@
         },
         {
           "name": "model_inventory_note",
-          "line": 25,
+          "line": 26,
           "kind": "FunctionDef"
         },
         {
           "name": "save_settings",
-          "line": 30,
+          "line": 31,
           "kind": "FunctionDef"
         },
         {
           "name": "media_fit",
-          "line": 54,
+          "line": 56,
           "kind": "FunctionDef"
         },
         {
           "name": "SettingsPage",
-          "line": 94,
+          "line": 96,
           "kind": "ClassDef"
         },
         {
           "name": "validated_storage",
-          "line": 403,
+          "line": 408,
           "kind": "FunctionDef"
         },
         {
           "name": "save_storage_settings",
-          "line": 416,
+          "line": 421,
           "kind": "FunctionDef"
         },
         {
           "name": "StorageReservesPage",
-          "line": 423,
+          "line": 428,
           "kind": "ClassDef"
         }
       ]
@@ -36776,8 +37217,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_effort_policy.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "cd0c8007b05901cc844b7ae6ed07b25d41b75060d09284005c2e000332a3092c",
-      "lines": 290,
+      "sha256": "469b19c39f8a41794ef3ede039622a8de0777cb88a5173eebad8d52448b53887",
+      "lines": 292,
       "overview": "",
       "symbols": [
         {
@@ -36857,6 +37298,21 @@
       "symbols": [
         {
           "name": "FreshInstallAccountsTests",
+          "line": 15,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_glm_variants.py",
+      "platform": "Mac",
+      "component": "Maintenance",
+      "sha256": "5012ff7be709d75d4ec42d0abaf8676621396ec50ad30e2ea3ab2ba7ee85e8ca",
+      "lines": 112,
+      "overview": "Edition migration, GUI split-file inventory, and pinned download regression tests.",
+      "symbols": [
+        {
+          "name": "GLMVariantTests",
           "line": 15,
           "kind": "ClassDef"
         }
@@ -37553,6 +38009,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_metal_memory.py",
+      "platform": "Mac",
+      "component": "Maintenance",
+      "sha256": "99c3f42ebbe9816a50ff9c62b79c82b41fed5d1b8bcfaff876737b650eed51a9",
+      "lines": 28,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "MetalMemory",
+          "line": 9,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_mission_accounts.py",
       "platform": "Mac",
       "component": "Maintenance",
@@ -38097,6 +38568,21 @@
       "symbols": [
         {
           "name": "RichTests",
+          "line": 13,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_native_streaming.py",
+      "platform": "Mac",
+      "component": "Maintenance",
+      "sha256": "4f052c99ef55e04a8f33e0735be53dc0ab4d55ad7851b7e60978c8a93a21b282",
+      "lines": 83,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "NativeMemoryTests",
           "line": 13,
           "kind": "ClassDef"
         }
@@ -39161,8 +39647,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_runtime_policy.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "bb8aa147bcd39e33e0af54bdaf0ba25c4e8ba097ea50a45ba35b73289ea12215",
-      "lines": 163,
+      "sha256": "df65f42911cf4800358957628f0f96e9a0424dafe485197faf3e253b70e6d3d4",
+      "lines": 165,
       "overview": "",
       "symbols": [
         {
@@ -39563,6 +40049,56 @@
       ]
     },
     {
+      "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_streaming_download.py",
+      "platform": "Mac",
+      "component": "Maintenance",
+      "sha256": "be030ae4ef51354155ce6a72f000f66699baab09de3b85b70a8dac6b52500545",
+      "lines": 40,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "DownloadIntegrity",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_streaming_engine.py",
+      "platform": "Mac",
+      "component": "Maintenance",
+      "sha256": "fc7d1739c9ced10588e30ade6b89b4b1f7edc5615a52949e2bb5f6da7dd519d7",
+      "lines": 91,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "StreamingAdmission",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_streaming_metadata.py",
+      "platform": "Mac",
+      "component": "Maintenance",
+      "sha256": "c6294e68fc73ad83166109724077797e34440cad21f7f8fe24e9c07fbc17a574",
+      "lines": 46,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "string",
+          "line": 7,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "SplitMetadata",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_suite_installer.py",
       "platform": "Mac",
       "component": "Maintenance",
@@ -39883,6 +40419,21 @@
         {
           "name": "VMTests",
           "line": 14,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
+      "platform": "Mac",
+      "component": "Maintenance",
+      "sha256": "f9eb2575a16e16ca2b31f3652202122b7d2cfed620be20b03207a88f5c3a3919",
+      "lines": 18,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "PhysicalMemory",
+          "line": 7,
           "kind": "ClassDef"
         }
       ]
@@ -40995,8 +41546,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Tools/choose_optional_models.py",
       "platform": "Mac",
       "component": "Tools",
-      "sha256": "ca317a927be80eaefc5dbe90f16f85f0c8d5af942720ec57c1f326136e300992",
-      "lines": 118,
+      "sha256": "7809a8043c1b38fba1f5fec06b7e25acd6f76581d1f225fce9161d8fcd38772b",
+      "lines": 121,
       "overview": "Native installer model choices. Downloads happen only after explicit review.",
       "symbols": [
         {
@@ -42134,6 +42685,56 @@
         {
           "name": "main",
           "line": 179,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Mac/PortalAI/Tools/install_native_streaming.py",
+      "platform": "Mac",
+      "component": "Tools",
+      "sha256": "e5847d4ac25c4f36d058126b7749619c45a5bfffbf1ec9b5bbb329ceba32b39e",
+      "lines": 137,
+      "overview": "Install optional pinned native streaming assets onto this portable drive.",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "catalog",
+          "line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "runtime_key",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "progress",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_runtime",
+          "line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_model",
+          "line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_selection",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "choose",
+          "line": 100,
           "kind": "FunctionDef"
         }
       ]
@@ -45538,53 +46139,53 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/academic_policy.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "fbb17eddbb18566d86631e5b802809e3fba3fa8dec933834045c3fcf72faf426",
-      "lines": 151,
+      "sha256": "0816e4cd28df1b1d4161f3344c71059ea518d0d04c438c6ceae14878d69f055d",
+      "lines": 152,
       "overview": "Policy compiled into the Academic edition; no preference or environment opt-out.",
       "symbols": [
         {
           "name": "blocked_name",
-          "line": 28,
+          "line": 29,
           "kind": "FunctionDef"
         },
         {
           "name": "asset_allowed",
-          "line": 36,
+          "line": 37,
           "kind": "FunctionDef"
         },
         {
           "name": "require_asset",
-          "line": 52,
+          "line": 53,
           "kind": "FunctionDef"
         },
         {
           "name": "standard_selection",
-          "line": 57,
+          "line": 58,
           "kind": "FunctionDef"
         },
         {
           "name": "enforce_policy",
-          "line": 61,
+          "line": 62,
           "kind": "FunctionDef"
         },
         {
           "name": "instruction_suffix",
-          "line": 73,
+          "line": 74,
           "kind": "FunctionDef"
         },
         {
           "name": "check_workflow",
-          "line": 87,
+          "line": 88,
           "kind": "FunctionDef"
         },
         {
           "name": "validate_installer_manifest",
-          "line": 124,
+          "line": 125,
           "kind": "FunctionDef"
         },
         {
           "name": "bind_help",
-          "line": 134,
+          "line": 135,
           "kind": "FunctionDef"
         }
       ]
@@ -45998,8 +46599,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/ai_tools.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "956e05937bd711c7dc74054aed68faa2678764531d43888e2c9984c43cebc310",
-      "lines": 3028,
+      "sha256": "eb74aba70c7f61eb4bb4e39fa8a40cd0a338b1d0a3b6208637f43995edc33ad8",
+      "lines": 3081,
       "overview": "",
       "symbols": [
         {
@@ -46109,227 +46710,227 @@
         },
         {
           "name": "_exclusive_pipeline",
-          "line": 480,
+          "line": 491,
           "kind": "FunctionDef"
         },
         {
           "name": "_gpu_state_path",
-          "line": 511,
+          "line": 522,
           "kind": "FunctionDef"
         },
         {
           "name": "_workflow_models",
-          "line": 517,
+          "line": 528,
           "kind": "FunctionDef"
         },
         {
           "name": "_generate_selected_music",
-          "line": 540,
+          "line": 551,
           "kind": "FunctionDef"
         },
         {
           "name": "_set_gpu_state",
-          "line": 571,
+          "line": 582,
           "kind": "FunctionDef"
         },
         {
           "name": "_clear_gpu_state",
-          "line": 586,
+          "line": 597,
           "kind": "FunctionDef"
         },
         {
           "name": "_acestep_model_labels",
-          "line": 603,
+          "line": 614,
           "kind": "FunctionDef"
         },
         {
           "name": "_add_variant_flags",
-          "line": 618,
+          "line": 629,
           "kind": "FunctionDef"
         },
         {
           "name": "_extract_target",
-          "line": 624,
+          "line": 635,
           "kind": "FunctionDef"
         },
         {
           "name": "_auto_route",
-          "line": 644,
+          "line": 655,
           "kind": "FunctionDef"
         },
         {
           "name": "_run_mask",
-          "line": 657,
+          "line": 668,
           "kind": "FunctionDef"
         },
         {
           "name": "_run_inpaint",
-          "line": 670,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "_find_ffmpeg",
           "line": 681,
           "kind": "FunctionDef"
         },
         {
+          "name": "_find_ffmpeg",
+          "line": 692,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "_find_ffprobe",
-          "line": 688,
+          "line": 699,
           "kind": "FunctionDef"
         },
         {
           "name": "_media_duration_seconds",
-          "line": 695,
+          "line": 706,
           "kind": "FunctionDef"
         },
         {
           "name": "_looks_like_visible_dialogue",
-          "line": 730,
+          "line": 741,
           "kind": "FunctionDef"
         },
         {
           "name": "_is_portableai_voice_output",
-          "line": 738,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "_runtime_media_path",
           "line": 749,
           "kind": "FunctionDef"
         },
         {
+          "name": "_runtime_media_path",
+          "line": 760,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "_fit_video_to_duration",
-          "line": 755,
+          "line": 766,
           "kind": "FunctionDef"
         },
         {
           "name": "_fit_audio_to_duration",
-          "line": 792,
+          "line": 803,
           "kind": "FunctionDef"
         },
         {
           "name": "_prepare_existing_video_dialogue",
-          "line": 820,
+          "line": 831,
           "kind": "FunctionDef"
         },
         {
           "name": "_prepare_generated_dialogue_video",
-          "line": 836,
+          "line": 847,
           "kind": "FunctionDef"
         },
         {
           "name": "_generate_dialogue_motion",
-          "line": 853,
+          "line": 864,
           "kind": "FunctionDef"
         },
         {
           "name": "_sync_dialogue_segments",
-          "line": 887,
+          "line": 898,
           "kind": "FunctionDef"
         },
         {
           "name": "_finalize_dialogue_track",
-          "line": 919,
+          "line": 930,
           "kind": "FunctionDef"
         },
         {
           "name": "_wan_length_for_duration",
-          "line": 958,
+          "line": 969,
           "kind": "FunctionDef"
         },
         {
           "name": "_dialogue_voice",
-          "line": 964,
+          "line": 975,
           "kind": "FunctionDef"
         },
         {
           "name": "_run_ffmpeg",
-          "line": 978,
+          "line": 989,
           "kind": "FunctionDef"
         },
         {
           "name": "_audio_chain",
-          "line": 1001,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "_generic_mixmux",
           "line": 1012,
           "kind": "FunctionDef"
         },
         {
+          "name": "_generic_mixmux",
+          "line": 1023,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "_sound_video",
-          "line": 1070,
+          "line": 1081,
           "kind": "FunctionDef"
         },
         {
           "name": "_video_stream_info",
-          "line": 1179,
+          "line": 1190,
           "kind": "FunctionDef"
         },
         {
           "name": "_align16",
-          "line": 1231,
+          "line": 1242,
           "kind": "FunctionDef"
         },
         {
           "name": "_vace_dimensions",
-          "line": 1235,
+          "line": 1246,
           "kind": "FunctionDef"
         },
         {
           "name": "_vace_model_length",
-          "line": 1271,
+          "line": 1282,
           "kind": "FunctionDef"
         },
         {
           "name": "_extract_vace_control_chunk",
-          "line": 1278,
+          "line": 1289,
           "kind": "FunctionDef"
         },
         {
           "name": "_trim_generated_chunk",
-          "line": 1296,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "_extract_last_frame",
           "line": 1307,
           "kind": "FunctionDef"
         },
         {
+          "name": "_extract_last_frame",
+          "line": 1318,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "_concat_vace_chunks",
-          "line": 1314,
+          "line": 1325,
           "kind": "FunctionDef"
         },
         {
           "name": "_restore_source_audio",
-          "line": 1338,
+          "line": 1349,
           "kind": "FunctionDef"
         },
         {
           "name": "_generate_matched_music_serial",
-          "line": 1357,
+          "line": 1368,
           "kind": "FunctionDef"
         },
         {
           "name": "_science_execution_profile",
-          "line": 1412,
+          "line": 1423,
           "kind": "FunctionDef"
         },
         {
           "name": "_hardware_audio_inpaint",
-          "line": 1432,
+          "line": 1443,
           "kind": "FunctionDef"
         },
         {
           "name": "version_metadata",
-          "line": 1441,
+          "line": 1452,
           "kind": "FunctionDef"
         },
         {
           "name": "main",
-          "line": 1471,
+          "line": 1482,
           "kind": "FunctionDef"
         }
       ]
@@ -46483,7 +47084,7 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/assistant_guidance.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "463dacfa69015046ec75e8d349a76fc07dc83f6041508d7fa34dae9fbf32d133",
+      "sha256": "0a68671a73286efb13495e59e058693b06be623eadc9a44afc10ab52fe4c9032",
       "lines": 84,
       "overview": "Current, compact operating guidance for the native Nice chat harness.",
       "symbols": [
@@ -46678,8 +47279,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/browser_use_worker.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "9a798e937b90259cea46cbaad314b16265ab86485cb171dd05655c4b7c8b3148",
-      "lines": 185,
+      "sha256": "e9b0a44e71b8f75405af19b8090f7ca4e5d316feb686f724f0ae2dc20099cea3",
+      "lines": 186,
       "overview": "Owned browser-use/CDP worker with a small structured accessibility interface.",
       "symbols": [
         {
@@ -46689,7 +47290,7 @@
         },
         {
           "name": "main",
-          "line": 164,
+          "line": 165,
           "kind": "AsyncFunctionDef"
         }
       ]
@@ -46718,8 +47319,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/chat_model_switch.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "76975671529632e57e977decd19d1fea4adb3dbd3f8dfc2a93ecb81e18663d76",
-      "lines": 418,
+      "sha256": "0f0cfb67c3a3d63b38f9f441b7a2bfcad5a285b34fab908d8f07db5634601ccf",
+      "lines": 422,
       "overview": "Apply chat effort between requests with owned, generation-fenced model recovery.",
       "symbols": [
         {
@@ -46749,47 +47350,47 @@
         },
         {
           "name": "_require_idle",
-          "line": 111,
+          "line": 113,
           "kind": "FunctionDef"
         },
         {
           "name": "_spawn",
-          "line": 132,
+          "line": 134,
           "kind": "FunctionDef"
         },
         {
           "name": "_full_gpu_plan",
-          "line": 162,
+          "line": 164,
           "kind": "FunctionDef"
         },
         {
           "name": "_result",
-          "line": 169,
+          "line": 171,
           "kind": "FunctionDef"
         },
         {
           "name": "_saved_admitted_plan",
-          "line": 180,
+          "line": 182,
           "kind": "FunctionDef"
         },
         {
           "name": "prepare_startup",
-          "line": 206,
+          "line": 208,
           "kind": "FunctionDef"
         },
         {
           "name": "prepare_chat",
-          "line": 213,
+          "line": 215,
           "kind": "FunctionDef"
         },
         {
           "name": "prepare_request",
-          "line": 367,
+          "line": 371,
           "kind": "FunctionDef"
         },
         {
           "name": "finish_request",
-          "line": 406,
+          "line": 410,
           "kind": "FunctionDef"
         }
       ]
@@ -46838,8 +47439,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/chat_selection.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "03643d6db552d68d5bd7e16c7e4eed3a799434f5ab985eb8037c88fe21b95072",
-      "lines": 50,
+      "sha256": "02925acb2308bac6f1fc708b3b6896cb5780bf1e7f8c9fc774c035ba537b158d",
+      "lines": 52,
       "overview": "Shared size/variant mapping for the chat slider and model Settings.",
       "symbols": [
         {
@@ -46983,8 +47584,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/comfy_bridge.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "8b757a55d57888d9396a20ec6728013442654a2a995701b2075a54279564ce6e",
-      "lines": 513,
+      "sha256": "84be8aac10e6f8e29e941e51f94b2e26133f21964ac623350abf67bec562fd3f",
+      "lines": 546,
       "overview": "",
       "symbols": [
         {
@@ -47093,23 +47694,28 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/desktop_control.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "08ee16e16b0d522207fa7c70a38da67bdbf8a9e17bd6eb481491add824bf64a8",
-      "lines": 299,
+      "sha256": "9ad99d90353831df87dcfbb3f9da9f1a9ee3beca10f459fffbb6b373a89c1505",
+      "lines": 367,
       "overview": "Session-only Windows desktop grants and observed, bounded native input.",
       "symbols": [
         {
+          "name": "key_codes",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "desktop",
-          "line": 21,
+          "line": 27,
           "kind": "FunctionDef"
         },
         {
           "name": "revoke",
-          "line": 30,
+          "line": 36,
           "kind": "FunctionDef"
         },
         {
           "name": "Desktop",
-          "line": 35,
+          "line": 41,
           "kind": "ClassDef"
         }
       ]
@@ -47213,8 +47819,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/effort_policy.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "af8a16344cf96dbb876972f04c9c145813f19745dc3f367942ab8cff84f0a8c0",
-      "lines": 385,
+      "sha256": "e35bd7eab11d1190d98fb3ac9acc1819cc889d2de72d191431bb9165e70e5add",
+      "lines": 396,
       "overview": "Chat effort preferences and admission, without launching or reconfiguring models.",
       "symbols": [
         {
@@ -47229,77 +47835,77 @@
         },
         {
           "name": "save_preferences",
-          "line": 54,
+          "line": 55,
           "kind": "FunctionDef"
         },
         {
           "name": "_slow_hardware",
-          "line": 78,
+          "line": 79,
           "kind": "FunctionDef"
         },
         {
           "name": "_base",
-          "line": 85,
+          "line": 86,
           "kind": "FunctionDef"
         },
         {
           "name": "check_chat_permission",
-          "line": 97,
+          "line": 98,
           "kind": "FunctionDef"
         },
         {
           "name": "_model_preference",
-          "line": 122,
+          "line": 123,
           "kind": "FunctionDef"
         },
         {
           "name": "chat_policy_signature",
-          "line": 129,
+          "line": 130,
           "kind": "FunctionDef"
         },
         {
           "name": "_model_for",
-          "line": 142,
+          "line": 145,
           "kind": "FunctionDef"
         },
         {
           "name": "_plan",
-          "line": 179,
+          "line": 182,
           "kind": "FunctionDef"
         },
         {
           "name": "capabilities",
-          "line": 221,
+          "line": 229,
           "kind": "FunctionDef"
         },
         {
           "name": "require_chat_plan",
-          "line": 265,
+          "line": 273,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_preferences",
-          "line": 280,
+          "line": 291,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_effort",
-          "line": 306,
+          "line": 317,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_environment",
-          "line": 334,
+          "line": 345,
           "kind": "FunctionDef"
         },
         {
           "name": "image_steps",
-          "line": 352,
+          "line": 363,
           "kind": "FunctionDef"
         },
         {
           "name": "sd15_workflow_steps",
-          "line": 376,
+          "line": 387,
           "kind": "FunctionDef"
         }
       ]
@@ -48414,6 +49020,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Agent/media_timing.py",
+      "platform": "Windows",
+      "component": "Agent",
+      "sha256": "11a030986969b2bb203e1d3be983661ae538f09d8deb77cc85d436ffab7f143c",
+      "lines": 33,
+      "overview": "Bounded scalar phase timings: no model imports, samples, identifiers or files.",
+      "symbols": [
+        {
+          "name": "PhaseTimings",
+          "line": 8,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Agent/media_url.py",
       "platform": "Windows",
       "component": "Agent",
@@ -48554,6 +49175,21 @@
         {
           "name": "main",
           "line": 340,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Agent/metal_hardware.py",
+      "platform": "Windows",
+      "component": "Agent",
+      "sha256": "334884f22da1bbd6eebbb8227e24379e4977499ce0cb60d734c4ef875c3db7f9",
+      "lines": 30,
+      "overview": "Query Metal's public unified-memory property without host Python packages.",
+      "symbols": [
+        {
+          "name": "unified_devices",
+          "line": 5,
           "kind": "FunctionDef"
         }
       ]
@@ -49067,38 +49703,38 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/model_preferences.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "a78d56c8293fbbfb6bd0c75397cd34a88e0c491192406ccca0d86da46dc67dd7",
-      "lines": 135,
+      "sha256": "21168a46d242463a5f21e7e93822d7d9b4334f1354d79d85a3bee45604ea7df6",
+      "lines": 143,
       "overview": "Portable, profile-scoped model choices; public assets/reserves stay shared.",
       "symbols": [
         {
           "name": "personal",
-          "line": 23,
+          "line": 25,
           "kind": "FunctionDef"
         },
         {
           "name": "media_variant",
-          "line": 36,
+          "line": 39,
           "kind": "FunctionDef"
         },
         {
           "name": "validate",
-          "line": 41,
+          "line": 44,
           "kind": "FunctionDef"
         },
         {
           "name": "merge",
-          "line": 68,
+          "line": 74,
           "kind": "FunctionDef"
         },
         {
           "name": "effective",
-          "line": 77,
+          "line": 83,
           "kind": "FunctionDef"
         },
         {
           "name": "save",
-          "line": 97,
+          "line": 105,
           "kind": "FunctionDef"
         }
       ]
@@ -49107,8 +49743,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/model_variants.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "b4da5d7b699e8b399be9f05de1b9a1622869a58de3d2004654245ed34deaa858",
-      "lines": 266,
+      "sha256": "34d425c682cac0364b0bcb791b7b43079105bb4f9085f0b745eb66d58e742d5a",
+      "lines": 267,
       "overview": "Public model/adapter catalog, not authorization or hardware admission.",
       "symbols": [
         {
@@ -49123,17 +49759,17 @@
         },
         {
           "name": "catalog",
-          "line": 197,
+          "line": 198,
           "kind": "FunctionDef"
         },
         {
           "name": "require_flux_alternate",
-          "line": 230,
+          "line": 231,
           "kind": "FunctionDef"
         },
         {
           "name": "first_pass",
-          "line": 240,
+          "line": 241,
           "kind": "FunctionDef"
         }
       ]
@@ -49657,7 +50293,7 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/native_flux.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "38ff0b4a3e8bcbc771961b5edd6e0d5e6d6c591a4dd72c56b1592adffde16505",
+      "sha256": "b31801d4f1fbfc7eeb8131f2682933b0455e73ad2eda4a95e06778e41a616816",
       "lines": 133,
       "overview": "Bounded FLUX Klein 4B generation/editing on bundled CPU/Vulkan engines.",
       "symbols": [
@@ -49689,6 +50325,41 @@
         {
           "name": "edit",
           "line": 106,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Agent/native_streaming.py",
+      "platform": "Windows",
+      "component": "Agent",
+      "sha256": "96340f24b237f5b39bc178861685d6a411429fe977fd637eac21b751ef492b24",
+      "lines": 105,
+      "overview": "Portable native inference planning; no model copies or host dependencies.",
+      "symbols": [
+        {
+          "name": "model_files",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "weight_bytes",
+          "line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "placement",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "describe",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "io_lower_bound",
+          "line": 97,
           "kind": "FunctionDef"
         }
       ]
@@ -49757,7 +50428,7 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/open_computer_use.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "d04c552bea2aea5cf35aa428bb71504a26d7e3d476ea95f50d0282dbddb8de13",
+      "sha256": "5e1c8887c54fbcfc92940f4a852e6367c1ff052447d71e19e9071c91c9e9eead",
       "lines": 61,
       "overview": "Portable iFurySt/open-computer-use UIA adapter inside Desktop's grants.",
       "symbols": [
@@ -50111,8 +50782,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/profile_paths.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "98d6ff3d5eb530692c33da96510404bf6c0d498fefcc2e20263903f61b0a429f",
-      "lines": 251,
+      "sha256": "3b4b7f915d3f27e5a8b9579f81d56e5bc7be1e80a3be4934e86db30d268da3c5",
+      "lines": 259,
       "overview": "Resolve private files for one captured PortalAI login, keeping asset paths stable.",
       "symbols": [
         {
@@ -50121,53 +50792,58 @@
           "kind": "ClassDef"
         },
         {
-          "name": "enabled",
+          "name": "UndeclaredPrivatePath",
           "line": 41,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "enabled",
+          "line": 45,
           "kind": "FunctionDef"
         },
         {
           "name": "_identifier",
-          "line": 54,
+          "line": 58,
           "kind": "FunctionDef"
         },
         {
           "name": "workspace_root",
-          "line": 60,
+          "line": 64,
           "kind": "FunctionDef"
         },
         {
           "name": "_contained",
-          "line": 67,
+          "line": 71,
           "kind": "FunctionDef"
         },
         {
           "name": "capture",
-          "line": 83,
+          "line": 87,
           "kind": "FunctionDef"
         },
         {
           "name": "_relative",
-          "line": 103,
+          "line": 107,
           "kind": "FunctionDef"
         },
         {
           "name": "is_private",
-          "line": 114,
+          "line": 118,
           "kind": "FunctionDef"
         },
         {
           "name": "private_path",
-          "line": 120,
+          "line": 124,
           "kind": "FunctionDef"
         },
         {
           "name": "_migrated_reference_target",
-          "line": 140,
+          "line": 148,
           "kind": "FunctionDef"
         },
         {
           "name": "resolve_reference",
-          "line": 174,
+          "line": 182,
           "kind": "FunctionDef"
         }
       ]
@@ -50383,6 +51059,46 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Agent/qwen_image_edit.py",
+      "platform": "Windows",
+      "component": "Agent",
+      "sha256": "7a04c10268a77cfa2ac20c8b990a81c3e64e8df048e16929b93c1338b401e60a",
+      "lines": 107,
+      "overview": "Optional Qwen 2511 editor: bounded native multi-reference Comfy graph.",
+      "symbols": [
+        {
+          "name": "assets",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "missing_assets",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "preference",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "plan",
+          "line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "workflow",
+          "line": 70,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_nodes",
+          "line": 105,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Agent/qwen_voice_acceleration.py",
       "platform": "Windows",
       "component": "Agent",
@@ -50591,8 +51307,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/runtime_policy.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "3202ddfdfd63c046e6bc4bcc7ad56a90da778ef45b6951a97faf8fa82adc7ecb",
-      "lines": 473,
+      "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0",
+      "lines": 487,
       "overview": "Portable hardware/model selection. Standard library only; no host installs.",
       "symbols": [
         {
@@ -50617,87 +51333,87 @@
         },
         {
           "name": "load_effective_policy",
-          "line": 93,
+          "line": 95,
           "kind": "FunctionDef"
         },
         {
           "name": "model_variant",
-          "line": 98,
+          "line": 100,
           "kind": "FunctionDef"
         },
         {
           "name": "automatic_models",
-          "line": 102,
+          "line": 104,
           "kind": "FunctionDef"
         },
         {
           "name": "atomic_json",
-          "line": 111,
+          "line": 113,
           "kind": "FunctionDef"
         },
         {
           "name": "portable_env",
-          "line": 124,
+          "line": 126,
           "kind": "FunctionDef"
         },
         {
           "name": "run_probe",
-          "line": 147,
+          "line": 149,
           "kind": "FunctionDef"
         },
         {
           "name": "_windows_memory_status",
-          "line": 160,
+          "line": 162,
           "kind": "FunctionDef"
         },
         {
           "name": "memory_info",
-          "line": 172,
+          "line": 174,
           "kind": "FunctionDef"
         },
         {
           "name": "detect_hardware",
-          "line": 193,
+          "line": 195,
           "kind": "FunctionDef"
         },
         {
           "name": "storage_budget",
-          "line": 213,
+          "line": 215,
           "kind": "FunctionDef"
         },
         {
           "name": "require_space",
-          "line": 235,
+          "line": 237,
           "kind": "FunctionDef"
         },
         {
           "name": "runtime_candidates",
-          "line": 242,
+          "line": 244,
           "kind": "FunctionDef"
         },
         {
           "name": "runtime_installation_issues",
-          "line": 255,
+          "line": 257,
           "kind": "FunctionDef"
         },
         {
           "name": "choose_backend",
-          "line": 279,
+          "line": 281,
           "kind": "FunctionDef"
         },
         {
           "name": "select_model",
-          "line": 332,
+          "line": 341,
           "kind": "FunctionDef"
         },
         {
           "name": "build_plan",
-          "line": 406,
+          "line": 418,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_plan",
-          "line": 427,
+          "line": 441,
           "kind": "FunctionDef"
         }
       ]
@@ -51443,6 +52159,66 @@
           "name": "SkillPacks",
           "line": 70,
           "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Agent/streaming_engine.py",
+      "platform": "Windows",
+      "component": "Agent",
+      "sha256": "90f2a861bbcdc82bfd88f01ff52757809bd30da2b5e10104b1a577a86c478067",
+      "lines": 148,
+      "overview": "PortalAI-owned policy for its independent native expert-cache implementation.",
+      "symbols": [
+        {
+          "name": "resolve_selection",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "register_installed",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "runtime",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "metadata",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "placement",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "command_options",
+          "line": 139,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Agent/streaming_metadata.py",
+      "platform": "Windows",
+      "component": "Agent",
+      "sha256": "b495f9baaa8f4389baa607fce675fc27583ff085d690b2f7ea5ee72941ebcfe3",
+      "lines": 87,
+      "overview": "Bounded GGUF metadata inspection for PortalAI's independent streaming planner.",
+      "symbols": [
+        {
+          "name": "inspect",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "summarize",
+          "line": 67,
+          "kind": "FunctionDef"
         }
       ]
     },
@@ -52320,11 +53096,31 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Agent/vulkan_hardware.py",
+      "platform": "Windows",
+      "component": "Agent",
+      "sha256": "58e8942d12e7546be3adac9a0753d600f06565e26805039a6e434b203126666d",
+      "lines": 48,
+      "overview": "Read Vulkan's physical device type; do not infer dedicated RAM from a brand.",
+      "symbols": [
+        {
+          "name": "device_types",
+          "line": 7,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "shared_memory",
+          "line": 45,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Agent/web_capabilities.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "c5ea15e2c57a9421e35c325c4725437012cc4aa99cb3653a76e228cc0a5ef061",
-      "lines": 293,
+      "sha256": "8e40232ff2d90544a408ce3a81b1f4f94e5596fe102ab7b709d381c8ff449d2c",
+      "lines": 323,
       "overview": "Structured page reader, stateful browser and bounded HTTP API operations.",
       "symbols": [
         {
@@ -52383,8 +53179,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/web_research.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "92d7007479ee138058f6b5581d367962b71749ed05c864ce75b87a26ad847363",
-      "lines": 409,
+      "sha256": "ef0b373771c246ab2019521d912d70713c355154d99eaae850ab07ca23a263a4",
+      "lines": 420,
       "overview": "Bounded public research, data previews and inert file/media discovery.",
       "symbols": [
         {
@@ -52399,67 +53195,67 @@
         },
         {
           "name": "public_link",
-          "line": 54,
+          "line": 58,
           "kind": "FunctionDef"
         },
         {
           "name": "Resources",
-          "line": 60,
+          "line": 64,
           "kind": "ClassDef"
         },
         {
           "name": "fetch_document",
-          "line": 161,
+          "line": 165,
           "kind": "FunctionDef"
         },
         {
           "name": "discover",
-          "line": 183,
+          "line": 187,
           "kind": "FunctionDef"
         },
         {
           "name": "site_search",
-          "line": 203,
+          "line": 207,
           "kind": "FunctionDef"
         },
         {
           "name": "is_binary",
-          "line": 222,
+          "line": 226,
           "kind": "FunctionDef"
         },
         {
           "name": "site_query",
-          "line": 228,
+          "line": 232,
           "kind": "FunctionDef"
         },
         {
           "name": "short_value",
-          "line": 244,
+          "line": 248,
           "kind": "FunctionDef"
         },
         {
           "name": "read_data",
-          "line": 252,
+          "line": 256,
           "kind": "FunctionDef"
         },
         {
           "name": "catalog_search",
-          "line": 311,
+          "line": 315,
           "kind": "FunctionDef"
         },
         {
           "name": "media_info",
-          "line": 348,
+          "line": 352,
           "kind": "FunctionDef"
         },
         {
           "name": "download",
-          "line": 362,
+          "line": 366,
           "kind": "FunctionDef"
         },
         {
           "name": "execute",
-          "line": 407,
+          "line": 418,
           "kind": "FunctionDef"
         }
       ]
@@ -52563,8 +53359,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/web_tools.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "1f3f4ef8e3bf0a72a3553764b2010edabcecb88140ee6c0047f833586d949b2d",
-      "lines": 1504,
+      "sha256": "afa185a0592c60c901861682da59082f7db5808c3b586ca3c2e772d89e38a8bd",
+      "lines": 1583,
       "overview": "",
       "symbols": [
         {
@@ -52659,132 +53455,137 @@
         },
         {
           "name": "_decode",
-          "line": 366,
+          "line": 374,
           "kind": "FunctionDef"
         },
         {
           "name": "_ddg_real_url",
-          "line": 377,
+          "line": 385,
           "kind": "FunctionDef"
         },
         {
           "name": "DuckDuckGoParser",
-          "line": 389,
+          "line": 397,
           "kind": "ClassDef"
         },
         {
           "name": "search_duckduckgo",
-          "line": 458,
+          "line": 466,
           "kind": "FunctionDef"
         },
         {
           "name": "search_bing",
-          "line": 495,
+          "line": 503,
           "kind": "FunctionDef"
         },
         {
           "name": "search_brave",
-          "line": 510,
+          "line": 518,
           "kind": "FunctionDef"
         },
         {
           "name": "web_search",
-          "line": 543,
+          "line": 551,
           "kind": "FunctionDef"
         },
         {
           "name": "PageTextParser",
-          "line": 590,
+          "line": 598,
           "kind": "ClassDef"
         },
         {
           "name": "_clean_text",
-          "line": 636,
+          "line": 644,
           "kind": "FunctionDef"
         },
         {
           "name": "PageImageParser",
-          "line": 646,
+          "line": 654,
           "kind": "ClassDef"
         },
         {
           "name": "_page_image_candidates",
-          "line": 752,
+          "line": 760,
           "kind": "FunctionDef"
         },
         {
           "name": "_html_image_candidates",
-          "line": 768,
+          "line": 778,
           "kind": "FunctionDef"
         },
         {
           "name": "_json_request",
-          "line": 801,
+          "line": 811,
           "kind": "FunctionDef"
         },
         {
           "name": "_wikipedia_lead_images",
-          "line": 827,
+          "line": 837,
           "kind": "FunctionDef"
         },
         {
           "name": "_wikimedia_commons_images",
-          "line": 882,
+          "line": 892,
           "kind": "FunctionDef"
         },
         {
           "name": "_duckduckgo_vqd",
-          "line": 936,
+          "line": 946,
           "kind": "FunctionDef"
         },
         {
           "name": "_duckduckgo_images",
-          "line": 966,
+          "line": 976,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_bing_images",
+          "line": 1022,
           "kind": "FunctionDef"
         },
         {
           "name": "_page_metadata_images",
-          "line": 1012,
+          "line": 1075,
           "kind": "FunctionDef"
         },
         {
           "name": "image_search",
-          "line": 1064,
+          "line": 1139,
           "kind": "FunctionDef"
         },
         {
           "name": "_safe_filename",
-          "line": 1168,
+          "line": 1247,
           "kind": "FunctionDef"
         },
         {
           "name": "_image_bytes_extension",
-          "line": 1174,
+          "line": 1253,
           "kind": "FunctionDef"
         },
         {
           "name": "download_public_image",
-          "line": 1189,
+          "line": 1268,
           "kind": "FunctionDef"
         },
         {
           "name": "find_and_download_image",
-          "line": 1259,
+          "line": 1338,
           "kind": "FunctionDef"
         },
         {
           "name": "fetch_url",
-          "line": 1311,
+          "line": 1390,
           "kind": "FunctionDef"
         },
         {
           "name": "research",
-          "line": 1382,
+          "line": 1461,
           "kind": "FunctionDef"
         },
         {
           "name": "main",
-          "line": 1424,
+          "line": 1503,
           "kind": "FunctionDef"
         }
       ]
@@ -53073,8 +53874,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/PortableAI_GUI.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "50d14f666d149ce207ef11984caa2af0f6e6255819072c2a2b9cebd092974d6e",
-      "lines": 4363,
+      "sha256": "212efc6a577e5a76d7205fbe112e4ca1695222366d3db6593ae3b17718d6bef6",
+      "lines": 4389,
       "overview": "",
       "symbols": [
         {
@@ -53084,7 +53885,7 @@
         },
         {
           "name": "run_application",
-          "line": 4355,
+          "line": 4381,
           "kind": "FunctionDef"
         }
       ]
@@ -53420,28 +54221,33 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/activity_monitor.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "107c88f47036add2c01316e1573c795f0a55516618d4713f0950cdb37ab8292a",
-      "lines": 169,
+      "sha256": "1b5d6b5263ba1d17075ab9be2c78acae7b021af4e3d3250629a8c71adb88ec1f",
+      "lines": 219,
       "overview": "Read-only host telemetry and bounded Tk charts; no model or GPU compute probes.",
       "symbols": [
         {
           "name": "cpu_times",
-          "line": 12,
+          "line": 13,
           "kind": "FunctionDef"
         },
         {
           "name": "cpu_percent",
-          "line": 22,
+          "line": 23,
           "kind": "FunctionDef"
         },
         {
           "name": "Sampler",
-          "line": 29,
+          "line": 30,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TelemetryMonitor",
+          "line": 102,
           "kind": "ClassDef"
         },
         {
           "name": "ActivityCharts",
-          "line": 100,
+          "line": 131,
           "kind": "ClassDef"
         }
       ]
@@ -53585,28 +54391,28 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/bundle_inventory.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "c78c04be423e8112527ed227e7488fa90a01781bc4491005c1562f247eab604c",
-      "lines": 204,
+      "sha256": "09306b691d7c91a6e5b3c4ddca0b2ba47cf91e5978ef26db9689df2b2b28915a",
+      "lines": 217,
       "overview": "Current portable capabilities for Settings, Installed and diagnostics.",
       "symbols": [
         {
           "name": "file_state",
-          "line": 26,
+          "line": 32,
           "kind": "FunctionDef"
         },
         {
           "name": "inventory",
-          "line": 39,
+          "line": 45,
           "kind": "FunctionDef"
         },
         {
           "name": "installed_rows",
-          "line": 58,
+          "line": 71,
           "kind": "FunctionDef"
         },
         {
           "name": "media_model_files",
-          "line": 184,
+          "line": 197,
           "kind": "FunctionDef"
         }
       ]
@@ -53615,8 +54421,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/capability_tools.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "b7af53543b18c3c4ae054c1a20709dde9278e8874b7d625e8f80fedae2205a0c",
-      "lines": 253,
+      "sha256": "04f2b94d22fa3376514225cb3fc666649207d1c81cc78fd94e4203bc1614add3",
+      "lines": 266,
       "overview": "Chat adapters for account-scoped workspace features; management stays in the UI.",
       "symbols": [
         {
@@ -53641,12 +54447,12 @@
         },
         {
           "name": "tool",
-          "line": 188,
+          "line": 193,
           "kind": "FunctionDef"
         },
         {
           "name": "computer_context",
-          "line": 235,
+          "line": 248,
           "kind": "FunctionDef"
         }
       ]
@@ -53700,8 +54506,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/chat_effort_ui.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "e769c4111642f1b71cfa6e8d36088f798b59aeb0bb87252cdd360028848f66d8",
-      "lines": 396,
+      "sha256": "a1e88e64f9d70651aaea7b5ccde5221fc3bce06a4d4e323cea5da9c3dbcfbd8c",
+      "lines": 431,
       "overview": "Compact chat effort controls; model switching is delegated to the lifecycle API.",
       "symbols": [
         {
@@ -53730,8 +54536,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/chat_evidence.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "61bf4d00657084fd0ed08224882abbe184e14e7650686a4a4b60b1adfe0ffdfd",
-      "lines": 253,
+      "sha256": "0f5a21977828754852561adfb2088d9587fbcc6bdc7c0950b498e27c1ea2f5cf",
+      "lines": 256,
       "overview": "Bounded model views and read-only access to the current saved conversation.",
       "symbols": [
         {
@@ -53756,12 +54562,12 @@
         },
         {
           "name": "project",
-          "line": 166,
+          "line": 169,
           "kind": "FunctionDef"
         },
         {
           "name": "execute",
-          "line": 197,
+          "line": 200,
           "kind": "FunctionDef"
         }
       ]
@@ -53935,48 +54741,48 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/chat_tool_menu.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "1e17d10e50d5f4a384d4f5e34fae8afefacf711ab2e3b556af52691297f034ce",
-      "lines": 232,
+      "sha256": "443976f6b1478536aca1a2753b086912b6b42e7b6da6f9c1c40da864791aa85e",
+      "lines": 311,
       "overview": "Request-local capability discovery and on-demand tool/workflow guidance.",
       "symbols": [
         {
           "name": "compact_menu",
-          "line": 40,
+          "line": 43,
           "kind": "FunctionDef"
         },
         {
           "name": "Selection",
-          "line": 61,
+          "line": 65,
           "kind": "ClassDef"
         },
         {
           "name": "enabled",
-          "line": 77,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "discovery",
           "line": 81,
           "kind": "FunctionDef"
         },
         {
+          "name": "discovery",
+          "line": 85,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "selected_names",
-          "line": 89,
+          "line": 94,
           "kind": "FunctionDef"
         },
         {
           "name": "request_menu",
-          "line": 98,
+          "line": 103,
           "kind": "FunctionDef"
         },
         {
           "name": "guidance",
-          "line": 110,
+          "line": 154,
           "kind": "FunctionDef"
         },
         {
           "name": "load",
-          "line": 202,
+          "line": 277,
           "kind": "FunctionDef"
         }
       ]
@@ -54660,8 +55466,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/image_lookup_policy.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "6e98ea3d397fe6a83ee014c4bf4326743393c532af1596376bf74670474f401a",
-      "lines": 308,
+      "sha256": "c4f3dc4501529c062aa6708df3cf486fdd26e6a0e1a2cfa0caad74626a048668",
+      "lines": 320,
       "overview": "Progress-aware image lookup limits; unrelated requested tools remain available.",
       "symbols": [
         {
@@ -54940,8 +55746,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/media_choices.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "7482e8659b70a1017785c176ea581ba5db0c56dd275e2a0f3582e794f4386681",
-      "lines": 49,
+      "sha256": "8c17da4083620ffaa71f702891d95b0fec39aa8afd7211e8061b3de6d1cf8d8e",
+      "lines": 58,
       "overview": "Human-readable descriptions of bundled routes, not hardware admission claims.",
       "symbols": []
     },
@@ -55001,11 +55807,71 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/ControlCenter/media_planning.py",
+      "platform": "Windows",
+      "component": "ControlCenter",
+      "sha256": "e977b963ec86d60272a38c190a20c7489754c94dcd8bc599f93b1c1c950e66f1",
+      "lines": 391,
+      "overview": "Request-local media planning, observed references and staged image edits.",
+      "symbols": [
+        {
+          "name": "_image_library",
+          "line": 48,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "assess",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_strings",
+          "line": 104,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "planning_mode",
+          "line": 110,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "guidance",
+          "line": 118,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "media_request",
+          "line": 132,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "result_json",
+          "line": 149,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "MediaPlanning",
+          "line": 161,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "planner",
+          "line": 353,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "context",
+          "line": 359,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/media_tool_api.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "6414734013ec4f8d91147d8f17f03e25b67c06f39506d250b8b9c28c3623e236",
-      "lines": 126,
+      "sha256": "8ae1e85d3a1e7e31eedcdbb314dff5df6d4304c475e838d3ec36a3e5e6a4baa8",
+      "lines": 188,
       "overview": "Small structured media interface over the existing registered CLI workers.",
       "symbols": [
         {
@@ -55029,8 +55895,13 @@
           "kind": "FunctionDef"
         },
         {
+          "name": "edit_arguments",
+          "line": 96,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "media_argv",
-          "line": 93,
+          "line": 125,
           "kind": "FunctionDef"
         }
       ]
@@ -55329,8 +56200,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/native_chat.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "d8327e7046f2315cb854c8809cad921f3cc42f0c50411aca1551aea73a6f9c0e",
-      "lines": 7278,
+      "sha256": "ec2a12030755b40a1f48e1700bd3a26355567830727762ccbef94cb0116a5899",
+      "lines": 7434,
       "overview": "",
       "symbols": [
         {
@@ -55419,73 +56290,78 @@
           "kind": "ClassDef"
         },
         {
-          "name": "_tool_metadata",
+          "name": "TruncatedToolBatch",
           "line": 546,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "_tool_metadata",
+          "line": 550,
           "kind": "FunctionDef"
         },
         {
           "name": "_tool_arguments",
-          "line": 561,
+          "line": 565,
           "kind": "FunctionDef"
         },
         {
           "name": "validate_tool_batch",
-          "line": 572,
+          "line": 576,
           "kind": "FunctionDef"
         },
         {
           "name": "historical_tool_calls",
-          "line": 596,
+          "line": 600,
           "kind": "FunctionDef"
         },
         {
           "name": "ThinkSplitter",
-          "line": 628,
+          "line": 632,
           "kind": "ClassDef"
         },
         {
           "name": "ActiveHTTP",
-          "line": 675,
+          "line": 679,
           "kind": "ClassDef"
         },
         {
           "name": "ChatStore",
-          "line": 680,
+          "line": 684,
           "kind": "ClassDef"
         },
         {
           "name": "ToolRuntime",
-          "line": 835,
+          "line": 839,
           "kind": "ClassDef"
         },
         {
           "name": "_request_scope",
-          "line": 1370,
+          "line": 1433,
           "kind": "FunctionDef"
         },
         {
           "name": "_scoped_tools",
-          "line": 1377,
+          "line": 1440,
           "kind": "FunctionDef"
         },
         {
           "name": "_request_tools",
-          "line": 1398,
+          "line": 1461,
           "kind": "FunctionDef"
         },
         {
           "name": "WindowsFileDrop",
-          "line": 1403,
+          "line": 1468,
           "kind": "ClassDef"
         },
         {
           "name": "NativeChat",
-          "line": 1548,
+          "line": 1613,
           "kind": "ClassDef"
         },
         {
           "name": "main",
-          "line": 7266,
+          "line": 7422,
           "kind": "FunctionDef"
         }
       ]
@@ -55754,63 +56630,63 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/native_ui_protocol.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "2fe399beaddb5e9cd1b888c18c5b58236845f09b9e65b36041c42e3009bafae0",
-      "lines": 165,
+      "sha256": "f9faf80f03c77dd6561c1705dbfba57686ae588ebcd4e65c427de6c89a54a21d",
+      "lines": 167,
       "overview": "Strict native v2 read-only presentation wire data. No UI, I/O or authority.",
       "symbols": [
         {
           "name": "encode",
-          "line": 21,
+          "line": 23,
           "kind": "FunctionDef"
         },
         {
           "name": "decode",
-          "line": 28,
+          "line": 30,
           "kind": "FunctionDef"
         },
         {
           "name": "fields",
-          "line": 43,
+          "line": 45,
           "kind": "FunctionDef"
         },
         {
           "name": "text",
-          "line": 48,
+          "line": 50,
           "kind": "FunctionDef"
         },
         {
           "name": "identifier",
-          "line": 53,
+          "line": 55,
           "kind": "FunctionDef"
         },
         {
           "name": "integer",
-          "line": 59,
+          "line": 61,
           "kind": "FunctionDef"
         },
         {
           "name": "choice",
-          "line": 66,
+          "line": 68,
           "kind": "FunctionDef"
         },
         {
           "name": "boolean",
-          "line": 71,
+          "line": 73,
           "kind": "FunctionDef"
         },
         {
           "name": "rows",
-          "line": 76,
+          "line": 78,
           "kind": "FunctionDef"
         },
         {
           "name": "validate_snapshot",
-          "line": 90,
+          "line": 92,
           "kind": "FunctionDef"
         },
         {
           "name": "validate_envelope",
-          "line": 158,
+          "line": 160,
           "kind": "FunctionDef"
         }
       ]
@@ -56941,6 +57817,36 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/ControlCenter/portal_navigation.py",
+      "platform": "Windows",
+      "component": "ControlCenter",
+      "sha256": "36eb01dc48e878d868b5b92e74b6637b26b473e92e4a2096c18a509130e81990",
+      "lines": 88,
+      "overview": "Account-checked access to real PortalAI navigation and Projection controls.",
+      "symbols": [
+        {
+          "name": "Navigation",
+          "line": 11,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "call",
+          "line": 60,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "observed",
+          "line": 77,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "configure",
+          "line": 82,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/profile_context.py",
       "platform": "Windows",
       "component": "ControlCenter",
@@ -57109,7 +58015,7 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/release_version.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "d5ea00e811477cf31a5f486cbf5481e44477523398e5ce58f7ab6551b8bb9012",
+      "sha256": "04e75e88cfb8b187d32d6c191d511c97f02fc9be59901e1a6b8f0ab4ccdd7b4b",
       "lines": 2,
       "overview": "Verified PortalAI distribution version.",
       "symbols": []
@@ -57373,8 +58279,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/settings_page.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "924503b37fd4819ec25af9624ce529a5b99db99c7a2a166e350f02c4a5f4e0de",
-      "lines": 503,
+      "sha256": "cc0c0d3146c9b59e43a4777c8a90357a3590bff02335889fa328198f87c9a757",
+      "lines": 514,
       "overview": "Visible themed settings, independent of the GUI's lifecycle buttons.",
       "symbols": [
         {
@@ -57384,42 +58290,42 @@
         },
         {
           "name": "model_inventory_note",
-          "line": 27,
+          "line": 28,
           "kind": "FunctionDef"
         },
         {
           "name": "weight_profile_choices",
-          "line": 32,
+          "line": 33,
           "kind": "FunctionDef"
         },
         {
           "name": "save_settings",
-          "line": 43,
+          "line": 44,
           "kind": "FunctionDef"
         },
         {
           "name": "media_fit",
-          "line": 73,
+          "line": 75,
           "kind": "FunctionDef"
         },
         {
           "name": "SettingsPage",
-          "line": 113,
+          "line": 120,
           "kind": "ClassDef"
         },
         {
           "name": "validated_storage",
-          "line": 435,
+          "line": 446,
           "kind": "FunctionDef"
         },
         {
           "name": "save_storage_settings",
-          "line": 449,
+          "line": 460,
           "kind": "FunctionDef"
         },
         {
           "name": "StorageReservesPage",
-          "line": 456,
+          "line": 467,
           "kind": "ClassDef"
         }
       ]
@@ -57618,8 +58524,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/task_progress.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "b3081b0067ef2c1b21b9bda9b225a02e43d6c1d40ab02105768f344a1263eb66",
-      "lines": 203,
+      "sha256": "52823a55ea757fe57699f0380654ad9bcadd3377e9ec6a09def8ad6b56ec9fbe",
+      "lines": 220,
       "overview": "Request-local progress aid. Tool scheduling and evidence, never permission or replay.",
       "symbols": [
         {
@@ -57638,13 +58544,18 @@
           "kind": "FunctionDef"
         },
         {
+          "name": "promised_desktop_action",
+          "line": 75,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "signature",
-          "line": 73,
+          "line": 87,
           "kind": "FunctionDef"
         },
         {
           "name": "TaskProgress",
-          "line": 77,
+          "line": 91,
           "kind": "ClassDef"
         }
       ]
@@ -57673,43 +58584,58 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/tool_protocol.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "22b4d87f8410d52be3de862da0c194c8391d4349b11141b1c704635322cfa49f",
-      "lines": 191,
+      "sha256": "dce1571284763023e067be744b6ecfd24c15b2740d9aa112fafbbaa6f5d44ff8",
+      "lines": 313,
       "overview": "Recognize failed tool serialization without interpreting it as an action.",
       "symbols": [
         {
+          "name": "ToolArgumentStream",
+          "line": 15,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "verified_inert_download",
+          "line": 94,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "read_only_tool_attempt",
-          "line": 19,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "_strict_json",
-          "line": 71,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "_function",
-          "line": 86,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "_api_call",
-          "line": 100,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "requests_protocol_example",
-          "line": 107,
-          "kind": "FunctionDef"
-        },
-        {
-          "name": "classify_text_tool_call",
           "line": 122,
           "kind": "FunctionDef"
         },
         {
+          "name": "_strict_json",
+          "line": 180,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "truncation_correction_message",
+          "line": 195,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_function",
+          "line": 208,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_api_call",
+          "line": 222,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "requests_protocol_example",
+          "line": 229,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "classify_text_tool_call",
+          "line": 244,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "correction_message",
-          "line": 179,
+          "line": 301,
           "kind": "FunctionDef"
         }
       ]
@@ -57968,18 +58894,23 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/web_research_evidence.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "7400315cf9b4b93af4e3056825ecf302401e9fa79ba27b94b452121f3aa25ff6",
-      "lines": 66,
+      "sha256": "adb68877bb5b5d2d15674dab7c8a8a2eb38a676d0db3c890e1732c3d4257fbd8",
+      "lines": 90,
       "overview": "Keep data-page cursors and metadata distinctions when chat context shrinks.",
       "symbols": [
         {
-          "name": "project_research",
+          "name": "project_image_search",
           "line": 5,
           "kind": "FunctionDef"
         },
         {
+          "name": "project_research",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "project_images",
-          "line": 36,
+          "line": 60,
           "kind": "FunctionDef"
         }
       ]
@@ -57988,13 +58919,28 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/web_tool_api.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "1516980708d6719792e1b2010433d845df9dd1e77e5e15f5830c58facd6f412a",
-      "lines": 85,
+      "sha256": "699e8411e626777c31f3a428f232f6eb57302dac84059ebdb7127de4422a2a25",
+      "lines": 231,
       "overview": "Account-bound owned browser worker, cancelled by the existing Stop path.",
       "symbols": [
         {
+          "name": "ArgumentError",
+          "line": 117,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "corrective_tool",
+          "line": 129,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_call",
+          "line": 142,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "WebClient",
-          "line": 11,
+          "line": 156,
           "kind": "ClassDef"
         }
       ]
@@ -59198,8 +60144,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Launchers/Stop_PortableAI.py",
       "platform": "Windows",
       "component": "Launchers",
-      "sha256": "781008765d70ffb8f66759488cff8108686f950db839b5bfd0bce2626395d756",
-      "lines": 283,
+      "sha256": "1b5a3d245bf32d6c15601d8c96b232ab3cfe05e9ba2486f71d57d75e4b8a8ba9",
+      "lines": 289,
       "overview": "",
       "symbols": [
         {
@@ -59234,32 +60180,32 @@
         },
         {
           "name": "listener_map",
-          "line": 126,
+          "line": 129,
           "kind": "FunctionDef"
         },
         {
           "name": "portable_process_pids",
-          "line": 138,
+          "line": 141,
           "kind": "FunctionDef"
         },
         {
           "name": "marker_pids",
-          "line": 173,
+          "line": 177,
           "kind": "FunctionDef"
         },
         {
           "name": "cleanup_runtime",
-          "line": 186,
+          "line": 190,
           "kind": "FunctionDef"
         },
         {
           "name": "gpu_processes",
-          "line": 198,
+          "line": 202,
           "kind": "FunctionDef"
         },
         {
           "name": "main",
-          "line": 212,
+          "line": 216,
           "kind": "FunctionDef"
         }
       ]
@@ -59334,6 +60280,41 @@
         {
           "name": "main",
           "line": 14,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Benchmarks/image_workflow_cpu.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "ef7297448cb0039f2077738acc89eeabedb6c4b653fbd18ffa7a080eb498d958",
+      "lines": 144,
+      "overview": "Replay planner transitions and image previews without a model, network or GUI.",
+      "symbols": [
+        {
+          "name": "memory",
+          "line": 23,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load",
+          "line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "decision",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "replay",
+          "line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 104,
           "kind": "FunctionDef"
         }
       ]
@@ -59427,6 +60408,21 @@
       "lines": 9,
       "overview": "Isolated real-process supervisor fixture using the deterministic test worker.",
       "symbols": []
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_academic_streaming_preferences.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "46c5ca03bdd12f632b1b554cb472b1e8d13328ac64b2fed265967a92cbd26fc6",
+      "lines": 28,
+      "overview": "Academic constraints survive encrypted memory-placement preferences.",
+      "symbols": [
+        {
+          "name": "AcademicStreamingPreferences",
+          "line": 5,
+          "kind": "ClassDef"
+        }
+      ]
     },
     {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_account_connections.py",
@@ -59702,8 +60698,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_adaptive_image_lookup.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "6df2e9912b207994df74c444a32a335d16f263d7962d7c674b5594c1706bee41",
-      "lines": 243,
+      "sha256": "03c1258bbc56c5b31a650335ee8f1c314efa9b4fc116e2d3df4c0c75c4bb8ec6",
+      "lines": 268,
       "overview": "Synthetic progress/time limits, including mixed lookup-and-edit requests.",
       "symbols": [
         {
@@ -60082,8 +61078,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_effort_ui.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "5f2934db6804d3b245fb277680407e3dbe0f919c5c38e5b64c174c573ee274fc",
-      "lines": 241,
+      "sha256": "b980531b8ed8cd3338ee19142d2544c51ffb6c078fd5adae96b4fca65216f267",
+      "lines": 257,
       "overview": "",
       "symbols": [
         {
@@ -60122,8 +61118,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_full_context.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "2842b3e6b383ef017a1dd484bf3c857358cdb24b2a2f5fb0fc748293befac0ab",
-      "lines": 189,
+      "sha256": "ce6fddf6963d317d6906aaf4e47a8e1a979a2f8e99e06947a3ec55f7f16cd42c",
+      "lines": 223,
       "overview": "Real default prompts/catalog across effort levels, with no private account I/O.",
       "symbols": [
         {
@@ -60142,7 +61138,7 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_handoff.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "5c4728955655f892c691cadf27bc77e4da5279112b858567acdce94229653c0c",
+      "sha256": "5a322a42f7b9afc76b2f23ca13ed26f6ceae1689b87f31460dc33d206732d482",
       "lines": 262,
       "overview": "",
       "symbols": [
@@ -60247,8 +61243,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_http_progress.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "2f1a6a5dfec985ccdd27f24a5131c9ac206da1c49fb9b00db82675be585dc82d",
-      "lines": 298,
+      "sha256": "984bcf57e3b68e9644733c74105c1d0aa87e500abe4bd3d62204c6704ea3d6af",
+      "lines": 314,
       "overview": "Real loopback HTTP/SSE deadlines; no model, production account, or GUI.",
       "symbols": [
         {
@@ -60263,7 +61259,7 @@
         },
         {
           "name": "ActualHTTPProgressTests",
-          "line": 120,
+          "line": 126,
           "kind": "ClassDef"
         }
       ]
@@ -60522,8 +61518,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_timeline.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "0a640f5b740daf953b29f6a604027f12c98e562592f482dfec7608c652dae49f",
-      "lines": 125,
+      "sha256": "78b813a85bb6e04e1d044f71d44d42f0211de2c80cb019a6ff9324635ce7ddfa",
+      "lines": 140,
       "overview": "Actual withdrawn Tk transcript and deterministic lifecycle checks; no account/model.",
       "symbols": [
         {
@@ -60869,6 +61865,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_desktop_followup.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "fe4585c74f673c30642be8e4f20a8706d4110bd20a699b92b26d0b37160f1a0a",
+      "lines": 25,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "DesktopFollowupTests",
+          "line": 8,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_diagnostic_catalog.py",
       "platform": "Windows",
       "component": "Maintenance",
@@ -60992,8 +62003,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_effort_policy.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "0ae1f99b93891a71b2f4a0fede592ebafde373fab4b7f47211f946e07231ab27",
-      "lines": 296,
+      "sha256": "71a8d00bec22c98a6d520042933a87d4521f0d7ca07f06529f93de9a44323499",
+      "lines": 298,
       "overview": "",
       "symbols": [
         {
@@ -61094,6 +62105,36 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_generated_output_paths.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "8e54ec1a7f59665923eb24c3af4b34888deb85135f59fa482a23cae49c27f627",
+      "lines": 148,
+      "overview": "Generated-file destination recovery, using disposable account fixtures only.",
+      "symbols": [
+        {
+          "name": "GeneratedOutputPathsTests",
+          "line": 17,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_glm_variants.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "5012ff7be709d75d4ec42d0abaf8676621396ec50ad30e2ea3ab2ba7ee85e8ca",
+      "lines": 112,
+      "overview": "Edition migration, GUI split-file inventory, and pinned download regression tests.",
+      "symbols": [
+        {
+          "name": "GLMVariantTests",
+          "line": 15,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_gui_diagnostic_status.py",
       "platform": "Windows",
       "component": "Maintenance",
@@ -61157,8 +62198,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_gui_stop_contract.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "b51630e68da769d49011530558f6b64d1ae40bd5d7067eff26eb4e5aa846ed5d",
-      "lines": 66,
+      "sha256": "e834d3b97e790d2d3458b25676b2497aba6462757dbd0a97731a1d6e8601126f",
+      "lines": 91,
       "overview": "",
       "symbols": [
         {
@@ -61312,8 +62353,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_idle_shutdown.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "5b6946e52e38b83e24691ae03cee154d7181aeb50be52898b4c8bac7b29511a8",
-      "lines": 112,
+      "sha256": "84a59dd2677f749837516698369c344c642c65d5e26926efb858ada93caebea1",
+      "lines": 122,
       "overview": "Idle background resources must finish before verified account sealing.",
       "symbols": [
         {
@@ -61327,13 +62368,13 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_image_effort.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "051e4830fb31e865893b8fba4b2925874718c7468a8cfc0ffe3c6329453dec25",
-      "lines": 180,
+      "sha256": "d2a282e090207fc6a2216700306186c2da46f11335e8aadc1a369acaaa71deac",
+      "lines": 181,
       "overview": "Exercise the actual image CLI parser and route bodies without model execution.",
       "symbols": [
         {
           "name": "ImageEffortTests",
-          "line": 20,
+          "line": 21,
           "kind": "ClassDef"
         }
       ]
@@ -61342,8 +62383,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_image_lookup_limits.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "bd04c2b8c4b2de225497c0ccf435c611c5a3ab051cd2cfbeb9b434957d754d75",
-      "lines": 229,
+      "sha256": "754bd1846d4894a5a5e5e9084f6805a622d847e1609031cbfb01dedb8a81dd8b",
+      "lines": 231,
       "overview": "Bounded image search and per-turn chat loops; no live requests/models.",
       "symbols": [
         {
@@ -61353,12 +62394,32 @@
         },
         {
           "name": "call",
-          "line": 106,
+          "line": 108,
           "kind": "FunctionDef"
         },
         {
           "name": "ImageChatCycleTests",
-          "line": 111,
+          "line": 113,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_image_search_recovery.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "b420b49f143748a6ecdf460b18aa69fb470ca1704ead9d9b0ccd98d5a4aa374a",
+      "lines": 119,
+      "overview": "Public image fallback, failed-page evidence, and request URL regressions.",
+      "symbols": [
+        {
+          "name": "anchor",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ImageSearchRecoveryTests",
+          "line": 21,
           "kind": "ClassDef"
         }
       ]
@@ -61799,6 +62860,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_command_recovery.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "5e45f47bb4e893cfe5b138e30c1b7a750c16aa16ed324f82fcedd170f09f07c5",
+      "lines": 42,
+      "overview": "Regressions from Nice's live inspect/available_tools command loop.",
+      "symbols": [
+        {
+          "name": "MediaCommandRecoveryTests",
+          "line": 13,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_defaults.py",
       "platform": "Windows",
       "component": "Maintenance",
@@ -61814,11 +62890,56 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_fast_path.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "27accab8a06b1efab60917ce19447af8f1d56ca439f1eb9e1d308ec61171dad5",
+      "lines": 159,
+      "overview": "Image orchestration shortcuts preserve evidence and execution preconditions.",
+      "symbols": [
+        {
+          "name": "assessment",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "runtime",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FastPathTests",
+          "line": 31,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_planning.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "47a8fc3a399d3e8e30aca426028305d2462f4e6b66f006ddbee7c5288d6741fb",
+      "lines": 319,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "judgment",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "MediaPlanningTests",
+          "line": 22,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_policy.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "a27e060b95b05d37fd90d624c5c911ffae9fe2aa50c2dbfa86681ff7a97af642",
-      "lines": 193,
+      "sha256": "45d42db446c4ebd9738f349eb0e9ff511d2533604a0e424043aa14d4f650393b",
+      "lines": 212,
       "overview": "",
       "symbols": [
         {
@@ -61849,11 +62970,26 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_timing.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "dcebc951339910042668eda20d6ddcbbbd2bb16581a4f38fa823e299d4117eb7",
+      "lines": 69,
+      "overview": "Metrics preserve exceptions and serialized GPU cleanup without using a GPU.",
+      "symbols": [
+        {
+          "name": "TimingTests",
+          "line": 18,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_media_tool_api.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "251d00aa40e38ca0426061cd186d050190bb207f29ed099fbee12db3c9ef28d7",
-      "lines": 122,
+      "sha256": "68d3ff0d5e6f257ce81224a59f1f5dc835110e61fc4b0b5be97e9be38b80c72e",
+      "lines": 124,
       "overview": "Structured calls for compact/full models use literal argv and existing guards.",
       "symbols": [
         {
@@ -61874,6 +63010,21 @@
         {
           "name": "MemoryItemsTests",
           "line": 17,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_metal_memory.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "99c3f42ebbe9816a50ff9c62b79c82b41fed5d1b8bcfaff876737b650eed51a9",
+      "lines": 28,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "MetalMemory",
+          "line": 9,
           "kind": "ClassDef"
         }
       ]
@@ -62379,6 +63530,26 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_image_search.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "5819fd0c1600d0e5a68f9ee91adad2424d8f1313ed817ae15264fe582a184077",
+      "lines": 155,
+      "overview": "Native image lookup preserves bounded providers, evidence and account guards.",
+      "symbols": [
+        {
+          "name": "result",
+          "line": 16,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "NativeImageSearchTests",
+          "line": 22,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_media_player.py",
       "platform": "Windows",
       "component": "Maintenance",
@@ -62423,6 +63594,21 @@
       "symbols": [
         {
           "name": "RichTests",
+          "line": 13,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_streaming.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "4f052c99ef55e04a8f33e0735be53dc0ab4d55ad7851b7e60978c8a93a21b282",
+      "lines": 83,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "NativeMemoryTests",
           "line": 13,
           "kind": "ClassDef"
         }
@@ -62507,8 +63693,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_navigation_activity.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "f1f7afff839821a8aeb79c440e19e23ec7d2eceeac3193cf616e98f57bb9019c",
-      "lines": 216,
+      "sha256": "7ac1a914346285c9bebf94630eb8414e3f9cc2058c95b9cebdbb195148b33d8c",
+      "lines": 219,
       "overview": "Navigation, telemetry and popup regressions using synthetic state only.",
       "symbols": [
         {
@@ -62518,7 +63704,7 @@
         },
         {
           "name": "NavigationTkTests",
-          "line": 118,
+          "line": 119,
           "kind": "ClassDef"
         }
       ]
@@ -62652,7 +63838,7 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_personal_model_policy.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "c9ba3ca71e013f20cfb5474f85d93eff0da753693b67f94f4b17ebcbc5cf234e",
+      "sha256": "6cfe66d58e68336056202016601a8432e651083567df1252521ecb205e691336",
       "lines": 268,
       "overview": "Real disposable accounts, encrypted restart/relocation, and hardware fixtures.",
       "symbols": [
@@ -62919,6 +64105,21 @@
         {
           "name": "PortableUpdate",
           "line": 9,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_portal_navigation.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "1731ee8489d1861c78b9cd5e63dfd2a00157200e80628bd2a3d8e0218f41b810",
+      "lines": 45,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "NavigationTests",
+          "line": 12,
           "kind": "ClassDef"
         }
       ]
@@ -63437,8 +64638,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_progressive_tool_worker.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "07c061080d32a357c61b73a42ad47342b9114f6364b4b9e4fad09e2ec23d9eb4",
-      "lines": 86,
+      "sha256": "0f1d523aa939ca668d578b63ee80ba81e3333c4a2ac8b456a1956be36651de44",
+      "lines": 110,
       "overview": "The native worker loads documentation without granting or replaying effects.",
       "symbols": [
         {
@@ -63519,6 +64720,26 @@
         {
           "name": "ReportPaths",
           "line": 21,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_qwen_image_edit.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "899b1299085428bc4475df9afeb1015669d470fb84eb21cb596282bc1d65641a",
+      "lines": 121,
+      "overview": "Optional model admission, actual ordered conditioning and opt-in installation.",
+      "symbols": [
+        {
+          "name": "hardware",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "QwenEditing",
+          "line": 25,
           "kind": "ClassDef"
         }
       ]
@@ -63662,7 +64883,7 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_resize_geometry.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "327ad8b1ece711ea7d9c02837ce4c1d90c7620a44b310e31406612a341500afb",
+      "sha256": "70845cf480b0dbfcbffe7be740c7db9202abd58243998025721415fd42f68969",
       "lines": 52,
       "overview": "Geometry regression checks without creating native windows.",
       "symbols": [
@@ -63752,8 +64973,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_runtime_policy.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "e3e83f9f4fc408b031acd518650ee374fd3ca4674d0eb947ce62807f53d89ee7",
-      "lines": 165,
+      "sha256": "ca331b190e97f2ba20a69eb2952f29c6f70c0f5eb0e7acce16dd8648810e8892",
+      "lines": 167,
       "overview": "",
       "symbols": [
         {
@@ -64129,10 +65350,30 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_startup_effort_sync.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "ba5ce7d1bd9e70e86f2724baaba3a95099fee966151c6af9d34bb801edd1b839",
+      "lines": 67,
+      "overview": "Saved choices win; only a current Automatic startup supplies a display hint.",
+      "symbols": [
+        {
+          "name": "controls",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "StartupEffortSyncTests",
+          "line": 23,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_startup_settings.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "fa72deb9e386241926bda08c3e39f67f006e775311bb1549f20c91342c41fa03",
+      "sha256": "3e378e8b63f7ffdc221dbee9e0eb8b3e963cfe1bd1ea0c74e78f208cf995441a",
       "lines": 201,
       "overview": "Settings/Startup integration with disposable files and owned lifecycle fixtures.",
       "symbols": [
@@ -64179,6 +65420,56 @@
         {
           "name": "StopOwnershipTests",
           "line": 17,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_download.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "be030ae4ef51354155ce6a72f000f66699baab09de3b85b70a8dac6b52500545",
+      "lines": 40,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "DownloadIntegrity",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_engine.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "fc7d1739c9ced10588e30ade6b89b4b1f7edc5615a52949e2bb5f6da7dd519d7",
+      "lines": 91,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "StreamingAdmission",
+          "line": 10,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_metadata.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "c6294e68fc73ad83166109724077797e34440cad21f7f8fe24e9c07fbc17a574",
+      "lines": 46,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "string",
+          "line": 7,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "SplitMetadata",
+          "line": 10,
           "kind": "ClassDef"
         }
       ]
@@ -64279,6 +65570,51 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_telemetry_warmup.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "d3c4f06175eb0dd1506327a6c245d0facfb6d46e753eaca608384408c9a821a1",
+      "lines": 63,
+      "overview": "Warmup delivers real short-window history without speeding up inventory.",
+      "symbols": [
+        {
+          "name": "ClockStop",
+          "line": 13,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TelemetryWarmupTests",
+          "line": 18,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_preflight.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "f8eb58e9c8c30bcd5443287d9e8d4fe0ace3333367be5dca970bd0d583024a32",
+      "lines": 104,
+      "overview": "Local rejection cannot become an external-effect receipt or block correction.",
+      "symbols": [
+        {
+          "name": "Runtime",
+          "line": 13,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "call",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "PreflightTests",
+          "line": 20,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_process_stop.py",
       "platform": "Windows",
       "component": "Maintenance",
@@ -64334,6 +65670,46 @@
         {
           "name": "ToolTextRecoveryTests",
           "line": 36,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_serialization_guard.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "bd9b07aa08e0f875a5d4529aa57721f3e1928d89d1273dd70383a17f215e6207",
+      "lines": 119,
+      "overview": "General JSON framing and verified-download recovery; no model or live account.",
+      "symbols": [
+        {
+          "name": "download",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ToolSerializationTests",
+          "line": 22,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_tool_truncation_recovery.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "bef13445058868eb470ecd5fdd5cbf8c27d134a62309515b3763c7e99df4f725",
+      "lines": 137,
+      "overview": "Bounded format recovery with synthetic model frames; no real media generation.",
+      "symbols": [
+        {
+          "name": "truncated",
+          "line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "TruncatedToolRecoveryTests",
+          "line": 16,
           "kind": "ClassDef"
         }
       ]
@@ -64674,6 +66050,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_vulkan_hardware.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "f9eb2575a16e16ca2b31f3652202122b7d2cfed620be20b03207a88f5c3a3919",
+      "lines": 18,
+      "overview": "",
+      "symbols": [
+        {
+          "name": "PhysicalMemory",
+          "line": 7,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_wallet_rpc_identity.py",
       "platform": "Windows",
       "component": "Maintenance",
@@ -64727,8 +66118,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_images.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "f7984c82d01c421997c5aed55bde7478e6ffc0338922812399fa307a8892a28c",
-      "lines": 173,
+      "sha256": "a99b17a094706cbe1b561f57cd91a919a410809761f61319347a3d43afadc90b",
+      "lines": 175,
       "overview": "Real parsing/publication contracts; no external network or production profiles.",
       "symbols": [
         {
@@ -64757,8 +66148,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_operation_bounds.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "a38e8bc334b3298ccbb096411c150c4a2b92df5124d2ce040f3ab698381968c8",
-      "lines": 166,
+      "sha256": "cd663372637c0bb4cdd3e16b5fd5d94dd6d2fdb7f12c2163a76b89073ff687f5",
+      "lines": 169,
       "overview": "Synthetic elapsed-network and useful-partial-evidence regressions.",
       "symbols": [
         {
@@ -64787,8 +66178,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_reader_sections.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "cfb8df57c19ecbefe337da8d95bd5ad7fe23cfb40ae4278077edc040a325e62b",
-      "lines": 46,
+      "sha256": "6bf368b0153e976364249268fb245fe3fd9e40dcc7db57139a9a7db116e3be78",
+      "lines": 55,
       "overview": "Production section navigation, distinct from model-authored trial patches.",
       "symbols": [
         {
@@ -64817,8 +66208,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_web_research.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "b7915f1e89fb69d654ae69f3d6e4745498ad69dbe1b264a2b535f7404d7ff15d",
-      "lines": 152,
+      "sha256": "167baa7fe3cb33e376c08d452beaef8d55113a5c35697532eabd52b070dd321e",
+      "lines": 173,
       "overview": "",
       "symbols": [
         {
@@ -65197,8 +66588,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_workspace_computer.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "6f6016714082e2efb7240d507a3f25f5c4b90c59a30f56cc7703397d51cc4018",
-      "lines": 87,
+      "sha256": "df9331be2ec07538eb8e46acca222be7622185560d50c40b59255d623673f230",
+      "lines": 119,
       "overview": "Computer image lifetime and chat authorization; no real desktop inputs.",
       "symbols": [
         {
@@ -67251,8 +68642,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Tools/choose_optional_models.py",
       "platform": "Windows",
       "component": "Tools",
-      "sha256": "ca317a927be80eaefc5dbe90f16f85f0c8d5af942720ec57c1f326136e300992",
-      "lines": 118,
+      "sha256": "4c08d311f2cc7366c26d960bc889bdd65c1cb24637be770aa3c5ef221b90c94f",
+      "lines": 142,
       "overview": "Native installer model choices. Downloads happen only after explicit review.",
       "symbols": [
         {
@@ -67262,17 +68653,17 @@
         },
         {
           "name": "choose",
-          "line": 22,
+          "line": 29,
           "kind": "FunctionDef"
         },
         {
           "name": "install_choices",
-          "line": 75,
+          "line": 94,
           "kind": "FunctionDef"
         },
         {
           "name": "main",
-          "line": 112,
+          "line": 136,
           "kind": "FunctionDef"
         }
       ]
@@ -68182,6 +69573,31 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Tools/import_qwen_image_edit.py",
+      "platform": "Windows",
+      "component": "Tools",
+      "sha256": "d6c2cef418abef72c2973c244a62b027bbc46c1038f5044673436c05b3b9be71",
+      "lines": 35,
+      "overview": "Optional model downloads; never invoked automatically by image generation.",
+      "symbols": [
+        {
+          "name": "catalog",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 28,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Tools/import_radeon_edit_assets.py",
       "platform": "Windows",
       "component": "Tools",
@@ -68390,6 +69806,56 @@
         {
           "name": "main",
           "line": 179,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Tools/install_native_streaming.py",
+      "platform": "Windows",
+      "component": "Tools",
+      "sha256": "e5847d4ac25c4f36d058126b7749619c45a5bfffbf1ec9b5bbb329ceba32b39e",
+      "lines": 137,
+      "overview": "Install optional pinned native streaming assets onto this portable drive.",
+      "symbols": [
+        {
+          "name": "sha",
+          "line": 11,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "catalog",
+          "line": 14,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "runtime_key",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "progress",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_runtime",
+          "line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_model",
+          "line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_selection",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "choose",
+          "line": 100,
           "kind": "FunctionDef"
         }
       ]
@@ -68976,33 +70442,33 @@
       "path": "ApplicationSources/Windows/PortalAI/Tools/model_choices.py",
       "platform": "Windows",
       "component": "Tools",
-      "sha256": "6c4b24216f92b87c6effaf6bec939fdfe7a4e5f8745844d18180287e0813a914",
-      "lines": 160,
+      "sha256": "e08e46463cd1244b93b8c596874500e9370a033d16d8f25e2a1249f1a1310528",
+      "lines": 161,
       "overview": "Explicit, separately licensed model choices for release installers.",
       "symbols": [
         {
           "name": "digest",
-          "line": 52,
+          "line": 53,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_policy",
-          "line": 56,
+          "line": 57,
           "kind": "FunctionDef"
         },
         {
           "name": "validate_consent",
-          "line": 79,
+          "line": 80,
           "kind": "FunctionDef"
         },
         {
           "name": "validate_custom_request",
-          "line": 101,
+          "line": 102,
           "kind": "FunctionDef"
         },
         {
           "name": "with_custom_model",
-          "line": 134,
+          "line": 135,
           "kind": "FunctionDef"
         }
       ]
@@ -70162,8 +71628,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Tools/smoke_browser_use.py",
       "platform": "Windows",
       "component": "Tools",
-      "sha256": "f0f3525ff1ad3e0cc78bbdc6d1bd7372946903cc16070dba90d7b48603cbe076",
-      "lines": 68,
+      "sha256": "90dc75063b06700bb706001085c4aa901866d6f4ef9baa06b0024c7bacaa62bd",
+      "lines": 87,
       "overview": "Headless, CPU-only browser-use acceptance in marked synthetic artifacts.",
       "symbols": [
         {
@@ -70173,7 +71639,7 @@
         },
         {
           "name": "main",
-          "line": 42,
+          "line": 58,
           "kind": "FunctionDef"
         }
       ]
@@ -70202,8 +71668,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Tools/smoke_chat_handoff.py",
       "platform": "Windows",
       "component": "Tools",
-      "sha256": "98cc5c4e22e0e08c6538aba6be328ebe530db09009cac4ceb6fa7aef92bc9e71",
-      "lines": 204,
+      "sha256": "6fb4d7ec76a11b86604348baa19c6fbc5f14b0658ef72a0a0c3153e08af85422",
+      "lines": 214,
       "overview": "Real NativeChat tool loop: model call -> media handoff -> model summary.",
       "symbols": [
         {
@@ -70532,8 +71998,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Tools/smoke_login_continuity.py",
       "platform": "Windows",
       "component": "Tools",
-      "sha256": "a6308798f52a27ebc7e8e811e5732e8fa0f42ccfeeb47901920e9bac1901fbc7",
-      "lines": 271,
+      "sha256": "3d69f94b82b4849241bf0f2edab5e9e1372cd2e4c8fcc31338b9dea7ee7ca383",
+      "lines": 272,
       "overview": "Real launcher startup on synthetic accounts; no production profiles/services.",
       "symbols": [
         {
@@ -70711,7 +72177,7 @@
       "path": "ApplicationSources/Windows/PortalAI/Tools/smoke_navigation.py",
       "platform": "Windows",
       "component": "Tools",
-      "sha256": "af79a0d48aa363ecb74e59f6ae0882f74550f32c928e658b8ea0601fc2369452",
+      "sha256": "c6e7443e46aa68e21adb35ee0ec0453742e3e9a0703b0a6bc9724f4a187c9b7d",
       "lines": 204,
       "overview": "Actual launcher navigation on a disposable account; never the user's GUI.",
       "symbols": [
@@ -70723,11 +72189,26 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Tools/smoke_nice_desktop.py",
+      "platform": "Windows",
+      "component": "Tools",
+      "sha256": "dd03cf1c422d420414dec58a82c1f2401369791b4b85d45f5ee18d062699c160",
+      "lines": 210,
+      "overview": "Actual Nice tool loop against explicitly authorized windows.",
+      "symbols": [
+        {
+          "name": "main",
+          "line": 27,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Tools/smoke_open_computer_use.py",
       "platform": "Windows",
       "component": "Tools",
-      "sha256": "7b53012c83f0a3cff31e0290c2ffdabc32cf7eca7437830572cdcc2b7545935b",
-      "lines": 83,
+      "sha256": "d1ff171433b2604e50d22a599cff18ba754a0c18b1187ce366287f6e22fcdf2f",
+      "lines": 87,
       "overview": "UIA-only test against a disposable nonactivating window; no physical input.",
       "symbols": [
         {
@@ -70962,6 +72443,36 @@
         {
           "name": "main",
           "line": 16,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Tools/smoke_shutdown_components.py",
+      "platform": "Windows",
+      "component": "Tools",
+      "sha256": "021171861203d22529c05c49610c8d92a439620a9aed6fa9bfc2eb8f2c4c9a5f",
+      "lines": 56,
+      "overview": "Live Stop helper acceptance against disposable, proved-owned worker trees.",
+      "symbols": [
+        {
+          "name": "main",
+          "line": 15,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "ApplicationSources/Windows/PortalAI/Tools/smoke_startup_runtime.py",
+      "platform": "Windows",
+      "component": "Tools",
+      "sha256": "fcea951602c690ccdafb68d31574deb1637b39c5477dd24bcde033f3c3ba7a17",
+      "lines": 84,
+      "overview": "Disposable native GUI checks for model observations and telemetry event delivery.",
+      "symbols": [
+        {
+          "name": "inspect",
+          "line": 12,
           "kind": "FunctionDef"
         }
       ]

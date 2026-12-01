@@ -6,7 +6,7 @@ Inputs must name clean published archives and their independently verified SHA-2
 from pathlib import Path, PurePosixPath
 import argparse, hashlib, io, json, os, shutil, stat, tarfile, zipfile
 
-VERSION='2026.12.01-bundle9'
+VERSION='2026.12.01-bundle10'
 PLATFORMS=('Windows','Mac','Linux')
 BASELINE='4637cebf54e6f748f3fae8d54300a94834b1043220c417d1894b2c1d1f040bf9'
 WINDOWS_EXTRACTION_ROOT_BUDGET=120
@@ -98,8 +98,8 @@ def start_here(edition,platforms):
     return f"""PortalAI {edition} — complete download bundle — {VERSION}
 
 INCLUDED
-Windows application: r88 (2026-12-01), when selected.
-Mac/Linux applications: experimental r88 (2026-12-01), when selected.
+Windows application: r89 (2026-12-01), when selected.
+Mac/Linux applications: experimental r89 (2026-12-01), when selected.
 Projection: platform companion with matching Home Assistant 0.5.13 host update.
 Home Assistant receiver/frontend: 0.5.13 + Recovery 0.1.0.
 Platforms in this bundle: {', '.join(platforms)}.
@@ -169,7 +169,7 @@ GLM is an experimental manual choice and can take seconds per generated token.
 The runtime uses PortalAI's independent cache; no PolyStrata dependency is included.
 
 Native archives remain byte-for-byte intact. Verified setup overlays add the
-destination controls and model catalogs without changing the r88 app payloads.
+destination controls and model catalogs without changing the r89 app payloads.
 The Windows extraction-path fix is retained. Windows CUDA/Vulkan inference was tested. Linux and both Mac architectures
 passed native build/probe checks; physical AMD/Linux/Mac GPU acceptance is separate.
 
@@ -285,7 +285,7 @@ def main():
             item=inputs[args.edition+'/'+platform]
             p=Path(item['path'])
             assets.append(dict(platform=platform,file=p.name,bytes=p.stat().st_size,sha256=item['sha256'],
-                version='2026.12.01-Desktop-r88',
+                version='2026.12.01-Desktop-r89',
                 url=item['asset']['browser_download_url']))
         win=inputs[args.edition+'/Windows']['path']
         with zipfile.ZipFile(win) as z:

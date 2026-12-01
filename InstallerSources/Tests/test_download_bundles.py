@@ -64,10 +64,10 @@ class BundlePreparation(unittest.TestCase):
         self.manifest['version']='2026.11.25-bundle4';self.save()
         self.assertNotEqual(self.ps('-VerifyOnly').returncode,0)
     def test_current_bundle_requires_model_catalog(self):
-        self.manifest['version']='2026.12.01-bundle9';self.save()
+        self.manifest['version']='2026.12.01-bundle10';self.save()
         self.assertNotEqual(self.ps('-VerifyOnly').returncode,0)
     def test_current_bundle_requires_launcher_pin(self):
-        self.manifest['version']='2026.12.01-bundle9'
+        self.manifest['version']='2026.12.01-bundle10'
         self.manifest['model_catalog_version']='fixture'
         self.manifest.pop('windows_launcher');self.save()
         self.assertNotEqual(self.ps('-VerifyOnly').returncode,0)

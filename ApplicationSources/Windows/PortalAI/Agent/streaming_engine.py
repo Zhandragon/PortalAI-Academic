@@ -14,14 +14,35 @@ MIB=1024**2
 _metadata={}
 _verified=set()
 
+def resolve_selection(root, policy, catalog=None):
+    """Resolve an edition upgrade only to its complete, registered counterpart."""
+    if catalog is None:
+        path=Path(root)/'Agent/streaming_models.json'
+        if not path.is_file():return policy
+        catalog=json.loads(path.read_text(encoding='utf-8'))
+    target=catalog.get('selection_aliases',{}).get(policy.get('selection'))
+    model=next((m for m in policy.get('models',[]) if m['id']==target),None)
+    if model is None:return policy
+    result=dict(policy)
+    result.update(selection=target,variant_preference=('uncensored' if model.get('variant') in ('abliterated','uncensored') else 'standard'))
+    return result
+
+
 def register_installed(root,policy):
     catalog=Path(root)/'Agent/streaming_models.json'
     if not catalog.is_file():return
-    existing={m['id'] for m in policy['models']}
-    for model in json.loads(catalog.read_text(encoding='utf-8'))['models']:
+    data=json.loads(catalog.read_text(encoding='utf-8'))
+    managed={m['id'] for m in data['models']}|set(data.get('replaced_model_ids',[]))
+    # A saved shared policy must not restore an obsolete edition variant or
+    # make an incomplete split model appear installed after an upgrade.
+    policy['models']=[m for m in policy['models'] if m['id'] not in managed]
+    from academic_policy import asset_allowed
+    for model in data['models']:
+        if not asset_allowed(model):continue
         try:complete=weight_bytes(Path(root)/model['path'])==model['bytes']
         except (OSError,RuntimeError):complete=False
-        if complete and model['id'] not in existing:policy['models'].append(dict(model))
+        if complete:policy['models'].append(dict(model))
+    policy.update(resolve_selection(root,policy,data))
 
 def runtime(root,hardware,backend):
     root=Path(root).resolve();manifest=root/'Agent/streaming_runtimes.json'

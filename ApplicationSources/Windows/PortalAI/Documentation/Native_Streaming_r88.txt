@@ -1,4 +1,4 @@
-PortalAI r88: independent native streaming and portable memory placement
+PortalAI r89: independent native streaming and portable memory placement
 
 Settings > Chat model and memory and Chat Preferences > Effort share the saved
 memory preference. Model choices and the chat effort slider stay synchronized.
@@ -20,7 +20,7 @@ Dense models continue to use ordinary native GPU/RAM or CPU execution.
 
 Optional models:
 - Qwen 3.6 35B-A3B UD-Q3_K_M: 16,600,710,112 bytes, Apache-2.0 model terms.
-- GLM 5.3 Flash UD-IQ2_XXS: four shards, 101,844,951,904 bytes (94.85 GiB),
+- GLM 5.3 Flash Standard - IQ2_XXS - 94.85 GiB - experimental: four shards, 101844951904 bytes,
   MIT model terms. Experimental and excluded from automatic selection. Every shard
   must be installed before the model appears. First-shard size is not model size.
 
@@ -42,7 +42,7 @@ Performance and reasonable limits:
   read test. If a token needed 4 GiB of cold reads on E, I/O alone would require at
   least 10.9 seconds; 512 tokens would exceed 93 minutes before compute or prefill.
   Actual expert reuse, random access and reasoning tokens change the result.
-- GLM 2-bit with a 4 GiB cache on this RTX 3090 generated eight reasoning
+- The previous standard GLM IQ2 with a 4 GiB cache on this RTX 3090 generated eight reasoning
   tokens at about 0.17 tokens/second on CUDA; a 19-token prompt took 142 seconds.
   Startup took 72 seconds. This is a short compatibility/performance sample,
   not a long-answer quality test. At that decode rate, 512 generated tokens
@@ -50,7 +50,7 @@ Performance and reasonable limits:
   Whole-model startup prefetch is disabled for expert models. Disk-spilling
   requests use single-token microbatches to bound prompt staging.
 - GLM on a low-RAM CPU-only laptop is not a reasonable automatic choice. A 4090's
-  compute capacity does not remove the 102 GB model's RAM/drive bottleneck.
+  compute capacity does not remove this model family's RAM/drive bottleneck.
 - A Radeon 890M shares system RAM. A 27B model may fit sufficient RAM but can still
   be slow; it is not equivalent to a dedicated GPU with that much VRAM. No physical
   890M, ThinkPad or 4090 benchmark is claimed by this release.
@@ -70,3 +70,5 @@ filesystem support. No disk is reformatted, and no driver/OS feature is installe
 The Academic edition retains its standard-model policy. Trial/account boundaries,
 private data, other models and unrelated media dependencies remain governed by
 their existing contracts. A normal PortalAI restart loads the application update.
+
+Current edition variant and evaluation limits: Documentation/GLM_Variants_r89.txt.

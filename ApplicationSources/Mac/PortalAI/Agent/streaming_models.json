@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "models": [
     {
       "id": "qwen36-moe-q3",
@@ -20,7 +20,7 @@
     },
     {
       "id": "glm53-flash-iq2xxs",
-      "label": "GLM 5.3 Flash 2-bit (experimental; 94.85 GiB)",
+      "label": "GLM 5.3 Flash Standard - IQ2_XXS - 94.85 GiB - experimental",
       "path": "LLM/models/GLM-5.3-Flash-IQ2_XXS/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf",
       "bytes": 101844951904,
       "engine": "portalai-streaming",
@@ -33,7 +33,14 @@
       "variant": "standard",
       "buffer_base_gib": 3,
       "buffer_per_8192_gib": 2,
-      "max_context_tokens": 8192
+      "max_context_tokens": 8192,
+      "family": "glm53-flash"
     }
+  ],
+  "selection_aliases": {
+    "glm53-flash-abliterated-q2xl": "glm53-flash-iq2xxs"
+  },
+  "replaced_model_ids": [
+    "glm53-flash-abliterated-q2xl"
   ]
 }
