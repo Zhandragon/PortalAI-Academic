@@ -1,25 +1,103 @@
 {
+  "platforms": {
+    "Full": {
+      "Windows": {
+        "file": "PortalAI-Full-Windows-Installer-2026.12.01-Desktop-r88.zip",
+        "bytes": 662825830,
+        "sha256": "1b84f1258a7210b6f84423aa5bec80324cf4b951d1c0fdddf3dc1fa7b1857323",
+        "expanded_bytes": 792395346,
+        "repository": "Zhandragon/PortalAI",
+        "tag": "v2026.12.01-Desktop-r88",
+        "url": "https://github.com/Zhandragon/PortalAI/releases/download/v2026.12.01-Desktop-r88/PortalAI-Full-Windows-Installer-2026.12.01-Desktop-r88.zip",
+        "api_url": "https://api.github.com/repos/Zhandragon/PortalAI/releases/assets/817053218",
+        "private": true,
+        "resolve_release": false
+      },
+      "Linux": {
+        "file": "PortalAI-Full-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
+        "bytes": 532285993,
+        "sha256": "6eb0c3947a93531b0fc0b1b849a896d3fdd7727590866d7991c9216999191483",
+        "expanded_bytes": 535477141,
+        "repository": "Zhandragon/PortalAI",
+        "tag": "v2026.12.01-Desktop-r88",
+        "url": "https://github.com/Zhandragon/PortalAI/releases/download/v2026.12.01-Desktop-r88/PortalAI-Full-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
+        "api_url": "https://api.github.com/repos/Zhandragon/PortalAI/releases/assets/817056602",
+        "private": true,
+        "resolve_release": false
+      },
+      "Mac": {
+        "file": "PortalAI-Full-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
+        "bytes": 589072635,
+        "sha256": "3edb64bf5092912a0e234fa2c0ee486fd372830d8b52465e07c5632eb8ea6686",
+        "expanded_bytes": 590690087,
+        "repository": "Zhandragon/PortalAI",
+        "tag": "v2026.12.01-Desktop-r88",
+        "url": "https://github.com/Zhandragon/PortalAI/releases/download/v2026.12.01-Desktop-r88/PortalAI-Full-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
+        "api_url": "https://api.github.com/repos/Zhandragon/PortalAI/releases/assets/817059880",
+        "private": true,
+        "resolve_release": false
+      }
+    },
+    "Academic": {
+      "Linux": {
+        "file": "PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
+        "bytes": 532298078,
+        "sha256": "406bae2cce8ea0ded21610c04c49108d3cee9744e8bfce6ff59fbfa6b4dd7dfb",
+        "expanded_bytes": 535492132,
+        "repository": "Zhandragon/PortalAI-Academic",
+        "tag": "v2026.12.01-Desktop-r88",
+        "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
+        "api_url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/817095394",
+        "private": false,
+        "resolve_release": false
+      },
+      "Windows": {
+        "file": "PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip",
+        "bytes": 662135529,
+        "sha256": "339d116e88d67e71d67b8f1dd8aacd57bf6231e300bfab2683e9bb08d58b7eca",
+        "expanded_bytes": 787863619,
+        "repository": "Zhandragon/PortalAI-Academic",
+        "tag": "v2026.12.01-Desktop-r88",
+        "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip",
+        "api_url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/817093158",
+        "private": false,
+        "resolve_release": false
+      },
+      "Mac": {
+        "file": "PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
+        "bytes": 589067228,
+        "sha256": "02bf3a028ea8eb9314c5690c7961a84ad767a1237fd67a75c5b13ca2984e4f3b",
+        "expanded_bytes": 590680402,
+        "repository": "Zhandragon/PortalAI-Academic",
+        "tag": "v2026.12.01-Desktop-r88",
+        "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
+        "api_url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/817106340",
+        "private": false,
+        "resolve_release": false
+      }
+    }
+  },
   "Full": {
-    "file": "PortalAI-Full-Windows-Installer-2026.11.27-Desktop-r87.zip",
-    "bytes": 662781859,
-    "sha256": "7512380c7dfaea2f17e12ea034ba1c81d8a35593cc086ee83dd1e0bd223dc3e5",
-    "expanded_bytes": 792323854,
+    "file": "PortalAI-Full-Windows-Installer-2026.12.01-Desktop-r88.zip",
+    "bytes": 662825830,
+    "sha256": "1b84f1258a7210b6f84423aa5bec80324cf4b951d1c0fdddf3dc1fa7b1857323",
+    "expanded_bytes": 792395346,
     "repository": "Zhandragon/PortalAI",
-    "tag": "v2026.11.27-Desktop-r87",
-    "url": "https://github.com/Zhandragon/PortalAI/releases/download/v2026.11.27-Desktop-r87/PortalAI-Full-Windows-Installer-2026.11.27-Desktop-r87.zip",
-    "api_url": "https://api.github.com/repos/Zhandragon/PortalAI/releases/assets/799203830",
+    "tag": "v2026.12.01-Desktop-r88",
+    "url": "https://github.com/Zhandragon/PortalAI/releases/download/v2026.12.01-Desktop-r88/PortalAI-Full-Windows-Installer-2026.12.01-Desktop-r88.zip",
+    "api_url": "https://api.github.com/repos/Zhandragon/PortalAI/releases/assets/817053218",
     "private": true,
     "resolve_release": false
   },
   "Academic": {
-    "file": "PortalAI-Academic-Windows-Installer-2026.11.27-Desktop-r87.zip",
-    "bytes": 662091470,
-    "sha256": "fd31c74d3e82cccfe7c25dd844e0ae1a2c965de8182c6eedee7209c8fca20033",
-    "expanded_bytes": 787791459,
+    "file": "PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip",
+    "bytes": 662135529,
+    "sha256": "339d116e88d67e71d67b8f1dd8aacd57bf6231e300bfab2683e9bb08d58b7eca",
+    "expanded_bytes": 787863619,
     "repository": "Zhandragon/PortalAI-Academic",
-    "tag": "v2026.11.27-Desktop-r87",
-    "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.11.27-Desktop-r87/PortalAI-Academic-Windows-Installer-2026.11.27-Desktop-r87.zip",
-    "api_url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/799203792",
+    "tag": "v2026.12.01-Desktop-r88",
+    "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip",
+    "api_url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/817093158",
     "private": false,
     "resolve_release": false
   }

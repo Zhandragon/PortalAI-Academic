@@ -63,6 +63,14 @@ class BundlePreparation(unittest.TestCase):
     def test_bundle4_requires_model_catalog(self):
         self.manifest['version']='2026.11.25-bundle4';self.save()
         self.assertNotEqual(self.ps('-VerifyOnly').returncode,0)
+    def test_current_bundle_requires_model_catalog(self):
+        self.manifest['version']='2026.12.01-bundle9';self.save()
+        self.assertNotEqual(self.ps('-VerifyOnly').returncode,0)
+    def test_current_bundle_requires_launcher_pin(self):
+        self.manifest['version']='2026.12.01-bundle9'
+        self.manifest['model_catalog_version']='fixture'
+        self.manifest.pop('windows_launcher');self.save()
+        self.assertNotEqual(self.ps('-VerifyOnly').returncode,0)
     def test_academic_entrypoint(self):
         p=self.root/'Packages/Windows.zip'
         with zipfile.ZipFile(p,'w') as z:z.writestr('PortalAI-Academic-Install.exe',b'Academic fixture')
