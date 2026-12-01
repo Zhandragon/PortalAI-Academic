@@ -24,10 +24,12 @@ class EffortPolicyTests(unittest.TestCase):
         scale = patch.object(rp, "GIB", 1024)
         scale.start()
         self.addCleanup(scale.stop)
+        sizes = {"qwen1.7-abliterated-q8": 1.71, "qwen27-standard-q4": 17.67, "qwen27-q4": 15.7, "qwen27-q5": 18.2, "qwen4-abliterated-q4": 2.33, "qwen4-q4": 2.33, "qwen1.7-q8": 1.71, "qwen-vl2-q4": 1.03, "qwen-vl2-abliterated-q4": 1.03, "qwen-vl4-q4": 2.33, "qwen-vl4-abliterated-q4": 2.33}
+        self.policy["models"] = [m for m in self.policy["models"] if m["id"] in sizes]
         for model in self.policy["models"]:
             path = self.root / model["path"]
             path.parent.mkdir(parents=True, exist_ok=True)
-            sizes = {"qwen1.7-abliterated-q8": 1.71, "qwen27-standard-q4": 17.67, "qwen27-q4": 15.7, "qwen27-q5": 18.2, "qwen4-abliterated-q4": 2.33, "qwen4-q4": 2.33, "qwen1.7-q8": 1.71, "qwen-vl2-q4": 1.03, "qwen-vl2-abliterated-q4": 1.03, "qwen-vl4-q4": 2.33, "qwen-vl4-abliterated-q4": 2.33}
+
             with path.open("wb") as output:
                 output.truncate(int(sizes[model["id"]] * rp.GIB))
             if model.get("projector"):

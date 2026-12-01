@@ -9,7 +9,7 @@ from pathlib import Path
 from profile_paths import capture, private_path, ProfileLocked
 
 RELATIVE = 'Data/Settings/model_policy.json'
-CHAT_KEYS = ('selection', 'backend', 'context_tokens', 'variant_preference', 'vision_routing', 'weight_edit_profile', 'coding_routing')
+CHAT_KEYS = ('selection', 'backend', 'context_tokens', 'variant_preference', 'vision_routing', 'weight_edit_profile', 'coding_routing', 'memory_mode')
 MEDIA_CHOICES = {'edit_profile': ('auto','qwen-lightning','qwen-quality','legacy'),
                  'image_planning': ('auto','guided','direct'),
                  'media_variant': ('auto', 'standard', 'uncensored'),
@@ -26,6 +26,7 @@ def personal(policy):
     from academic_policy import enforce_policy
     policy = enforce_policy(policy)
     return {'selection': policy.get('selection', 'auto'),
+            'memory_mode': policy.get('memory_mode', 'auto'),
             'backend': policy.get('backend', 'auto'),
             'context_tokens': policy.get('context_tokens', 8192),
             'variant_preference': policy.get('variant_preference', 'standard'),
@@ -46,8 +47,11 @@ def validate(saved):
     if 'selection' in saved and (not isinstance(saved['selection'], str) or
             not saved['selection'] or len(saved['selection']) > 128):
         raise ValueError('Invalid model selection')
-    if 'backend' in saved and saved['backend'] not in ('auto', 'cuda', 'vulkan', 'cpu'):
+    if 'backend' in saved and saved['backend'] not in ('auto', 'cuda', 'vulkan', 'metal', 'cpu'):
         raise ValueError('Unknown backend')
+    from native_streaming import MODES
+    if saved.get('memory_mode', 'auto') not in MODES:
+        raise ValueError('Unknown memory placement mode')
     if 'context_tokens' in saved and (type(saved['context_tokens']) is not int or
             saved['context_tokens'] not in (2048, 4096, 8192, 16384, 32768)):
         raise ValueError('Unsupported context size')

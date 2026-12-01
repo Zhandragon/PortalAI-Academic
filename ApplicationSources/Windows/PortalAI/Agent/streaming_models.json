@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "qwen36-moe-q3",
+      "label": "Qwen 3.6 35B-A3B Q3 (optional native streaming)",
+      "path": "LLM/models/Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
+      "bytes": 16600710112,
+      "sha256": "1b715841683f960bd9a49f008181bd910ee169b78d4cf465b6fde7f4d929ff99",
+      "engine": "portalai-streaming",
+      "architecture": "qwen35moe",
+      "layers": 40,
+      "priority": 115,
+      "cpu_auto": false,
+      "automatic": false,
+      "variant": "standard",
+      "buffer_base_gib": 2,
+      "buffer_per_8192_gib": 2,
+      "max_context_tokens": 8192
+    },
+    {
+      "id": "glm53-flash-iq2xxs",
+      "label": "GLM 5.3 Flash 2-bit (experimental; 94.85 GiB)",
+      "path": "LLM/models/GLM-5.3-Flash-IQ2_XXS/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf",
+      "bytes": 101844951904,
+      "engine": "portalai-streaming",
+      "architecture": "glm5-next",
+      "requires_streaming_runtime": true,
+      "layers": 46,
+      "priority": 120,
+      "cpu_auto": false,
+      "automatic": false,
+      "variant": "standard",
+      "buffer_base_gib": 3,
+      "buffer_per_8192_gib": 2,
+      "max_context_tokens": 8192
+    }
+  ]
+}

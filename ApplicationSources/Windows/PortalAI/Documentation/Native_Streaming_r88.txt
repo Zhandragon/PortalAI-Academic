@@ -1,0 +1,72 @@
+PortalAI r88: independent native streaming and portable memory placement
+
+Settings > Chat model and memory and Chat Preferences > Effort share the saved
+memory preference. Model choices and the chat effort slider stay synchronized.
+Automatic placement prefers full GPU residency when it fits. Resident requires
+full GPU residency. Offload allows native GPU/RAM execution or a supported expert
+cache. The hardware is scanned again on launch and before loading a model.
+
+Large CPU/shared-memory routes and the expert cache are manual choices with speed
+warnings. Enable slower profiles for the current session to try them. This does
+not bypass missing RAM, unsupported backends, storage reserves or complete-model
+checks. Existing GPU leases, owned-process Stop and generation-fenced restoration
+continue to control the same native server.
+
+PortalAI's bounded expert cache is independently implemented. It uses llama.cpp /
+ggml loaders and math kernels, with no PolyStrata code, executable, dependency or
+license. It reuses original GGUF bytes and keeps selected experts in a bounded GPU
+bank backed by RAM and mapped files. It does not convert or duplicate the model.
+Dense models continue to use ordinary native GPU/RAM or CPU execution.
+
+Optional models:
+- Qwen 3.6 35B-A3B UD-Q3_K_M: 16,600,710,112 bytes, Apache-2.0 model terms.
+- GLM 5.3 Flash UD-IQ2_XXS: four shards, 101,844,951,904 bytes (94.85 GiB),
+  MIT model terms. Experimental and excluded from automatic selection. Every shard
+  must be installed before the model appears. First-shard size is not model size.
+
+Optional runtime and weights are separate downloads, never included in the source
+payload. Use Tools/install_native_streaming.py with the bundled Python, --choose,
+or select the optional components in the Windows installer. Model license review
+is explicit. The portable download tool stages each weight on its destination
+drive and renames the verified file, retaining one final model copy. Interrupted
+downloads resume; completed files are checked against pinned sizes and SHA-256.
+
+Performance and reasonable limits:
+- On this validation host (i9-12900KF, 32 GiB RAM, RTX 3090), a Qwen 35B MoE prompt
+  produced identical text and selected-token log probabilities with full residency
+  and a 4 GiB expert cache on both CUDA and Vulkan. This checks one deterministic
+  prompt, not every model output. Full residency was faster.
+- A separate Qwen 4B Q4 CPU run on this desktop measured about 11 tokens/second;
+  512 output tokens alone would take about 46 seconds. This is not a ThinkPad result.
+- USB reads measured roughly 337 MiB/s on D and 375 MiB/s on E for a small sequential
+  read test. If a token needed 4 GiB of cold reads on E, I/O alone would require at
+  least 10.9 seconds; 512 tokens would exceed 93 minutes before compute or prefill.
+  Actual expert reuse, random access and reasoning tokens change the result.
+- GLM 2-bit with a 4 GiB cache on this RTX 3090 generated eight reasoning
+  tokens at about 0.17 tokens/second on CUDA; a 19-token prompt took 142 seconds.
+  Startup took 72 seconds. This is a short compatibility/performance sample,
+  not a long-answer quality test. At that decode rate, 512 generated tokens
+  alone would take about 50 minutes; reasoning uses the same token budget.
+  Whole-model startup prefetch is disabled for expert models. Disk-spilling
+  requests use single-token microbatches to bound prompt staging.
+- GLM on a low-RAM CPU-only laptop is not a reasonable automatic choice. A 4090's
+  compute capacity does not remove the 102 GB model's RAM/drive bottleneck.
+- A Radeon 890M shares system RAM. A 27B model may fit sufficient RAM but can still
+  be slow; it is not equivalent to a dedicated GPU with that much VRAM. No physical
+  890M, ThinkPad or 4090 benchmark is claimed by this release.
+
+Portability:
+Native Windows x64 CUDA/Vulkan/CPU and Linux x64 / macOS x64+arm64 runtime packages
+are separate. Linux binaries target Ubuntu 24.04-class x64 systems; Mac builds
+target macOS 13 or newer and were smoke-tested on macOS 15. Backend availability and host drivers are checked. Generic Vulkan
+supports compatible NVIDIA/AMD devices; dedicated Radeon memory is distinguished
+from integrated/shared RAM using Vulkan device type. CPU-only dense/RAM inference
+remains available within reserves; there is no GPU expert cache on a CPU device.
+Build and smoke evidence is distinct from physical AMD/Linux/macOS GPU acceptance.
+The same drive must be writable and support the target OS's executable permissions.
+In particular, stock macOS cannot write these NTFS installations without suitable
+filesystem support. No disk is reformatted, and no driver/OS feature is installed.
+
+The Academic edition retains its standard-model policy. Trial/account boundaries,
+private data, other models and unrelated media dependencies remain governed by
+their existing contracts. A normal PortalAI restart loads the application update.

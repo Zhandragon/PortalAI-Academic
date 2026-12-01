@@ -148,9 +148,18 @@ def main():
     if args.choices:
         request=json.loads(args.choices.read_text('utf-8'));token=sys.stdin.readline(4097).strip()
     else:request,token=choose(catalog)
+    # Collect every optional choice before downloading. Streaming has native
+    # OS-specific dependencies and is not a portable Windows model-only group.
+    sys.path[:0]=[str(args.root/'Tools'),str(args.root/'Agent')]
+    from install_native_streaming import choose as choose_streaming,install_selection
+    streaming=request.get('streaming',{}) if args.choices else choose_streaming(root=args.root,download=False)
+    custom_request=None
+    if request.get('custom'):
+        import choose_optional_models as optional
+        custom_request=optional.choose()
     result=install(args.root,HERE,catalog,request,token);token=''
     print(json.dumps(result),flush=True)
-    if request.get('custom'):
-        subprocess.run([sys.executable,'-B',str(args.root/'Tools/choose_optional_models.py')],check=True)
+    if custom_request is not None:optional.install_choices(custom_request,root=args.root)
+    install_selection(streaming,root=args.root)
 
 if __name__=='__main__':main()

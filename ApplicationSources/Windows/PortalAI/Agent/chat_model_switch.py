@@ -93,7 +93,8 @@ def _matches(identity, model, context, command=None, expected_pid=None):
                 executable = Path(command[0]).resolve()
                 if not any(Path(value).resolve() == executable for value in args[:5]):
                     return False
-                for flag in ('--device', '-ngl', '--mmproj', '--image-min-tokens', '--image-max-tokens'):
+                for flag in ('--device', '-ngl', '--mmproj', '--image-min-tokens', '--image-max-tokens',
+                             '--moe-cache-mib', '--moe-cache-cpu-share', '--fit', '--load-mode', '-b', '-ub', '-fa'):
                     wanted = command[command.index(flag) + 1] if flag in command else None
                     actual = args[args.index(flag) + 1] if flag in args else None
                     if flag == '--mmproj' and wanted is not None and actual is not None:
@@ -101,8 +102,9 @@ def _matches(identity, model, context, command=None, expected_pid=None):
                             return False
                     elif wanted != actual:
                         return False
-                if ('--no-mmproj-offload' in command) != ('--no-mmproj-offload' in args):
-                    return False
+                for flag in ('--no-mmproj-offload', '--cpu-moe', '--no-warmup'):
+                    if (flag in command) != (flag in args):
+                        return False
         except (ValueError, IndexError, RuntimeError):
             return False
     return True
@@ -260,6 +262,8 @@ def prepare_chat(root, profile, unlock_slow=False, cancel_event=None, requested_
         preview = capabilities(root, session_unlocked=unlock_slow, **policy_args)['profiles'][profile]
         if preview.get('available') is False:
             raise RuntimeError(preview.get('reason') or 'The selected chat model is unavailable')
+        if preview.get('locked'):
+            raise RuntimeError(preview.get('reason') or 'Allow slower profiles for this session before loading this model')
         if require_vision and not (preview.get('model') or {}).get('projector'):
             raise RuntimeError('This chat includes an attached image, but the selected effort profile has no vision model. '
                                'Choose a vision-capable model or Automatic in Settings, then use Balanced or Deep. '

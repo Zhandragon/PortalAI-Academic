@@ -113,6 +113,9 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--choices',type=Path)
     args=parser.parse_args()
     request=json.loads(args.choices.read_text('utf-8')) if args.choices else choose()
+    from install_native_streaming import choose as choose_streaming, install_selection
+    streaming=choose_streaming(download=False) if not args.choices else request.get('streaming',{})
     print(json.dumps(install_choices(request)),flush=True)
+    install_selection(streaming)
 
 if __name__=='__main__':main()

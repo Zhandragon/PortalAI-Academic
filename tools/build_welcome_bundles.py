@@ -6,7 +6,7 @@ Inputs must name clean published archives and their independently verified SHA-2
 from pathlib import Path, PurePosixPath
 import argparse, hashlib, io, json, os, shutil, stat, tarfile, zipfile
 
-VERSION='2026.11.27-bundle8'
+VERSION='2026.12.01-bundle9'
 PLATFORMS=('Windows','Mac','Linux')
 BASELINE='4637cebf54e6f748f3fae8d54300a94834b1043220c417d1894b2c1d1f040bf9'
 WINDOWS_EXTRACTION_ROOT_BUDGET=120
@@ -98,8 +98,8 @@ def start_here(edition,platforms):
     return f"""PortalAI {edition} — complete download bundle — {VERSION}
 
 INCLUDED
-Windows application: r87 (2026-11-27), when selected.
-Mac/Linux applications: experimental r75 (2026-11-09), when selected.
+Windows application: r88 (2026-12-01), when selected.
+Mac/Linux applications: experimental r88 (2026-12-01), when selected.
 Projection: platform companion with matching Home Assistant 0.5.13 host update.
 Home Assistant receiver/frontend: 0.5.13 + Recovery 0.1.0.
 Platforms in this bundle: {', '.join(platforms)}.
@@ -144,7 +144,7 @@ Windows reset and Weight-Space Editor entry points remain in the native app
 payload where supported; use them from the installed application's Utilities.
 
 CURRENT RELEASE
-Bundle 5 recreates the drive layout from a ZIP extracted anywhere on the drive.
+This bundle recreates the drive layout from a ZIP extracted anywhere on the drive.
 Windows Start Setup defaults to the drive root. Edit Installation root directory,
 Browse, or Drive root before installing. Mac/Linux ask for an installation root.
 Applications go in PortalAI Windows, PortalAI Mac or PortalAI Linux under that
@@ -162,13 +162,16 @@ Academic keeps its standard-model boundary. Mac/Linux offer the complete eligibl
 model catalog; native runtime support still varies. FLUX requires the recipient's
 own publisher access and Hugging Face read token; no credentials are bundled.
 Successful setup removes completed temporary model/runtime downloads. Interrupted
-downloads are retained for retry. Full Windows with all components is about 431
-GiB installed and requires additional temporary download and recovery space.
+downloads are retained for retry. Full Windows with all components now includes optional Qwen MoE and GLM weights,
+adding about 110 GiB plus the native engine to the previous model collection.
+Use the native installer storage plan for exact totals and temporary reserves.
+GLM is an experimental manual choice and can take seconds per generated token.
+The runtime uses PortalAI's independent cache; no PolyStrata dependency is included.
 
 Native archives remain byte-for-byte intact. Verified setup overlays add the
-destination controls and model catalogs without changing the r87/r75 app payloads.
-The Windows extraction-path fix is retained. Only Windows has extensive runtime
-testing; physical Mac/Linux installations and live inference were not rerun here.
+destination controls and model catalogs without changing the r88 app payloads.
+The Windows extraction-path fix is retained. Windows CUDA/Vulkan inference was tested. Linux and both Mac architectures
+passed native build/probe checks; physical AMD/Linux/Mac GPU acceptance is separate.
 
 VERIFICATION
 bundle.json records the native package versions, sizes and hashes.
@@ -282,7 +285,7 @@ def main():
             item=inputs[args.edition+'/'+platform]
             p=Path(item['path'])
             assets.append(dict(platform=platform,file=p.name,bytes=p.stat().st_size,sha256=item['sha256'],
-                version='2026.11.27-Desktop-r87' if platform=='Windows' else '2026.11.09-Desktop-r75',
+                version='2026.12.01-Desktop-r88',
                 url=item['asset']['browser_download_url']))
         win=inputs[args.edition+'/Windows']['path']
         with zipfile.ZipFile(win) as z:
@@ -301,7 +304,7 @@ def main():
             manifest['windows_launcher']=dict(file='Setup/PortalAI-Setup.exe',bytes=setup.stat().st_size,sha256=inputs['WindowsSetup']['sha256'])
         hashes={}
         def put(z,rel,data,mode=0o644,compression=zipfile.ZIP_DEFLATED):
-            zi=zipfile.ZipInfo(rel,(2026,11,27,0,0,0))
+            zi=zipfile.ZipInfo(rel,(2026,12,1,0,0,0))
             zi.create_system=3;zi.external_attr=(stat.S_IFREG|mode)<<16;zi.compress_type=compression
             z.writestr(zi,data,compresslevel=5)
             hashes[rel]=hashlib.sha256(data).hexdigest()

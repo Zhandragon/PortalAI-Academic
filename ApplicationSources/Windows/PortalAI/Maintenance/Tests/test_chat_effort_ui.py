@@ -35,6 +35,22 @@ def controls():
 
 
 class ChatEffortUITests(unittest.TestCase):
+    def test_chat_memory_choice_saves_same_policy_as_settings(self):
+        control=controls()
+        control.panel.app=SimpleNamespace(_portalai_account_session=None)
+        control.sync_saved_choice=Mock();control.on_choice_saved=Mock()
+        save=Mock()
+        modules={'runtime_policy':SimpleNamespace(load_effective_policy=lambda root:{'memory_mode':'auto'}),
+                 'model_preferences':SimpleNamespace(save=save),'effort_policy':control.policy}
+        control._module.side_effect=lambda name:modules[name]
+        draft={key:SimpleNamespace(get=lambda value=value:value) for key,value in
+               {'chat':'balanced','tools':'balanced','unlock':False,'memory_mode':'resident'}.items()}
+        with patch('account_permissions.require_user'):
+            control.save_preferences_draft(draft)
+        save.assert_called_once_with(ROOT,{'memory_mode':'resident'})
+        control.on_choice_saved.assert_called_once()
+        control.refresh_capabilities.assert_called_once()
+
     def test_voice_model_follows_slider_only_when_linked(self):
         control=controls();control.panel.store=SimpleNamespace(save_settings=Mock())
         control.panel.settings.update(tts_model='qwen',tts_link_effort=True)

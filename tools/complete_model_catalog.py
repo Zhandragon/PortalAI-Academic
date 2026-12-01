@@ -79,7 +79,7 @@ def prepare(repo, windows_archive, edition):
     for original in manifest['components']:
         # The native Windows catalog retains this optional CUDA editor.
         # Do not offer its weights in the shared Mac/Linux model chooser.
-        if original['id']=='qwen-image-edit-2511-lightning':continue
+        if original['id'] in ('qwen-image-edit-2511-lightning','qwen36-moe-q3','glm53-flash-iq2xxs'):continue
         if 'model_choice' not in original:continue
         component=copy.deepcopy(original);artifacts=[]
         for artifact in component['artifacts']:

@@ -12,7 +12,9 @@ def current_catalog(raw,edition,version):
         # The other-edition application uses its current original native payload.
         app=copy.deepcopy(asset);app['id']=app['id'].replace('installer-','application-',1)
         app['application_only']=True
-        if app['platform']=='Windows':app.update(pins[app['edition']])
+        current=pins.get('platforms',{}).get(app['edition'],{}).get(app['platform'])
+        if current:app.update(current)
+        elif app['platform']=='Windows':app.update(pins[app['edition']])
         assets.append(app)
     for owner in editions:
         repo='Zhandragon/PortalAI'+('-Academic' if owner=='Academic' else '')

@@ -1,5 +1,6 @@
 # Release history and tracked changes
 
+- [r88: independent native streaming and synchronized memory controls](RELEASE-r88.md) · [Measured validation](VALIDATION-r88.json)
 - [Windows r87: optional multi-reference editing and GUI workflow choices](RELEASE-r87.md) · [Measured validation](VALIDATION-r87.json)
 
 [Current downloads](CURRENT-DOWNLOADS.md) · [Welcome page](../README.md)

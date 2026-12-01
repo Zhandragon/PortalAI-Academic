@@ -23,11 +23,13 @@ class RuntimePolicyTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.policy = rp.load_policy(ROOT)
         self.policy.update(selection="auto", backend="auto", context_tokens=32768, variant_preference="standard")
+        sizes = {"qwen1.7-abliterated-q8": 1.71, "qwen27-standard-q4": 17.67, "qwen27-q4": 15.7, "qwen27-q5": 18.2, "qwen4-abliterated-q4": 2.33, "qwen4-q4": 2.33, "qwen1.7-q8": 1.71, "qwen-vl2-q4": 1.03, "qwen-vl2-abliterated-q4": 1.03, "qwen-vl4-q4": 2.33, "qwen-vl4-abliterated-q4": 2.33}
+        self.policy["models"] = [m for m in self.policy["models"] if m["id"] in sizes]
         for model in self.policy["models"]:
             p = self.root / model["path"]
             p.parent.mkdir(parents=True, exist_ok=True)
             # Scale the memory unit so tests use kilobytes, not real model files.
-            sizes = {"qwen1.7-abliterated-q8": 1.71, "qwen27-standard-q4": 17.67, "qwen27-q4": 15.7, "qwen27-q5": 18.2, "qwen4-abliterated-q4": 2.33, "qwen4-q4": 2.33, "qwen1.7-q8": 1.71, "qwen-vl2-q4": 1.03, "qwen-vl2-abliterated-q4": 1.03, "qwen-vl4-q4": 2.33, "qwen-vl4-abliterated-q4": 2.33}
+
             with p.open("wb") as f:
                 f.truncate(int(sizes[model["id"]] * rp.GIB))
             if model.get("projector"):

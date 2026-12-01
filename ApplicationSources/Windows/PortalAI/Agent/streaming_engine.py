@@ -1,0 +1,125 @@
+"""PortalAI-owned policy for its independent native expert-cache implementation.
+
+The optional engine uses llama.cpp/ggml math kernels. No PolyStrata runtime,
+frontend, dependency, source or license is part of this adapter.
+"""
+import hashlib
+import json
+from pathlib import Path
+from native_streaming import placement as native_placement, weight_bytes
+from streaming_metadata import summarize
+
+GIB=1024**3
+MIB=1024**2
+_metadata={}
+_verified=set()
+
+def register_installed(root,policy):
+    catalog=Path(root)/'Agent/streaming_models.json'
+    if not catalog.is_file():return
+    existing={m['id'] for m in policy['models']}
+    for model in json.loads(catalog.read_text(encoding='utf-8'))['models']:
+        try:complete=weight_bytes(Path(root)/model['path'])==model['bytes']
+        except (OSError,RuntimeError):complete=False
+        if complete and model['id'] not in existing:policy['models'].append(dict(model))
+
+def runtime(root,hardware,backend):
+    root=Path(root).resolve();manifest=root/'Agent/streaming_runtimes.json'
+    records=json.loads(manifest.read_text(encoding='utf-8')).get('runtimes',{}) if manifest.is_file() else {}
+    key=hardware['system'].lower()+'-'+hardware['machine'].lower()+'-'+backend['backend']
+    record=records.get(key)
+    if not record:raise RuntimeError('The PortalAI expert-streaming runtime is not available for this OS, architecture and backend')
+    exe=(root/record['path']).resolve()
+    if not exe.is_relative_to(root/'Runtime/NativeStreaming') or not exe.is_file():
+        raise RuntimeError('The optional PortalAI native streaming runtime is not installed')
+    for name,expected in record['core_sha256'].items():
+        path=(exe.parent/name).resolve()
+        if path.parent!=exe.parent:raise RuntimeError('Invalid native runtime manifest')
+        stat=path.stat();identity=(str(path),stat.st_size,stat.st_mtime_ns,expected)
+        if identity not in _verified:
+            with path.open('rb') as source:actual=hashlib.file_digest(source,'sha256').hexdigest()
+            if actual!=expected:raise RuntimeError('Native streaming core checksum mismatch')
+            _verified.add(identity)
+    return exe,record
+
+def metadata(path):
+    from native_streaming import model_files
+    key=tuple((str(p),p.stat().st_size,p.stat().st_mtime_ns) for p in model_files(path))
+    if key not in _metadata:_metadata[key]=summarize(path)
+    return _metadata[key]
+
+def placement(root,model,weights,overhead,hardware,backend,mode):
+    normal=native_placement(weights,int(model['layers']),overhead,0,hardware,backend,mode=mode)
+    # Ordinary full residency remains the fastest route when it fits. New
+    # catalog models use the pinned engine for their architecture support.
+    try:exe,record=runtime(root,hardware,backend)
+    except (RuntimeError,OSError) as exc:
+        if model.get('requires_streaming_runtime'):
+            return {'allowed':False,'reason':str(exc)+'. This experimental model requires its matching validated runtime.'}
+        normal.update(engine_note=str(exc)+'. Native RAM-backed inference remains available when it fits.')
+        return normal
+    if model.get('requires_streaming_runtime') and model.get('architecture') not in record['architectures']:
+        return {'allowed':False,'reason':'This experimental model is installed, but inference acceptance for its architecture is not complete in this runtime.'}
+    device=backend.get('device','none')
+    if backend['backend']=='metal' and record.get('metal_device_prefix'):
+        import re
+        device=re.sub(r'^(?:Metal|MTL)',record['metal_device_prefix'],device)
+    normal.update(streaming_executable=str(exe),streaming_cache_mib=0,streaming_device=device)
+    def unavailable(reason):
+        if normal['allowed']:
+            normal['engine_note']=reason+' Using the admitted native GPU/RAM route.'
+            return normal
+        return {'allowed':False,'reason':reason}
+    # A fitting unified-memory route does not benefit from another copy of
+    # expert weights in a GPU bank carved from the same physical RAM.
+    if normal['allowed'] and (normal['gpu_layers']==int(model['layers'])+1 or
+                              bool(backend.get('gpu',{}).get('shared_memory') if backend.get('gpu') else False)):
+        return normal
+    if mode=='resident':return normal
+    gpu=backend.get('gpu')
+    if not gpu or backend['backend']=='cpu':return normal
+    details=metadata(Path(root)/model['path'])
+    if details['architecture'] not in record['architectures']:
+        return unavailable('Expert streaming has not been validated for this model architecture.')
+    dense=details['non_expert_bytes'];experts=details['expert_bytes']
+    # Include native large-prompt staging as well as dense weights/context.
+    staging=details.get('largest_expert_layer_bytes',3*details['largest_expert_tensor_bytes'])
+    gpu_budget=max(0,int(gpu['free_bytes'])-2*GIB)
+    ram_budget=max(0,int(hardware['ram_available_bytes'])-4*GIB)
+    shared=bool(gpu.get('shared_memory'))
+    cache=min(experts,max(0,gpu_budget-dense-overhead-staging))
+    if shared:cache=min(cache,max(0,ram_budget-dense-overhead-staging))
+    prefix=details['architecture']
+    count=int(details['metadata'].get(prefix+'.expert_count',0))
+    used=int(details['metadata'].get(prefix+'.expert_used_count',0))
+    if count<1 or not 1<=used<=count:
+        return unavailable('The model does not expose a supported complete expert-routing budget.')
+    minimum=(experts*used+count-1)//count+MIB
+    if cache<max(512*MIB,minimum):
+        return unavailable('Not enough free GPU memory for dense weights, context, staging and a useful expert cache.')
+    ram_base=overhead+staging
+    if shared:ram_base+=dense+cache
+    if ram_base>ram_budget:
+        return unavailable('Not enough available system RAM for streaming buffers and shared GPU allocations after reserves.')
+    spill=max(0,experts-cache-max(0,ram_budget-ram_base))
+    warning=('Selected experts are transferred into a bounded GPU cache. ' +
+             (f'About {spill/GIB:.1f} GiB is beyond the admitted GPU/RAM capacity; cold reads from this drive can make each output token take seconds or longer. ' if spill else '')+
+             'Speed depends on cache hits and host/drive bandwidth. This is an experimental manual choice; output and reasoning both consume time.')
+    return {'allowed':True,'gpu_layers':int(model['layers'])+1,'streaming_executable':str(exe),
+        'streaming_device':device,
+        'streaming_microbatch':1 if spill else 32,
+        'streaming_cache_mib':int(cache//MIB),'memory_mode':mode,'memory_route':'expert-cache',
+        'estimated_gpu_bytes':int(dense+overhead+staging+cache),'estimated_ram_bytes':int(ram_base),
+        'expert_spill_bytes':int(spill),'disk_streaming':bool(spill),'slow_memory_route':True,
+        'memory_warning':warning,'recommendation':'manual-only','performance_measured':False}
+
+def command_options(command,model):
+    if not model.get('streaming_executable'):return command
+    command=list(command);command[0]=model['streaming_executable']
+    if model.get('streaming_device') and '--device' in command:
+        command[command.index('--device')+1]=model['streaming_device']
+    command+=['--fit','off','--load-mode','mmap','--no-warmup']
+    if model.get('streaming_cache_mib'):
+        command+=['--cpu-moe','--moe-cache-mib',str(model['streaming_cache_mib']),
+                  '--moe-cache-cpu-share','0','-b','128','-ub',str(model.get('streaming_microbatch',32)),'-fa','on']
+    return command

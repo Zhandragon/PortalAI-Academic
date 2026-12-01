@@ -16,6 +16,7 @@ from chat_selection import selected_variant
 
 def policy_values(policy):
     return {'selection': policy.get('selection', 'auto'), 'backend': policy.get('backend', 'auto'),
+            'memory_mode': policy.get('memory_mode', 'auto'),
             'context_tokens': str(policy.get('context_tokens', 8192)),
             'variant_preference': selected_variant(policy),
             'vision_routing': policy.get('vision_routing', 'off'),
@@ -49,10 +50,11 @@ def save_settings(root, values, *, session=None, scope='all'):
         available = {m['id'] for m in inventory(root)['models'] if m['installed']}
         if values['selection'] != 'auto' and values['selection'] not in available:
             raise ValueError('The selected model or vision projector is not installed.')
-        if values['backend'] not in ('auto', 'cuda', 'vulkan', 'cpu'):raise ValueError('Unknown backend')
+        if values['backend'] not in ('auto', 'cuda', 'vulkan', 'metal', 'cpu'):raise ValueError('Unknown backend')
         context = int(values['context_tokens'])
         if context not in (2048, 4096, 8192, 16384, 32768):raise ValueError('Unsupported context size')
         changes.update(selection=values['selection'], backend=values['backend'], context_tokens=context,
+                       memory_mode=values.get('memory_mode', policy.get('memory_mode', 'auto')),
                        variant_preference=values.get('variant_preference', policy.get('variant_preference', 'standard')),
                        vision_routing=values.get('vision_routing', policy.get('vision_routing', 'off')),
                        coding_routing=values.get('coding_routing', policy.get('coding_routing', 'off')),
@@ -160,7 +162,8 @@ class SettingsPage(tk.Frame):
         for section, key, title, current, options in (
             (model_section, 'selection', 'Chat model', selected, list(self.model_ids)),
             (model_section, 'variant_preference', 'Chat variant', selected_variant(policy), ['standard','uncensored']),
-            (model_section, 'backend', 'Backend', policy.get('backend','auto'), ['auto','cuda','vulkan','cpu']),
+            (model_section, 'backend', 'Backend', policy.get('backend','auto'), ['auto','cuda','vulkan','metal','cpu']),
+            (model_section, 'memory_mode', 'Memory placement', policy.get('memory_mode','auto'), ['auto','resident','offload']),
             (model_section, 'context_tokens', 'Context limit', str(policy.get('context_tokens',8192)), ['2048','4096','8192','16384','32768']),
             (model_section, 'vision_routing', 'Automatic image vision', policy.get('vision_routing','off'), ['automatic','off']),
             (model_section, 'coding_routing', 'Coding specialist (Full edition)', 'off', ['off']),
@@ -173,6 +176,7 @@ class SettingsPage(tk.Frame):
             self.selectors[key].bind('<<ComboboxSelected>>', lambda event, key=key: self._chat_choice_selected(key), add='+')
         label(model_section, 'Weight profiles apply only to their exact matching model and variant. Create and prepare them in Utilities → Weight-Space Editor. Save to use a prepared profile on the next request; choose Original weights to revert. Experimental profiles can improve one task and worsen another. Switching reloads the model and never replays completed tools.', muted=True)
         label(model_section, 'The Qwen 3 VL 2B and 4B pairs appear in Models, Packages and the inventory below. They are image companions, so the text-model menu excludes them. Maintenance: Small Vision (2B / 4B) checks files and effort routing; Vision Asset Checksums verifies the pinned files without loading a model. Automatic image vision uses 2B for Fast and 4B for Balanced, falling back to 2B when needed. Academic always uses standard vision companions and keeps your text choice. Images still in conversation context require vision. Save to apply; memory and Stop checks remain.', muted=True)
+        label(model_section, 'Memory placement: auto fits the selected model to current free memory; resident requires the whole model in GPU memory; offload permits GPU + system RAM or the optional expert cache. Large CPU/shared-memory choices and file reads can be very slow. Chat Preferences > Effort can allow slower choices for this session. Missing RAM or unsupported backends remain unavailable. Moving the drive triggers fresh hardware checks at launch and before model loading.', muted=True)
         for key in MEDIA_DESCRIPTIONS:
             self._media_row(self.media_grid, key, policy.get('media',{}).get(key,'auto'))
         skin.label(media_section, 'Select a dropdown to read its requirements below.', muted=True).pack(fill='x', pady=(5, 2))
@@ -294,6 +298,7 @@ class SettingsPage(tk.Frame):
             self.sync_chat_choice()
             self.status.set('Chat size and variant saved; synchronized with chat effort. Applies on the next request.')
             if self.on_save: self.on_save()
+            self.probe('chat')
         except Exception as exc:
             self.sync_chat_choice()
             self.status.set(f'Not saved: {exc}')
@@ -414,9 +419,10 @@ class SettingsPage(tk.Frame):
                 if scope=='media':text=media_fit(self.root_dir,values)
                 else:
                     policy=load_effective_policy(self.root_dir)
-                    policy.update(selection=values['selection'],backend=values['backend'],context_tokens=int(values['context_tokens']),variant_preference=values['variant_preference'],weight_edit_profile=values['weight_edit_profile'])
+                    policy.update(selection=values['selection'],backend=values['backend'],context_tokens=int(values['context_tokens']),variant_preference=values['variant_preference'],weight_edit_profile=values['weight_edit_profile'],memory_mode=values['memory_mode'])
                     p=build_plan(self.root_dir,policy=policy);m=p['model']
-                    text=f"Current fit: {MODEL_LABELS.get(m['id'],m['id'])} · {p['backend']['backend']} · {m['context_tokens']} tokens · {m['gpu_layers']} GPU layers. Estimate only; running models retain their memory."
+                    from native_streaming import describe
+                    text=f"Current fit: {MODEL_LABELS.get(m['id'],m['id'])} · {p['backend']['backend']} · {m['context_tokens']} tokens · {m['gpu_layers']} GPU layers. "+describe(m)+' Estimate only; running models retain their memory.'
             except Exception as exc:text=f'Current fit unavailable: {exc}'
             self.results.put((scope,serial,text))
         threading.Thread(target=job,daemon=True,name='PortalAI-settings-probe').start()

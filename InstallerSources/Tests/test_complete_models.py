@@ -6,6 +6,8 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'InstallerSources/Windows'))
 import installer_core as core
 import model_choices
+from unittest.mock import patch
+from types import SimpleNamespace
 spec=importlib.util.spec_from_file_location('complete_models',ROOT/'InstallerSources/Models/complete_models.py')
 models=importlib.util.module_from_spec(spec);spec.loader.exec_module(models)
 
@@ -96,5 +98,32 @@ class CompleteModels(unittest.TestCase):
         self.assertFalse((cache/(SHA+'.download')).exists())
         self.assertEqual((cache/(SHA+'.partial')).read_bytes(),b'partial')
         self.assertEqual((cache/'keep.txt').read_text(),'keep')
+
+class StreamingChoiceOrder(unittest.TestCase):
+    def test_streaming_cancel_prevents_all_downloads(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'model-catalog.json').write_text('{}')
+            helper=SimpleNamespace(choose=lambda **kw:(_ for _ in ()).throw(RuntimeError('cancelled')),
+                                   install_selection=lambda *a,**kw:None)
+            with patch.object(models,'HERE',root),patch.object(sys,'argv',['complete_models','--root',str(root)]),\
+                 patch.object(models,'choose',return_value=({'selected':[]},'')),\
+                 patch.object(models,'install') as install,patch.dict(sys.modules,{'install_native_streaming':helper}):
+                with self.assertRaisesRegex(RuntimeError,'cancelled'):models.main()
+                install.assert_not_called()
+
+    def test_streaming_selection_is_collected_before_downloads(self):
+        events=[]
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'model-catalog.json').write_text('{}')
+            def choose(**kw):events.append('choose-streaming');return {'runtime':True}
+            def install(*a,**kw):events.append('install-models');return {}
+            def streaming(value,**kw):
+                self.assertEqual(value,{'runtime':True});self.assertEqual(kw['root'],root)
+                events.append('install-streaming')
+            helper=SimpleNamespace(choose=choose,install_selection=streaming)
+            with patch.object(models,'HERE',root),patch.object(sys,'argv',['complete_models','--root',str(root)]),\
+                 patch.object(models,'choose',return_value=({'selected':[]},'')),\
+                 patch.object(models,'install',side_effect=install),patch.dict(sys.modules,{'install_native_streaming':helper}):models.main()
+            self.assertEqual(events,['choose-streaming','install-models','install-streaming'])
 
 if __name__=='__main__':unittest.main()

@@ -129,6 +129,8 @@ def _model_preference(cfg):
 def chat_policy_signature(cfg):
     """Only settings that affect the loaded chat model; exclude media/storage."""
     return {'selection': cfg.get('selection', 'auto'), 'backend': cfg.get('backend', 'auto'),
+            'memory_mode': cfg.get('memory_mode', 'auto'),
+            'streaming_revision': __import__('native_streaming').REVISION,
             'vision_runtime_revision': runtime.SMALL_VISION_RUNTIME_REVISION,
             'variant_preference': cfg.get('variant_preference', 'standard'),
             'vision_routing': cfg.get('vision_routing', 'off'),
@@ -196,6 +198,10 @@ def _plan(level: str, root: Path, hw: dict, cfg: dict, backend: dict,
     thinking = level != 'fast'
     template = options['chat_template_kwargs']
     model = {**model, "label": model.get("label") or Path(model["path"]).stem}
+    if model.get('slow_memory_route'):
+        warning = model['memory_warning'] + ' Allow slower profiles for this session to try it; memory reserves still apply.'
+        result.update(slow_hardware=True, warning=warning, locked=not session_unlocked,
+                      can_apply=bool(session_unlocked), reason=warning if not session_unlocked else '')
     result.update(selection=model["id"], model=model, context_tokens=context,
                   thinking=thinking, chat_template_kwargs=template,
                   max_tokens=max_tokens, max_tool_rounds=round_limit,
@@ -210,7 +216,8 @@ def _plan(level: str, root: Path, hw: dict, cfg: dict, backend: dict,
     if model["absolute_projector"]:
         command += ["--mmproj", model["absolute_projector"], "--no-mmproj-offload"]
         command += runtime.small_vision_command_options(model)
-    result["command"] = command
+    from streaming_engine import command_options
+    result["command"] = command_options(command, model)
     if preview:
         result["admission_note"] = "Capacity preview; free memory and backend are checked again before loading."
     return result
@@ -270,7 +277,10 @@ def require_chat_plan(level: str, root: Path = ROOT, *, session_unlocked: bool =
     result = _base(level, backend, session_unlocked)
     if result["locked"]:
         raise RuntimeError(result["reason"])
-    return _plan(level, root, hw, cfg, backend, session_unlocked, preview=False, require_vision=require_vision)
+    plan = _plan(level, root, hw, cfg, backend, session_unlocked, preview=False, require_vision=require_vision)
+    if plan.get('locked'):
+        raise RuntimeError(plan['reason'])
+    return plan
 
 
 def tool_preferences(level: str = "balanced") -> dict:

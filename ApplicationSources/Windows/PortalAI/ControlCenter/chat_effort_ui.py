@@ -135,7 +135,7 @@ class ChatEffortControls:
         # arrives with it. Automatic observations are scoped to this exact choice.
         profile = selection.tier_for_model(policy.get('selection')) or preferences['chat']
         signature = (policy.get('selection'), variant, policy.get('backend'),
-                     policy.get('context_tokens'), preferences['chat'], policy.get('_profile_id'))
+                     policy.get('context_tokens'), preferences['chat'], policy.get('_profile_id'), policy.get('memory_mode', 'auto'))
         automatic = getattr(self, '_automatic_model', None)
         if automatic and automatic[0] != signature: automatic = None
         if policy.get('selection') == 'auto' and isinstance(loaded_model, dict):
@@ -312,6 +312,8 @@ class ChatEffortControls:
             lines.append(f"{name.title()}: {model}; reasoning {reasoning}; "
                          f"up to {plan.get('max_tokens', '?')} output tokens; {state}. "
                          + str(plan.get('reason') or plan.get('warning') or ''))
+            if plan.get('model'):
+                lines.append(self._module('native_streaming').describe(plan['model']))
         voice = data.get('voice') or {}
         for row in (voice.get('models') or {}).values():
             lines.append(row['label'] + ': ' + ('available' if row['available'] else row['reason'])
@@ -329,11 +331,15 @@ class ChatEffortControls:
         self.panel._preferences_tabs.select('effort')
 
     def preferences_controls(self, parent, skin):
+        policy = self._module('runtime_policy').load_effective_policy(self.panel.root)
         draft = {'chat': tk.StringVar(parent, value=self.profile),
                  'tools': tk.StringVar(parent, value=self.tools_profile),
+                 'memory_mode': tk.StringVar(parent, value=policy.get('memory_mode', 'auto')),
                  'unlock': tk.BooleanVar(parent, value=self.session_unlocked)}
         for key, title in (('chat', 'Chat effort'), ('tools', 'Media / science effort')):
             skin.row(parent, title, lambda row, key=key: skin.combo(row, draft[key], list(LEVELS)))
+        skin.row(parent, 'Memory placement', lambda row: skin.combo(row, draft['memory_mode'], ['auto', 'resident', 'offload']))
+        skin.label(parent, 'Auto fits available memory; resident requires all weights on the GPU; offload permits GPU + RAM. Shared graphics use system RAM. This choice also updates Settings.', muted=True).pack(fill='x', pady=5)
         skin.check(parent, 'Unlock slower profiles for this session', draft['unlock'])
         skin.label(parent, 'Save applies chat size and synchronizes Settings; the Uncensored checkbox selects the variant. Changes take effect on the next request. Unlock never bypasses RAM, VRAM, backend or storage admission. Stop still cancels continuation.', muted=True).pack(fill='x', pady=5)
         self._details = skin.label(parent, self.details_text(), muted=True)
@@ -343,9 +349,13 @@ class ChatEffortControls:
 
     def save_preferences_draft(self, draft):
         chat, tools, unlock = draft['chat'].get(), draft['tools'].get(), bool(draft['unlock'].get())
-        if (chat, tools, unlock) == (self.profile, self.tools_profile, self.session_unlocked): return
+        memory = draft.get('memory_mode')
+        mode = memory.get() if memory is not None else None
+        changed_memory = mode is not None and mode != self._module('runtime_policy').load_effective_policy(self.panel.root).get('memory_mode', 'auto')
+        if (chat, tools, unlock) == (self.profile, self.tools_profile, self.session_unlocked) and not changed_memory: return
         if self.panel.busy: raise ValueError('Wait for the current response before changing effort.')
         if chat not in LEVELS or tools not in LEVELS: raise ValueError('Unknown effort choice')
+        if mode is not None and mode not in ('auto', 'resident', 'offload'): raise ValueError('Unknown memory placement')
         for name, current in ((chat, self.profile), (tools, self.tools_profile)):
             if name == current: continue
             plan = ((self.capability_data or {}).get('profiles') or {}).get(name) or {}
@@ -354,6 +364,12 @@ class ChatEffortControls:
             if name == chat and plan and not plan.get('can_apply') and not plan.get('locked'):
                 raise ValueError(plan.get('reason') or 'This effort is unavailable on this hardware.')
         if chat != self.profile: self._save_model_choice(level=chat)
+        if changed_memory:
+            from account_permissions import require_user
+            require_user(self.panel.root, getattr(self.panel.app, '_portalai_account_session', None))
+            self._module('model_preferences').save(self.panel.root, {'memory_mode': mode})
+            self.sync_saved_choice(refresh=False)
+            if self.on_choice_saved: self.on_choice_saved()
         self._module('effort_policy').save_preferences(self.panel.root, tools=tools)
         self.profile, self.tools_profile, self.session_unlocked = chat, tools, unlock
         self.active_options = {}

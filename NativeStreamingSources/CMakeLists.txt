@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.18)
+project(PortalAIStreamingPolicy LANGUAGES CXX)
+add_executable(portalai-cache-test test-slot-cache.cpp)
+target_compile_features(portalai-cache-test PRIVATE cxx_std_17)
+# Assertions form the test oracle in release builds too.
+if(MSVC)
+  target_compile_options(portalai-cache-test PRIVATE /UNDEBUG)
+else()
+  target_compile_options(portalai-cache-test PRIVATE -UNDEBUG)
+endif()
+enable_testing()
+add_test(NAME bounded-expert-slots COMMAND portalai-cache-test)

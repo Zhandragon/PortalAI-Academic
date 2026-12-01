@@ -5,7 +5,7 @@ import runtime_policy as runtime
 TIERS = {
     'fast': {'standard': ('qwen1.7-q8',), 'uncensored': ('qwen1.7-abliterated-q8',)},
     'balanced': {'standard': ('qwen4-q4',), 'uncensored': ('qwen4-abliterated-q4',)},
-    'deep': {'standard': ('qwen27-standard-q4',), 'uncensored': ('qwen27-q4', 'qwen27-q5')},
+    'deep': {'standard': ('qwen27-standard-q4', 'qwen36-moe-q3', 'glm53-flash-iq2xxs'), 'uncensored': ('qwen27-q4', 'qwen27-q5')},
 }
 
 

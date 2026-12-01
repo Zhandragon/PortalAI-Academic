@@ -1,0 +1,394 @@
+{
+  "components": [
+    {
+      "id": "native-streaming-engine",
+      "label": "PortalAI independent native streaming (CUDA / Vulkan / CPU; optional)",
+      "required": false,
+      "depends_on": [
+        "core-runtime"
+      ],
+      "artifacts": [
+        {
+          "id": "native-streaming-windows-x64",
+          "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-NativeStreaming-Windows-x64.zip",
+          "bytes": 787586138,
+          "sha256": "4288763331dfe287e699439ef3e862f13976576ad5b288486b13fb1bfb102629",
+          "format": "zip",
+          "members": [
+            {
+              "member": "build-receipt.json",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/build-receipt.json",
+              "bytes": 7591,
+              "sha256": "50a2fc748939c2073f606321057b973454d5308d8b46e70452d0bf76639e1beb"
+            },
+            {
+              "member": "concrt140.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/concrt140.dll",
+              "bytes": 324208,
+              "sha256": "2405355f0a58067b258f8df33c327e3a3d716eaac5a3a5aebb757842d85bd376"
+            },
+            {
+              "member": "cublas64_12.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/cublas64_12.dll",
+              "bytes": 100033536,
+              "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c"
+            },
+            {
+              "member": "cublasLt64_12.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/cublasLt64_12.dll",
+              "bytes": 473551360,
+              "sha256": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f"
+            },
+            {
+              "member": "cudart64_12.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/cudart64_12.dll",
+              "bytes": 553984,
+              "sha256": "d28e42265da7462162a54da6b7a99ea4fa2caf8139d862bb500db875d0b32dfc"
+            },
+            {
+              "member": "ggml-base.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-base.dll",
+              "bytes": 717824,
+              "sha256": "42bcd9b9c699a3c12376cbd83dc223bad10537955228a920c1d4c1ced72f8ec6"
+            },
+            {
+              "member": "ggml-cpu-alderlake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-alderlake.dll",
+              "bytes": 1508864,
+              "sha256": "ebafeb1d88963c41135d48563f0ee9299b9d3e382692b792ada06d0e8bb46350"
+            },
+            {
+              "member": "ggml-cpu-cannonlake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-cannonlake.dll",
+              "bytes": 1744384,
+              "sha256": "aa8405cbb3fbb7776d04896efb33b550300eeb6fcd971c9ce2a621ed6bd52598"
+            },
+            {
+              "member": "ggml-cpu-cascadelake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-cascadelake.dll",
+              "bytes": 1713664,
+              "sha256": "0a16d482f46f2e3950b86b3fbac8d2c918733597de545bb7a28b77cacc7be8e3"
+            },
+            {
+              "member": "ggml-cpu-cooperlake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-cooperlake.dll",
+              "bytes": 1722880,
+              "sha256": "7a539b66f0dc3d7c75bfa03b7c708f212b95f804406bff0eea8c35a45c995ef8"
+            },
+            {
+              "member": "ggml-cpu-haswell.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-haswell.dll",
+              "bytes": 1515008,
+              "sha256": "fe7980d2804b3f1135374e758849d1508ed76479a067a9b9e98294c421492262"
+            },
+            {
+              "member": "ggml-cpu-icelake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-icelake.dll",
+              "bytes": 1722368,
+              "sha256": "39fc32b7f08439ba578f2d6cb05d206d79028ebd433914be551d16c54e9f48d0"
+            },
+            {
+              "member": "ggml-cpu-ivybridge.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-ivybridge.dll",
+              "bytes": 1381888,
+              "sha256": "17146bc0a471ef1e1f83e57e2cef113262d5822ec20298cf19b6ef78fc5cc35f"
+            },
+            {
+              "member": "ggml-cpu-piledriver.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-piledriver.dll",
+              "bytes": 1376768,
+              "sha256": "254bba3c521ce59d82f5b605b1df7a82b5b3bce4f72db12274e298d32d13d2fe"
+            },
+            {
+              "member": "ggml-cpu-sandybridge.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-sandybridge.dll",
+              "bytes": 1353216,
+              "sha256": "0150bbb056fef41233d88eb895bcbb8d069f289d43fde5ab5a591a0f56f2a300"
+            },
+            {
+              "member": "ggml-cpu-sapphirerapids.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-sapphirerapids.dll",
+              "bytes": 2001920,
+              "sha256": "eea94e4431c4bb171e45d9fe709ff83843b8a377517fc1cbd6a977da09eee26c"
+            },
+            {
+              "member": "ggml-cpu-skylakex.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-skylakex.dll",
+              "bytes": 1735680,
+              "sha256": "c877193f0ed04f5cecaeff1aa96124809b7d7e41507ec96525ccb43b43de1df2"
+            },
+            {
+              "member": "ggml-cpu-sse42.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-sse42.dll",
+              "bytes": 975360,
+              "sha256": "a29288f8bfd28c5cd6e45a8f107452eeded27c9a4a861fac591c59cdf3748ac0"
+            },
+            {
+              "member": "ggml-cpu-x64.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-x64.dll",
+              "bytes": 968192,
+              "sha256": "fbbb40c9bc3e8c76c9737e7dbf10d3a9fb51f2b608126189fa0240adf3a4b37b"
+            },
+            {
+              "member": "ggml-cpu-zen4.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu-zen4.dll",
+              "bytes": 1731584,
+              "sha256": "706e54dc66e8a4cf0a47e5e0a9a386d466be84bcd882b92de6116dc400f19e4f"
+            },
+            {
+              "member": "ggml-cpu.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cpu.dll",
+              "bytes": 1117184,
+              "sha256": "c76e8a0eef0d37ef49079ed62d804f7b50e3afb505aea7966722714c6071776e"
+            },
+            {
+              "member": "ggml-cuda.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-cuda.dll",
+              "bytes": 807860736,
+              "sha256": "f7aa4767bf8b78be730543da3d7bd0da11feace9be9babffb35d953cf76b66f1"
+            },
+            {
+              "member": "ggml-vulkan.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml-vulkan.dll",
+              "bytes": 47756800,
+              "sha256": "f75cf2cad5205a046b5033e209e82e3e3e4413628b4703e8c0e42fd41d3a2b36"
+            },
+            {
+              "member": "ggml.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ggml.dll",
+              "bytes": 60416,
+              "sha256": "b429c954d579eaf348bc69b4e526a5d9d4cb45166a7eae99d277cde2175d17d7"
+            },
+            {
+              "member": "libomp.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/libomp.dll",
+              "bytes": 856064,
+              "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+            },
+            {
+              "member": "LICENSE-LLVM-OpenMP",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/LICENSE-LLVM-OpenMP",
+              "bytes": 19741,
+              "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+            },
+            {
+              "member": "llama-AUTHORS.txt",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/llama-AUTHORS.txt",
+              "bytes": 106938,
+              "sha256": "cf5676dcedcbc50e5b696fb24225f6b42329fd7f6996cdcb8d242e60be5ccb46"
+            },
+            {
+              "member": "llama-common.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/llama-common.dll",
+              "bytes": 9636352,
+              "sha256": "f5aad4f4af083a2bad93cea415665a023767aec4756f0dd171bab1abb1d07490"
+            },
+            {
+              "member": "llama-LICENSE.txt",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/llama-LICENSE.txt",
+              "bytes": 1099,
+              "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+            },
+            {
+              "member": "llama-server-impl.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/llama-server-impl.dll",
+              "bytes": 7191040,
+              "sha256": "f3706a039a77a95bb0a398bc0d2c54f66ea3301be72c253ab033f8348d17571f"
+            },
+            {
+              "member": "llama-server.exe",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/llama-server.exe",
+              "bytes": 11264,
+              "sha256": "252b725ae210cb5a8486e0137d1b4a009c979610102725ceb33f1273e0f1c728"
+            },
+            {
+              "member": "llama.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/llama.dll",
+              "bytes": 3526656,
+              "sha256": "a5d0a29394b58983b64c2f538bbea50cc511e246e6d5a724c77fef2afc0a608e"
+            },
+            {
+              "member": "msvcp140.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/msvcp140.dll",
+              "bytes": 557728,
+              "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+            },
+            {
+              "member": "msvcp140_1.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/msvcp140_1.dll",
+              "bytes": 35952,
+              "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+            },
+            {
+              "member": "msvcp140_2.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/msvcp140_2.dll",
+              "bytes": 280200,
+              "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9"
+            },
+            {
+              "member": "msvcp140_atomic_wait.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/msvcp140_atomic_wait.dll",
+              "bytes": 50304,
+              "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"
+            },
+            {
+              "member": "msvcp140_codecvt_ids.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/msvcp140_codecvt_ids.dll",
+              "bytes": 31872,
+              "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18"
+            },
+            {
+              "member": "mtmd.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/mtmd.dll",
+              "bytes": 3865088,
+              "sha256": "95aa1b0d17952280cd24f0b56153a00a6b2581e52b6aa772585868f6e5a67ff4"
+            },
+            {
+              "member": "NVIDIA-CUDA-EULA.html",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/NVIDIA-CUDA-EULA.html",
+              "bytes": 85051,
+              "sha256": "c0e213c4c53fbc9b29dc3e8cea0fb06b0498a28eca01858d3611d975dd70f585"
+            },
+            {
+              "member": "PortalAI-LICENSE.txt",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/PortalAI-LICENSE.txt",
+              "bytes": 35149,
+              "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+            },
+            {
+              "member": "ThirdParty-Notices.txt",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/ThirdParty-Notices.txt",
+              "bytes": 585,
+              "sha256": "46124d520d9d1119ce745f75b8a9660cecbfc8192402e3e32acfc7a27b877732"
+            },
+            {
+              "member": "vccorlib140.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/vccorlib140.dll",
+              "bytes": 352384,
+              "sha256": "19839407c3fdbc824e5bce189bf68ddf8097f12ec28b757797ffa0415c144ddd"
+            },
+            {
+              "member": "vcomp140.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/vcomp140.dll",
+              "bytes": 193152,
+              "sha256": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164"
+            },
+            {
+              "member": "vcruntime140.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/vcruntime140.dll",
+              "bytes": 124544,
+              "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+            },
+            {
+              "member": "vcruntime140_1.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/vcruntime140_1.dll",
+              "bytes": 49792,
+              "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+            },
+            {
+              "member": "vcruntime140_threads.dll",
+              "dest": "PortalAI Windows/Runtime/NativeStreaming/Windows-x64/vcruntime140_threads.dll",
+              "bytes": 38528,
+              "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen36-moe-q3",
+      "label": "Qwen 3.6 35B-A3B Q3 (15.46 GiB; optional)",
+      "required": false,
+      "depends_on": [
+        "native-streaming-engine"
+      ],
+      "artifacts": [
+        {
+          "id": "qwen36-moe-q3",
+          "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/resolve/a483e9e6cbd595906af30beda3187c2663a1118c/Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
+          "bytes": 16600710112,
+          "sha256": "1b715841683f960bd9a49f008181bd910ee169b78d4cf465b6fde7f4d929ff99",
+          "format": "file",
+          "members": [
+            {
+              "member": "Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
+              "dest": "PortalAI Windows/LLM/models/Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
+              "bytes": 16600710112,
+              "sha256": "1b715841683f960bd9a49f008181bd910ee169b78d4cf465b6fde7f4d929ff99"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glm53-flash-iq2xxs",
+      "label": "GLM 5.3 Flash 2-bit (94.85 GiB; experimental)",
+      "required": false,
+      "depends_on": [
+        "native-streaming-engine"
+      ],
+      "artifacts": [
+        {
+          "id": "glm53-flash-1",
+          "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF/resolve/a38483c8cd5df544f53d70fb281afe97369d5ab6/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf",
+          "bytes": 9429984,
+          "sha256": "337870cefce5fb34b2aa3ade54a0fbf61676697f7f9a906670c20edde74561f4",
+          "format": "file",
+          "members": [
+            {
+              "member": "GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf",
+              "dest": "PortalAI Windows/LLM/models/GLM-5.3-Flash-IQ2_XXS/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf",
+              "bytes": 9429984,
+              "sha256": "337870cefce5fb34b2aa3ade54a0fbf61676697f7f9a906670c20edde74561f4"
+            }
+          ]
+        },
+        {
+          "id": "glm53-flash-2",
+          "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF/resolve/a38483c8cd5df544f53d70fb281afe97369d5ab6/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00002-of-00004.gguf",
+          "bytes": 49896298080,
+          "sha256": "d51a3d9ca05022d53e71753df75ee64ed5fd4e47655650ae023e9717b3ec158d",
+          "format": "file",
+          "members": [
+            {
+              "member": "GLM-5.3-Flash-UD-IQ2_XXS-00002-of-00004.gguf",
+              "dest": "PortalAI Windows/LLM/models/GLM-5.3-Flash-IQ2_XXS/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00002-of-00004.gguf",
+              "bytes": 49896298080,
+              "sha256": "d51a3d9ca05022d53e71753df75ee64ed5fd4e47655650ae023e9717b3ec158d"
+            }
+          ]
+        },
+        {
+          "id": "glm53-flash-3",
+          "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF/resolve/a38483c8cd5df544f53d70fb281afe97369d5ab6/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00003-of-00004.gguf",
+          "bytes": 49248507840,
+          "sha256": "89180f13784dc1128586b98adf1ca876279881a20bc4f01747703ce352563372",
+          "format": "file",
+          "members": [
+            {
+              "member": "GLM-5.3-Flash-UD-IQ2_XXS-00003-of-00004.gguf",
+              "dest": "PortalAI Windows/LLM/models/GLM-5.3-Flash-IQ2_XXS/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00003-of-00004.gguf",
+              "bytes": 49248507840,
+              "sha256": "89180f13784dc1128586b98adf1ca876279881a20bc4f01747703ce352563372"
+            }
+          ]
+        },
+        {
+          "id": "glm53-flash-4",
+          "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF/resolve/a38483c8cd5df544f53d70fb281afe97369d5ab6/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00004-of-00004.gguf",
+          "bytes": 2690716000,
+          "sha256": "9e0ef47daa1fdffce3cf2ac1594ce4634d176ad018be6e692729757f38d5fbf6",
+          "format": "file",
+          "members": [
+            {
+              "member": "GLM-5.3-Flash-UD-IQ2_XXS-00004-of-00004.gguf",
+              "dest": "PortalAI Windows/LLM/models/GLM-5.3-Flash-IQ2_XXS/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00004-of-00004.gguf",
+              "bytes": 2690716000,
+              "sha256": "9e0ef47daa1fdffce3cf2ac1594ce4634d176ad018be6e692729757f38d5fbf6"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

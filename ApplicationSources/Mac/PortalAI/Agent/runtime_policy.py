@@ -64,6 +64,8 @@ def portable_path(root: Path, relative: str) -> Path:
 
 def load_policy(root: Path = ROOT) -> dict:
     policy = json.loads((root / "Agent/hardware_profiles.json").read_text(encoding="utf-8"))
+    from streaming_engine import register_installed as register_streaming
+    register_streaming(root, policy)
     from custom_models import register_installed as register_custom
     register_custom(root, policy)
     if sys.platform == "darwin":
@@ -299,19 +301,26 @@ def choose_backend(root: Path, hardware: dict, requested: str = "auto", probe: b
             matches = re.findall(r"(Vulkan\d+):\s*(.*?)\s*\((\d+) MiB,\s*(\d+) MiB free\)", devices)
             if matches:
                 dev, name, total, free = max(matches, key=lambda m: int(m[3]))
-                # Vulkan heap size can include shared system RAM, especially on laptops.
-                # Only a matching dedicated NVIDIA probe establishes separate VRAM here.
-                dedicated = any(g["name"].strip() == name.strip() for g in hardware["gpus"])
+                # Query Vulkan's physical type so dedicated Radeon memory is
+                # separate, while integrated GPUs share the system RAM budget.
+                from vulkan_hardware import device_types, shared_memory
+                known_dedicated = any(g["name"].strip() == name.strip() for g in hardware["gpus"])
+                shared = shared_memory(name, device_types(), known_dedicated)
                 return {"backend": backend, "executable": str(exe), "device": dev, "diagnostics": diagnostics,
                         "gpu": {"name": name, "total_bytes": int(total)*1024**2, "free_bytes": int(free)*1024**2,
-                                "shared_memory": not dedicated}}
+                                "shared_memory": shared}}
         elif backend == "metal":
-            devices_found = re.findall(r"^(Metal\d+):", devices, flags=re.M)
-            if devices_found or not probe:
+            matches = re.findall(r"((?:Metal|MTL)\d+):\s*(.*?)\s*\((\d+) MiB,\s*(\d+) MiB free\)", devices)
+            if matches or not probe:
+                from metal_hardware import unified_devices
+                dev, name, total, free = (max(matches, key=lambda m: int(m[3])) if matches else
+                    ('Metal0', 'Apple Metal', hardware['ram_total_bytes']//1024**2, hardware['ram_available_bytes']//1024**2))
+                shared = unified_devices().get(name.strip(), True)
+                available = int(free)*1024**2
+                if shared:available = min(available, hardware['ram_available_bytes'])
                 return {"backend": backend, "executable": str(exe), "diagnostics": diagnostics,
-                        "device": devices_found[0] if devices_found else "Metal0",
-                        "gpu": {"name": "Apple Metal", "total_bytes": hardware["ram_total_bytes"],
-                                "free_bytes": hardware["ram_available_bytes"], "shared_memory": True}}
+                        "device": dev, "gpu": {"name": name, "total_bytes": int(total)*1024**2,
+                        "free_bytes": available, "shared_memory": shared}}
         elif backend == "cpu" and (not probe or run_probe([str(exe), "--version"])):
             return {"backend": backend, "executable": str(exe), "device": "none", "gpu": None,
                     "diagnostics": diagnostics}
@@ -326,10 +335,7 @@ def select_model(root: Path, hardware: dict, backend: dict, policy: dict) -> dic
     requested_context = int(policy.get("context_tokens", 8192))
     if not 512 <= requested_context <= 32768:
         raise ValueError("context_tokens must be between 512 and 32768")
-    # Leave memory for the OS and apps; a single GPU is budgeted, never the sum of GPUs.
-    ram_budget = max(0, hardware["ram_available_bytes"] - 2 * GIB)
-    gpu = backend.get("gpu")
-    gpu_budget = max(0, gpu["free_bytes"] - 2 * GIB) if gpu else 0
+    from native_streaming import placement, weight_bytes
     accepted, rejected = [], []
     for model in policy["models"]:
         if selection == "auto" and model not in automatic_models(policy):
@@ -349,7 +355,11 @@ def select_model(root: Path, hardware: dict, backend: dict, policy: dict) -> dic
             continue
         from custom_models import verify_selected
         verify_selected(path, model)
-        weights = path.stat().st_size
+        try:
+            weights = weight_bytes(path)
+        except RuntimeError as exc:
+            rejected.append({'id': model['id'], 'reason': str(exc)})
+            continue
         context = min(requested_context, int(model.get("max_context_tokens", 32768)))
         contexts = [context]
         if selection == "auto" and model.get("cpu_auto", False):
@@ -363,19 +373,21 @@ def select_model(root: Path, hardware: dict, backend: dict, policy: dict) -> dic
             # Account for context/compute buffers conservatively; hybrid architectures vary.
             overhead = int((float(model.get("buffer_base_gib", 1.5)) + context / 8192 * float(model.get("buffer_per_8192_gib", 1))) * GIB)
             layers = int(model["layers"])
-            offload = min(layers + 1, max(0, math.floor((gpu_budget - overhead) / max(1, weights) * (layers + 1))))
-            gpu_weights = weights * offload / (layers + 1)
-            ram_needed = int(weights - gpu_weights + overhead + (projector.stat().st_size if projector else 0)
-                             + image_settings.get('image_buffer_bytes', 0))
-            if gpu and gpu.get("shared_memory", False):
-                ram_needed += int(gpu_weights)
-            if ram_needed > ram_budget: continue
+            memory = placement(weights, layers, overhead,
+                (projector.stat().st_size if projector else 0) + image_settings.get('image_buffer_bytes', 0),
+                hardware, backend, mode=policy.get('memory_mode', 'auto'), gib=GIB)
+            if model.get('engine') == 'portalai-streaming':
+                from streaming_engine import placement as stream_placement
+                memory = stream_placement(root, model, weights, overhead, hardware, backend, policy.get('memory_mode', 'auto'))
+            if not memory['allowed']:
+                reason = memory['reason']
+                continue
+            offload = memory['gpu_layers']
             if selection == "auto" and offload < layers + 1 and not model.get("cpu_auto", False):
                 reason = "large model requires full GPU fit in automatic mode; manual selection permits partial offload"
                 continue
             accepted.append({**model, **image_settings, "absolute_path": str(path), "absolute_projector": str(projector) if projector else None,
-                             "gpu_layers": offload, "context_tokens": context, "estimated_ram_bytes": ram_needed,
-                             "estimated_gpu_bytes": int(gpu_weights + overhead) if offload else 0})
+                             **memory, "context_tokens": context, "weights_bytes": weights})
             break
         else:
             rejected.append({"id": model["id"], "reason": reason})
@@ -407,6 +419,8 @@ def build_plan(root: Path = ROOT, hardware: dict | None = None, policy: dict | N
     if m["absolute_projector"]:
         command += ["--mmproj", m["absolute_projector"], "--no-mmproj-offload"]
         command += small_vision_command_options(m)
+    from streaming_engine import command_options
+    command = command_options(command, m)
     return {"hardware": hw, "backend": backend, "model": m, "command": command,
             "storage": storage_budget(root, cfg), "rejected": selection["rejected"]}
 

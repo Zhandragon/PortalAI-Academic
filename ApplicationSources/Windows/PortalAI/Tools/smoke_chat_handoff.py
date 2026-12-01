@@ -157,12 +157,22 @@ def main():
     if account_session is not None: panel.tool_runtime.bind_account(account_session)
     panel.session = {"id": uuid.uuid4().hex, "title": "Isolated handoff compatibility test", "messages": [
         {"role": "user", "content": f"Remember {marker}. Call shell exactly once with this exact command: {command}\nAfter the tool result, summarize its actual success or error and include {marker}. On success include the actual output filename. Do not retry or call other tools.", "attachments": []}]}
+    # Match NativeChat.__init__: normal chat progressively loads tool schemas.
+    # The fixture bypasses __init__, so an absent Selection incorrectly sent the
+    # entire legacy tool catalog and exceeded an 8K context before any handoff.
+    from chat_tool_menu import Selection
+    panel._tool_selection = Selection()
+    panel.system_prompt = lambda: "You are executing a bounded PortalAI compatibility test. Follow the single user-authorized tool command exactly; then summarize its actual result. Never retry the command. Preserve the user's marker in your final response."
+    # This fixture preselects only the command it is allowed to exercise. Normal
+    # chat uses tool_help and full history admission; neither is this smoke's scope.
+    panel._tool_selection.sync(panel)
+    panel._tool_selection.names = ('shell',)
     if args.effort:
         panel.effort = headless_effort(panel, args.effort, started_at)
     panel.compact_context_if_needed = lambda: False
     panel.make_thumbnail = lambda p: None
     def messages():
-        rows = [{"role": "system", "content": "You are executing a bounded PortalAI compatibility test. Follow the single user-authorized tool command exactly; then summarize its actual result. Never retry the command. Preserve the user's marker in your final response."}]
+        rows = [{"role": "system", "content": panel.system_prompt()}]
         rows.extend(row for m in panel.session["messages"] if (row := panel._api_row(m)) is not None)
         return rows, 0
     panel.api_messages = messages

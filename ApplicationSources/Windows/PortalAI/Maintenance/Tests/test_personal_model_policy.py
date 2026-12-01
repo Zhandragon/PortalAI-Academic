@@ -183,7 +183,7 @@ class PersonalPolicyTests(unittest.TestCase):
         panel = SimpleNamespace(root=self.root,settings={'use_master_instructions':False},
                                 store=SimpleNamespace(custom_instructions=lambda:''))
         for saved in ('flux','sd15','flux'):
-            settings_page.save_settings(self.root,{'image_profile':saved,'image_engine':'auto','media_variant':'auto'},
+            settings_page.save_settings(self.root,{'image_profile':saved,'image_engine':'auto','media_variant':'auto','image_planning':'direct'},
                                         session=self.actor,scope='media')
             self.assertIn('image_profile='+saved,native_chat.NativeChat.system_prompt(panel))
             for stale in ('auto','sd15'):
