@@ -1,18 +1,18 @@
 {
-  "bundle_version": "2026.12.01-bundle9",
+  "bundle_version": "2026.12.01-bundle10",
   "edition": "Academic",
   "native_versions": {
-    "Windows": "r88",
-    "Mac": "r88",
-    "Linux": "r88"
+    "Windows": "r89",
+    "Mac": "r89",
+    "Linux": "r89"
   },
   "utilities_optional": true,
   "validation": {
     "archive_checks": [
       {
-        "name": "PortalAI-Academic-Windows-Bundle-2026.12.01-bundle9.zip",
+        "name": "PortalAI-Academic-Windows-Bundle-2026.12.01-bundle10.zip",
         "members_verified": 2491,
-        "reviewed_contents_sha256": "12fef5d99d375071ecc45891d2e7fbc2d57d5bc933f3d5f19eeca75a6198ea73",
+        "reviewed_contents_sha256": "f8946b66745ab40b4f3b7432b5db0753c91f21cde7c3dbb7800d9042cc95ac35",
         "native_archives_unchanged": true,
         "utilities_optional": true,
         "windows_paths": {
@@ -22,9 +22,9 @@
         }
       },
       {
-        "name": "PortalAI-Academic-Mac-Bundle-2026.12.01-bundle9.zip",
+        "name": "PortalAI-Academic-Mac-Bundle-2026.12.01-bundle10.zip",
         "members_verified": 894,
-        "reviewed_contents_sha256": "7d4dbfad9c4257e51a883264ae51cb4ed2a819f9a240e885e80616844f081238",
+        "reviewed_contents_sha256": "591967e6f10e379446a875bd065cc08671356329bbb203666e557a2266f81594",
         "native_archives_unchanged": true,
         "utilities_optional": true,
         "windows_paths": {
@@ -34,9 +34,9 @@
         }
       },
       {
-        "name": "PortalAI-Academic-Linux-Bundle-2026.12.01-bundle9.zip",
+        "name": "PortalAI-Academic-Linux-Bundle-2026.12.01-bundle10.zip",
         "members_verified": 1413,
-        "reviewed_contents_sha256": "0ba87afee2af8a791bb9f4e2d1a26916da0dc0e09f318384ffb38079e29a2045",
+        "reviewed_contents_sha256": "f5fd13e7b73ed7756abb53f66cf77a43671ce9ccd27062bd7c729ce776d8a9ec",
         "native_archives_unchanged": true,
         "utilities_optional": true,
         "windows_paths": {
@@ -46,9 +46,9 @@
         }
       },
       {
-        "name": "PortalAI-Academic-Universal-Bundle-2026.12.01-bundle9.zip",
+        "name": "PortalAI-Academic-Universal-Bundle-2026.12.01-bundle10.zip",
         "members_verified": 4764,
-        "reviewed_contents_sha256": "10f6f292a210d022cfe6cfc433152d1760a9fb1995bca4cb1d53edc3a43671eb",
+        "reviewed_contents_sha256": "438a6e4941047a231b72b197a2d4a9b912a1aa9593a00cd16e3df562c8b15115",
         "native_archives_unchanged": true,
         "utilities_optional": true,
         "windows_paths": {
@@ -61,20 +61,20 @@
     "setup_regression_modules": 12,
     "setup_regression_modules_passed": 12,
     "native_mac_linux_runtime_tested": false,
-    "windows_live_results": "VALIDATION-r88.json",
-    "build_workflow": "https://github.com/Zhandragon/PortalAI-Academic/actions/runs/46640301844",
-    "source_commit": "bf40301ce9cf8b538d1a3dc07107da9e67819c75"
+    "windows_live_results": "VALIDATION-r89.json",
+    "build_workflow": "https://github.com/Zhandragon/PortalAI-Academic/actions/runs/46761918218",
+    "source_commit": "5db4b22538b71b2b4215996906e3775ceba9a110"
   },
   "bundles": [
     {
       "edition": "Academic",
       "platform": "Windows",
-      "name": "PortalAI-Academic-Windows-Bundle-2026.12.01-bundle9.zip",
-      "bytes": 696580116,
-      "sha256": "a649e311387861f9565a5a7471ae5529972635b58ec8b7ef5d9e90a40af9ba21",
+      "name": "PortalAI-Academic-Windows-Bundle-2026.12.01-bundle10.zip",
+      "bytes": 696581799,
+      "sha256": "dc1cf978aa1b567b83f0ffd37b384a4f81a315fe16a686b24d552eec2de4dfda",
       "manifest": {
         "schema": 1,
-        "version": "2026.12.01-bundle9",
+        "version": "2026.12.01-bundle10",
         "edition": "Academic",
         "platforms": [
           "Windows"
@@ -82,11 +82,11 @@
         "assets": [
           {
             "platform": "Windows",
-            "file": "PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip",
-            "bytes": 662135529,
-            "sha256": "339d116e88d67e71d67b8f1dd8aacd57bf6231e300bfab2683e9bb08d58b7eca",
-            "version": "2026.12.01-Desktop-r88",
-            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip"
+            "file": "PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r89.zip",
+            "bytes": 662137216,
+            "sha256": "14a7c3bb2b811352ee5517930da9a37f4b14953d3aca635c68f9f779c367f989",
+            "version": "2026.12.01-Desktop-r89",
+            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r89/PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r89.zip"
           }
         ],
         "windows_installer": "PortalAI-Academic-Install.exe",
@@ -139,12 +139,12 @@
           {
             "file": "Setup/Windows/model-overlay.json",
             "bytes": 28650,
-            "sha256": "499c9cca0e786f69138f44b0bcc06533f2828ee7062d6398e4f57ccd4d683909"
+            "sha256": "50a53ebd9097c07770e0cbd3c2b993d757b56cf30bd349482353571d5595be44"
           },
           {
             "file": "Setup/Windows/suite-catalog.json",
-            "bytes": 7526,
-            "sha256": "945f192e2c4d884c89143640259669ba170d91a07b3882b0008f4b8e9fcbccc8"
+            "bytes": 7543,
+            "sha256": "583821fe94ef3ab2106f1a4adabeb50957fb2691e17a6bb07055239b27f33c55"
           },
           {
             "file": "Setup/Windows/suite-copy.tsv",
@@ -154,7 +154,7 @@
           {
             "file": "Setup/Windows/suite-local.json",
             "bytes": 1191059,
-            "sha256": "d02e02d6ed6d5bb646a8bae2295c12cf15468688609c0313c3258e998c17b035"
+            "sha256": "f92b08aaf5dae217cc476150efe64aee2a60617023b6fffcd4840237a354c1a1"
           }
         ],
         "windows_launcher": {
@@ -167,12 +167,12 @@
     {
       "edition": "Academic",
       "platform": "Mac",
-      "name": "PortalAI-Academic-Mac-Bundle-2026.12.01-bundle9.zip",
-      "bytes": 659754443,
-      "sha256": "aa8131b8548b9b7b58fcffd84ea65df342f25d9fbdd36a57b79e616fa4419fe6",
+      "name": "PortalAI-Academic-Mac-Bundle-2026.12.01-bundle10.zip",
+      "bytes": 659756435,
+      "sha256": "138a87c0e47b9ff8eadfc6155430fa1c8c1beffad4fc9c4419d1906d3e2fa17d",
       "manifest": {
         "schema": 1,
-        "version": "2026.12.01-bundle9",
+        "version": "2026.12.01-bundle10",
         "edition": "Academic",
         "platforms": [
           "Mac"
@@ -180,11 +180,11 @@
         "assets": [
           {
             "platform": "Mac",
-            "file": "PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
-            "bytes": 589067228,
-            "sha256": "02bf3a028ea8eb9314c5690c7961a84ad767a1237fd67a75c5b13ca2984e4f3b",
-            "version": "2026.12.01-Desktop-r88",
-            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz"
+            "file": "PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r89-suite.tar.gz",
+            "bytes": 589069217,
+            "sha256": "7b9110c05bfb41e928f50de67ae390745309fe483ff518897d4846264ebeb89d",
+            "version": "2026.12.01-Desktop-r89",
+            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r89/PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r89-suite.tar.gz"
           }
         ],
         "windows_installer": "PortalAI-Academic-Install.exe",
@@ -197,7 +197,7 @@
           {
             "file": "Setup/Mac/SHA256SUMS",
             "bytes": 158722,
-            "sha256": "5ffc63f138714756cb050554f4ef24e17a386ee5513584796b1f929c9abea1fc"
+            "sha256": "47187c8ebfaa58fb8c02f5dfe0305d37cd296f8524840b0390aa50d263f84b40"
           },
           {
             "file": "Setup/Mac/install-macos.sh",
@@ -206,8 +206,8 @@
           },
           {
             "file": "Setup/Mac/suite-catalog.json",
-            "bytes": 7526,
-            "sha256": "945f192e2c4d884c89143640259669ba170d91a07b3882b0008f4b8e9fcbccc8"
+            "bytes": 7543,
+            "sha256": "583821fe94ef3ab2106f1a4adabeb50957fb2691e17a6bb07055239b27f33c55"
           },
           {
             "file": "Setup/Mac/suite-copy.tsv",
@@ -217,7 +217,7 @@
           {
             "file": "Setup/Mac/suite-local.json",
             "bytes": 458224,
-            "sha256": "faa07fd26e39211a430095e80e8a22e5f1269041061a5b4b84a2d4e93d9f9d72"
+            "sha256": "ad6ee3fb4071c0907e4aa52bf47881fc8435cfe62190ce78fa879e9093b58b12"
           },
           {
             "file": "Setup/Models/Engine/installer_core.py",
@@ -260,12 +260,12 @@
     {
       "edition": "Academic",
       "platform": "Linux",
-      "name": "PortalAI-Academic-Linux-Bundle-2026.12.01-bundle9.zip",
-      "bytes": 594538862,
-      "sha256": "0ee181d71ba199c4fea6a65a8a7e02963381d9e803e872ccad991afe129cc188",
+      "name": "PortalAI-Academic-Linux-Bundle-2026.12.01-bundle10.zip",
+      "bytes": 594544420,
+      "sha256": "40bd31c69ee29a30c3bd6cbddcbd4a06b801526adf924686b8026a335b191ce3",
       "manifest": {
         "schema": 1,
-        "version": "2026.12.01-bundle9",
+        "version": "2026.12.01-bundle10",
         "edition": "Academic",
         "platforms": [
           "Linux"
@@ -273,11 +273,11 @@
         "assets": [
           {
             "platform": "Linux",
-            "file": "PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
-            "bytes": 532298078,
-            "sha256": "406bae2cce8ea0ded21610c04c49108d3cee9744e8bfce6ff59fbfa6b4dd7dfb",
-            "version": "2026.12.01-Desktop-r88",
-            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz"
+            "file": "PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r89-suite.tar.gz",
+            "bytes": 532303628,
+            "sha256": "e55cbd8e708697365e2177898d194277b548ab0c326982eb1fc9a961359d687d",
+            "version": "2026.12.01-Desktop-r89",
+            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r89/PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r89-suite.tar.gz"
           }
         ],
         "windows_installer": "PortalAI-Academic-Install.exe",
@@ -290,7 +290,7 @@
           {
             "file": "Setup/Linux/SHA256SUMS",
             "bytes": 243501,
-            "sha256": "0443e45a35abeb77d8f191278061f69b368c1d72af5d160091791a124c2bc30c"
+            "sha256": "9c2aea99c909de493cd80f9c257b87cb2d09f41c42aaf441fe389afa8904dacd"
           },
           {
             "file": "Setup/Linux/install.sh",
@@ -299,8 +299,8 @@
           },
           {
             "file": "Setup/Linux/suite-catalog.json",
-            "bytes": 7526,
-            "sha256": "945f192e2c4d884c89143640259669ba170d91a07b3882b0008f4b8e9fcbccc8"
+            "bytes": 7543,
+            "sha256": "583821fe94ef3ab2106f1a4adabeb50957fb2691e17a6bb07055239b27f33c55"
           },
           {
             "file": "Setup/Linux/suite-copy.tsv",
@@ -310,7 +310,7 @@
           {
             "file": "Setup/Linux/suite-local.json",
             "bytes": 709064,
-            "sha256": "f5962d7b1391ab5a4cf4a083f1338669ede16beb3f9ac5883dd0c06f5918397b"
+            "sha256": "268d6cf8e9a51ad606975b5a0e6fc3405b91b266359024314933f28174c64536"
           },
           {
             "file": "Setup/Models/Engine/installer_core.py",
@@ -353,12 +353,12 @@
     {
       "edition": "Academic",
       "platform": "Universal",
-      "name": "PortalAI-Academic-Universal-Bundle-2026.12.01-bundle9.zip",
-      "bytes": 1950722974,
-      "sha256": "54964ecdd92e486b0a509d38fd84ed215c6c59378712627690b9e51cfabd48f5",
+      "name": "PortalAI-Academic-Universal-Bundle-2026.12.01-bundle10.zip",
+      "bytes": 1950732187,
+      "sha256": "f36a68276642eeda9a891bf1a58f6de4e10b410ee31bdce4bcb4526a3c56ac47",
       "manifest": {
         "schema": 1,
-        "version": "2026.12.01-bundle9",
+        "version": "2026.12.01-bundle10",
         "edition": "Academic",
         "platforms": [
           "Windows",
@@ -368,27 +368,27 @@
         "assets": [
           {
             "platform": "Windows",
-            "file": "PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip",
-            "bytes": 662135529,
-            "sha256": "339d116e88d67e71d67b8f1dd8aacd57bf6231e300bfab2683e9bb08d58b7eca",
-            "version": "2026.12.01-Desktop-r88",
-            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r88.zip"
+            "file": "PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r89.zip",
+            "bytes": 662137216,
+            "sha256": "14a7c3bb2b811352ee5517930da9a37f4b14953d3aca635c68f9f779c367f989",
+            "version": "2026.12.01-Desktop-r89",
+            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r89/PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r89.zip"
           },
           {
             "platform": "Mac",
-            "file": "PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
-            "bytes": 589067228,
-            "sha256": "02bf3a028ea8eb9314c5690c7961a84ad767a1237fd67a75c5b13ca2984e4f3b",
-            "version": "2026.12.01-Desktop-r88",
-            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r88-suite.tar.gz"
+            "file": "PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r89-suite.tar.gz",
+            "bytes": 589069217,
+            "sha256": "7b9110c05bfb41e928f50de67ae390745309fe483ff518897d4846264ebeb89d",
+            "version": "2026.12.01-Desktop-r89",
+            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r89/PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r89-suite.tar.gz"
           },
           {
             "platform": "Linux",
-            "file": "PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz",
-            "bytes": 532298078,
-            "sha256": "406bae2cce8ea0ded21610c04c49108d3cee9744e8bfce6ff59fbfa6b4dd7dfb",
-            "version": "2026.12.01-Desktop-r88",
-            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r88/PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r88-suite.tar.gz"
+            "file": "PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r89-suite.tar.gz",
+            "bytes": 532303628,
+            "sha256": "e55cbd8e708697365e2177898d194277b548ab0c326982eb1fc9a961359d687d",
+            "version": "2026.12.01-Desktop-r89",
+            "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r89/PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r89-suite.tar.gz"
           }
         ],
         "windows_installer": "PortalAI-Academic-Install.exe",
@@ -401,7 +401,7 @@
           {
             "file": "Setup/Linux/SHA256SUMS",
             "bytes": 243501,
-            "sha256": "0443e45a35abeb77d8f191278061f69b368c1d72af5d160091791a124c2bc30c"
+            "sha256": "9c2aea99c909de493cd80f9c257b87cb2d09f41c42aaf441fe389afa8904dacd"
           },
           {
             "file": "Setup/Linux/install.sh",
@@ -410,8 +410,8 @@
           },
           {
             "file": "Setup/Linux/suite-catalog.json",
-            "bytes": 7526,
-            "sha256": "945f192e2c4d884c89143640259669ba170d91a07b3882b0008f4b8e9fcbccc8"
+            "bytes": 7543,
+            "sha256": "583821fe94ef3ab2106f1a4adabeb50957fb2691e17a6bb07055239b27f33c55"
           },
           {
             "file": "Setup/Linux/suite-copy.tsv",
@@ -421,12 +421,12 @@
           {
             "file": "Setup/Linux/suite-local.json",
             "bytes": 709064,
-            "sha256": "f5962d7b1391ab5a4cf4a083f1338669ede16beb3f9ac5883dd0c06f5918397b"
+            "sha256": "268d6cf8e9a51ad606975b5a0e6fc3405b91b266359024314933f28174c64536"
           },
           {
             "file": "Setup/Mac/SHA256SUMS",
             "bytes": 158722,
-            "sha256": "5ffc63f138714756cb050554f4ef24e17a386ee5513584796b1f929c9abea1fc"
+            "sha256": "47187c8ebfaa58fb8c02f5dfe0305d37cd296f8524840b0390aa50d263f84b40"
           },
           {
             "file": "Setup/Mac/install-macos.sh",
@@ -435,8 +435,8 @@
           },
           {
             "file": "Setup/Mac/suite-catalog.json",
-            "bytes": 7526,
-            "sha256": "945f192e2c4d884c89143640259669ba170d91a07b3882b0008f4b8e9fcbccc8"
+            "bytes": 7543,
+            "sha256": "583821fe94ef3ab2106f1a4adabeb50957fb2691e17a6bb07055239b27f33c55"
           },
           {
             "file": "Setup/Mac/suite-copy.tsv",
@@ -446,7 +446,7 @@
           {
             "file": "Setup/Mac/suite-local.json",
             "bytes": 458224,
-            "sha256": "faa07fd26e39211a430095e80e8a22e5f1269041061a5b4b84a2d4e93d9f9d72"
+            "sha256": "ad6ee3fb4071c0907e4aa52bf47881fc8435cfe62190ce78fa879e9093b58b12"
           },
           {
             "file": "Setup/Models/Engine/installer_core.py",
@@ -491,12 +491,12 @@
           {
             "file": "Setup/Windows/model-overlay.json",
             "bytes": 28650,
-            "sha256": "499c9cca0e786f69138f44b0bcc06533f2828ee7062d6398e4f57ccd4d683909"
+            "sha256": "50a53ebd9097c07770e0cbd3c2b993d757b56cf30bd349482353571d5595be44"
           },
           {
             "file": "Setup/Windows/suite-catalog.json",
-            "bytes": 7526,
-            "sha256": "945f192e2c4d884c89143640259669ba170d91a07b3882b0008f4b8e9fcbccc8"
+            "bytes": 7543,
+            "sha256": "583821fe94ef3ab2106f1a4adabeb50957fb2691e17a6bb07055239b27f33c55"
           },
           {
             "file": "Setup/Windows/suite-copy.tsv",
@@ -506,7 +506,7 @@
           {
             "file": "Setup/Windows/suite-local.json",
             "bytes": 1191059,
-            "sha256": "d02e02d6ed6d5bb646a8bae2295c12cf15468688609c0313c3258e998c17b035"
+            "sha256": "f92b08aaf5dae217cc476150efe64aee2a60617023b6fffcd4840237a354c1a1"
           }
         ],
         "windows_launcher": {
