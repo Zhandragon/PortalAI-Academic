@@ -1,7 +1,7 @@
 name: Build independent PortalAI streaming
 on:
   push:
-    branches: [portable-inference-r88, streaming-v2-r92]
+    branches: [portable-inference-r88, streaming-v2-r92, streaming-v2-release-r92]
     paths: ['NativeStreamingSources/**', '.github/workflows/build-native-streaming.yml']
   workflow_dispatch:
     inputs:
