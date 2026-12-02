@@ -14,13 +14,13 @@ from runtime_policy import build_plan,atomic_json
 from linux_process import launch,identity,owned,stop
 
 
-def start_all(root=ROOT, requested_at=None):
+def start_all(root=ROOT, requested_at=None, unlock_slow=False):
     import service_manager as service
     state={'success':False,'stage':'starting','started_at':time.time() if requested_at is None else requested_at}
     path=root/'Agent/.runtime/native_startup_state.json'
     try:
         from chat_model_switch import prepare_startup, _guard
-        result=prepare_startup(root,requested_at=state['started_at'])
+        result=prepare_startup(root,requested_at=state['started_at'], **({'unlock_slow': True} if unlock_slow else {}))
         _guard(root,state['started_at'])
         from mission_supervisor import ensure_running
         missions=ensure_running(root)
@@ -54,7 +54,8 @@ def stop_all(root=ROOT):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=['start','stop']);p.add_argument('--root',type=Path,default=ROOT)
     p.add_argument('--requested-at',type=float)
+    p.add_argument('--allow-slow',action='store_true')
     p.add_argument('--include-opengui',action='store_true');p.add_argument('--quiet',action='store_true');a=p.parse_args()
     if a.root.resolve()!=ROOT:raise SystemExit('Root override is not supported')
-    result=start_all(requested_at=a.requested_at) if a.action=='start' else stop_all()
+    result=start_all(requested_at=a.requested_at, unlock_slow=a.allow_slow) if a.action=='start' else stop_all()
     print(json.dumps(result));raise SystemExit(0 if result['success'] else 1)

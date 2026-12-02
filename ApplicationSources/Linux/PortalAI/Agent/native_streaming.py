@@ -10,13 +10,19 @@ import math
 import re
 from pathlib import Path
 
-REVISION = '2026-12-01-native-memory-v1'
-MODES = ('auto', 'resident', 'offload')
+REVISION = '2026-12-01-native-memory-v2'
+MODES = ('auto', 'resident', 'stream', 'offload')
 MODE_LABELS = {
-    'auto': 'Automatic memory placement',
-    'resident': 'Require full GPU residency',
-    'offload': 'Allow GPU + RAM offload',
+    'auto': 'Automatic',
+    'resident': 'Fully loaded',
+    'stream': 'Stream experts',
+    'offload': 'Allow RAM offload',
 }
+MODE_HELP = ('Automatic chooses a fitting route. Fully loaded keeps all weights on a dedicated GPU '
+             '(or in CPU/shared RAM); it refuses a partial dedicated-GPU load. Stream experts '
+             'forces a bounded cache for supported MoE models and GPUs, even if full loading fits. '
+             'Allow RAM offload permits ordinary GPU + CPU layers. Shared memory is counted once. '
+             'Streaming can be much slower; unsupported routes and insufficient memory remain unavailable.')
 
 
 def model_files(path: Path) -> list[Path]:
@@ -51,6 +57,8 @@ def placement(weights, layers, overhead, extra_ram, hardware, backend, *, mode='
     """
     if mode not in MODES:
         raise ValueError('Unknown memory placement mode')
+    if mode == 'stream':
+        return {'allowed': False, 'reason': 'Stream experts requires a supported MoE model and the matching GPU streaming runtime. Choose Automatic or Allow RAM offload for ordinary models.'}
     if min(weights, layers, overhead, extra_ram) < 0 or layers < 1:
         raise ValueError('Invalid model memory metadata')
     gpu = backend.get('gpu')
@@ -62,7 +70,7 @@ def placement(weights, layers, overhead, extra_ram, hardware, backend, *, mode='
     shared = bool(gpu and gpu.get('shared_memory', False))
     if shared:
         ram_needed += gpu_weights
-    if mode == 'resident' and offload != layers + 1:
+    if mode == 'resident' and gpu and not shared and offload != layers + 1:
         return {'allowed': False, 'reason': 'Full GPU residency cannot fit the current VRAM budget (including context and reserves). Choose Automatic or GPU + RAM offload.'}
     if ram_needed > ram_budget:
         deficit = ram_needed - ram_budget

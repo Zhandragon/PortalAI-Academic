@@ -194,10 +194,10 @@ def _saved_admitted_plan(root, profile, permission):
         return None
 
 
-def prepare_startup(root, *, requested_at=None, on_status=None):
+def prepare_startup(root, *, requested_at=None, on_status=None, unlock_slow=False):
     """Apply saved Settings using the same owned, idle, Stop-fenced handoff as chat."""
     from runtime_policy import load_effective_policy
-    return prepare_chat(root, 'balanced', requested_at=requested_at, on_status=on_status,
+    return prepare_chat(root, 'balanced', requested_at=requested_at, on_status=on_status, unlock_slow=unlock_slow,
                         _policy=load_effective_policy(root))
 
 

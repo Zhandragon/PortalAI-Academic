@@ -1691,7 +1691,7 @@ def main(authenticated=None):
         last_policy_edit[0] = time.monotonic()
         force_scan.set()
         if native_chat_panel is not None and getattr(native_chat_panel, 'effort', None):
-            native_chat_panel.effort.sync_saved_choice()
+            native_chat_panel.effort.sync_saved_choice(prompt_slow=True)
     settings_page.on_save = settings_saved
     settings_page.chat_busy = lambda: bool(native_chat_panel and native_chat_panel.busy)
     if native_chat_panel is not None and getattr(native_chat_panel, 'effort', None):
@@ -2822,6 +2822,10 @@ def main(authenticated=None):
                 return
         except Exception as exc:
             control_progress.set(f'Startup not started: {exc}'); log(control_progress.get()); return
+        effort = getattr(native_chat_panel, 'effort', None)
+        if effort is not None and not effort.admit_request():
+            return
+        allow_slow = bool(effort and effort.session_unlocked)
         ticket = startup_gate.ticket()
         requested_at = time.time()
         py = Path(bootstrap_python(root))
@@ -2846,7 +2850,7 @@ def main(authenticated=None):
             try:
                 flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
                 child = startup_gate.launch(ticket, lambda: subprocess.Popen(
-                    [str(py), str(script), *(['start'] if os.name!='nt' else []), '--requested-at', str(requested_at), "--root", str(root)], cwd=str(root),
+                    [str(py), str(script), *(['start'] if os.name!='nt' else []), '--requested-at', str(requested_at), *(['--allow-slow'] if allow_slow else []), "--root", str(root)], cwd=str(root),
                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace", creationflags=flags))
                 try: stdout, stderr = child.communicate(timeout=440)
                 except subprocess.TimeoutExpired:
@@ -3016,6 +3020,26 @@ def main(authenticated=None):
         row.pack_configure(before=viewer.frame)
         ElegantButton(row, text="Copy to clipboard", command=copy_all, bg=COLORS["button"], fg=COLORS["text"], relief="flat", bd=0, padx=14, pady=7).pack(side="left")
         ElegantButton(row, text="Close", command=close_launcher_panel, bg=COLORS["button"], fg=COLORS["text"], relief="flat", bd=0, padx=16, pady=7).pack(side="right")
+
+    def confirm_model_choice(title, text, on_yes, *, yes_text='Allow for this session'):
+        # A launcher-level sheet stays visible from either Chat or Settings.
+        body_panel = open_launcher_panel(title, width=0.76, height=0.58)
+        actions = tk.Frame(body_panel, bg=COLORS['panel'])
+        actions.pack(side='bottom', fill='x', padx=16, pady=(8, 14))
+        message = label(body_panel, text, 10, justify='left', anchor='nw', wraplength=700)
+        message.pack(fill='both', expand=True, padx=16, pady=16)
+        body_panel.bind('<Configure>', lambda event: message.configure(wraplength=max(120, event.width-32)), add='+')
+        def allow():
+            close_launcher_panel()
+            on_yes()
+        ElegantButton(actions, text='Cancel', command=close_launcher_panel,
+            bg=COLORS['button'], fg=COLORS['text'], padx=14, pady=7).pack(side='right')
+        ElegantButton(actions, text=yes_text, command=allow,
+            bg=COLORS['accent'], fg='#ffffff', padx=14, pady=7).pack(side='right', padx=(0, 8))
+
+    if native_chat_panel is not None and getattr(native_chat_panel, 'effort', None):
+        native_chat_panel.effort.confirm_choice = confirm_model_choice
+        native_chat_panel.effort.notice_choice = launcher_notice
 
     def recovery_guard_factory(writing=False):
         from profile_paths import capture

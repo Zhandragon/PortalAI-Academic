@@ -9,6 +9,8 @@ import time
 import tkinter as tk
 
 from elegant_native_ui import ElegantButton
+from chat_selection import SIZE_LEVELS, SIZE_LABELS, size_for_model, effort_for_size
+from native_streaming import MODES, MODE_HELP
 
 LEVELS = ('fast', 'balanced', 'deep')
 
@@ -36,6 +38,12 @@ def model_label(model):
         model = model.get('id') or model.get('path') or model.get('model') or ''
     value = str(model or '')
     low = value.lower()
+    if 'glm53' in low or 'glm-5.3' in low:
+        return 'GLM 5.3 Flash Abliterated' if 'abliterated' in low else 'GLM 5.3 Flash Standard'
+    if 'qwen36-moe' in low or 'qwen3.6-35b' in low:
+        return 'Qwen MoE 35B-A3B'
+    if 'swift27' in low or 'swift-1.5' in low:
+        return 'Swift 1.5 27B Coding'
     if 'qwen-vl2' in low or 'qwen3vl-2b' in low or 'qwen3-vl-2b' in low:
         return '2B Vision Abliterated' if 'abliterated' in low else '2B Vision'
     if 'qwen-vl4' in low or 'qwen3vl-4b' in low or 'qwen3-vl-4b' in low:
@@ -92,32 +100,117 @@ class ChatEffortControls:
         self._details = None
         self.on_choice_saved = None
         self._choice_signature = None
+        self._automatic_model = None
+        self.size_profile = self.profile
+        self._choice_notice_pending = False
         colors = panel.COL
-        self.widget = tk.Frame(parent, bg=colors['panel'])
-        tk.Label(self.widget, text='Chat effort', bg=colors['panel'], fg=colors['muted'],
+        from ui_extensions import ResponsiveFlow
+        self.widget = ResponsiveFlow(parent, bg=colors['panel'], hgap=6, vgap=4)
+        slider = tk.Frame(self.widget, bg=colors['panel'])
+        self.widget.add(slider)
+        tk.Label(slider, text='Chat effort', bg=colors['panel'], fg=colors['muted'],
                  font=('Segoe UI Variable Text', 8)).pack(side='left', padx=(5, 2))
         from gold_controls import GoldScale
-        self.scale = GoldScale(self.widget,from_=0,to=2,resolution=1,length=86,
+        self.scale = GoldScale(slider,from_=0,to=4,resolution=1,length=132,
                                palette=colors,command=self._changed)
         self.scale.set(LEVELS.index(self.profile))
         self.scale.pack(side='left', padx=2)
         self.label = tk.Label(self.widget, text=self.profile.title(), bg=colors['panel'],
                               fg=colors['cyan'], font=('Segoe UI Variable Text', 8))
-        self.label.pack(side='left', padx=2)
+        self.widget.add(self.label)
         self.uncensored = tk.BooleanVar(self.widget, value=False)
         self.variant_check = tk.Checkbutton(self.widget, text='Uncensored', variable=self.uncensored,
             command=self._variant_changed, bg=colors['panel'], fg=colors['text'],
             activebackground=colors['panel'], activeforeground=colors['text'],
             selectcolor=colors['panel2'], font=('Segoe UI Variable Text', 8), bd=0, highlightthickness=0)
-        self.variant_check.pack(side='left', padx=(4, 2))
-        self.variant_check.configure(state='disabled')
-        from academic_policy import bind_help
-        bind_help(self.variant_check)
+        self.widget.add(self.variant_check)
         self.details_button = ElegantButton(self.widget, text='\u2026', command=self.open_details,
             bg=colors['panel2'], fg=colors['text'], relief='flat', bd=0, padx=6, pady=3)
-        self.details_button.pack(side='left', padx=2)
+        self.widget.add(self.details_button)
+        from settings_style import SettingsSkin
+        from model_loading_ui import memory_selector
+        self.memory_widget = tk.Frame(parent, bg=colors['panel'])
+        self.memory_skin = SettingsSkin(self.memory_widget, colors)
+        loading = self.memory_skin.frame(self.memory_widget)
+        loading.pack(anchor='w')
+        self.memory_caption = self.memory_skin.remember(
+            tk.Label(loading, text='Model loading', font=('Segoe UI Variable Text', 8)),
+            bg='panel', fg='muted')
+        self.memory_caption.pack(side='left', padx=(5, 5))
+        self.memory_mode = tk.StringVar(self.memory_widget, value='auto')
+        self.memory_combo = memory_selector(self.memory_skin, loading, self.memory_mode)
+        self.memory_combo.pack(side='left', padx=2)
+        self.memory_combo.bind('<<ComboboxSelected>>', self._memory_changed, add='+')
+        self.memory_status = self.memory_skin.remember(
+            tk.Label(self.memory_widget, anchor='w', font=('Segoe UI Variable Text', 8)),
+            bg='panel', fg='muted')
+        self.memory_status.pack(anchor='w', padx=5)
         self.sync_saved_choice(refresh=False)
         panel.app.after(250, self.refresh_capabilities)
+
+
+    def mount(self, actions):
+        """Keep loading beside effort, spanning the two compact control rows."""
+        self._actions = actions
+        self._layout_pending = None
+        self._layout_signature = None
+        self._layout_disposed = False
+        self.widget.master.bind('<Destroy>', self._dispose_layout, add='+')
+        self.widget.master.bind('<Configure>', self._queue_layout, add='+')
+        self._queue_layout()
+
+    def _dispose_layout(self, event):
+        if event.widget is not self.widget.master:
+            return
+        self._layout_disposed = True
+        if self._layout_pending is not None:
+            try:
+                self.widget.master.after_cancel(self._layout_pending)
+            except tk.TclError:
+                pass
+            self._layout_pending = None
+
+    def _queue_layout(self, _event=None):
+        if not hasattr(self, '_actions') or self._layout_disposed:
+            return
+        host = self.widget.master
+        if self._layout_pending is not None:
+            host.after_cancel(self._layout_pending)
+        self._layout_pending = host.after_idle(self._layout_controls)
+
+    def _layout_controls(self):
+        self._layout_pending = None
+        host = self.widget.master
+        if not host.winfo_exists():
+            return
+        def natural_width(flow):
+            items = [w for w in flow._items if w.winfo_exists()]
+            return sum(w.winfo_reqwidth() for w in items) + max(0, len(items)-1)*flow._hgap
+        left = max(natural_width(self.widget), natural_width(self._actions))
+        loading = self.memory_widget.winfo_reqwidth()
+        width = host.winfo_width()
+        wide = width >= left + 12 + loading
+        signature = (width, left, loading, wide)
+        if signature == self._layout_signature:
+            return
+        actions_hidden = self._layout_signature is not None and not self._actions.winfo_manager()
+        self._layout_signature = signature
+        for child in (self.widget, self.memory_widget, self._actions):
+            child.grid_forget()
+        host.grid_columnconfigure(0, weight=0 if wide else 1, minsize=left if wide else 0)
+        host.grid_columnconfigure(1, weight=1 if wide else 0, minsize=0)
+        if wide:
+            self.widget.grid(row=0, column=0, sticky='ew')
+            self._actions.grid(row=1, column=0, sticky='ew', pady=(3, 0))
+            self.memory_widget.grid(row=0, column=1, rowspan=2, sticky='nw', padx=(12, 0))
+        else:
+            self.widget.grid(row=0, column=0, columnspan=2, sticky='ew')
+            self.memory_widget.grid(row=1, column=0, columnspan=2, sticky='w', pady=(3, 0))
+            self._actions.grid(row=2, column=0, columnspan=2, sticky='ew', pady=(3, 0))
+        if actions_hidden:
+            self._actions.grid_remove()  # Compact Mode owns this temporary hiding.
+        self.widget._queue()
+        self._actions._queue()
 
     def _module(self, name):
         agent = str(Path(self.panel.root) / 'Agent')
@@ -125,21 +218,40 @@ class ChatEffortControls:
             sys.path.insert(0, agent)
         return importlib.import_module(name)
 
-    def sync_saved_choice(self, *, refresh=True, policy=None, preferences=None):
+    def sync_saved_choice(self, *, refresh=True, policy=None, preferences=None, loaded_model=None, prompt_slow=False):
         if self.panel.busy: return  # Keep the current request's admitted options intact.
         if policy is None: policy = self._module('runtime_policy').load_effective_policy(self.panel.root)
         if preferences is None: preferences = self._module('effort_policy').load_preferences(self.panel.root)
-        variant = self._module('chat_selection').selected_variant(policy)
+        selection = self._module('chat_selection')
+        variant = selection.selected_variant(policy)
+        # The saved explicit model is authoritative even if an older effort read
+        # arrives with it. Automatic observations are scoped to this exact choice.
+        profile = selection.tier_for_model(policy.get('selection')) or preferences['chat']
         signature = (policy.get('selection'), variant, policy.get('backend'),
-                     policy.get('context_tokens'), preferences['chat'], policy.get('memory_mode', 'auto'))
-        if signature == self._choice_signature: return
+                     policy.get('context_tokens'), preferences['chat'], policy.get('_profile_id'), policy.get('memory_mode', 'auto'))
+        automatic = getattr(self, '_automatic_model', None)
+        if automatic and automatic[0] != signature: automatic = None
+        if policy.get('selection') == 'auto' and isinstance(loaded_model, dict):
+            model = next((m for m in policy.get('models', []) if m['id'] == loaded_model.get('id')), None)
+            tier = selection.tier_for_model(loaded_model.get('id'))
+            if model is not None and tier and not model.get('vision_only') and not model.get('coding_specialist'):
+                automatic = (signature, dict(loaded_model), tier)
+        if automatic: profile = automatic[2]
+        size = size_for_model((automatic[1] if automatic else {}).get('id') or policy.get('selection')) or profile
+        observed_changed = automatic != getattr(self, '_automatic_model', None)
+        self._automatic_model = automatic
+        if signature == self._choice_signature and profile == self.profile and not observed_changed: return
         self._choice_signature = signature
-        self.profile = preferences['chat']
-        self.scale.set(LEVELS.index(self.profile)); self.uncensored.set(variant == 'uncensored')
+        self._choice_notice_pending = prompt_slow
+        self.profile = profile
+        self.size_profile = size
+        self.scale.set(SIZE_LEVELS.index(size)); self.uncensored.set(variant == 'uncensored')
+        if hasattr(self, 'memory_mode'): self.memory_mode.set(policy.get('memory_mode', 'auto'))
         self.active_options = {}; self.active_plan = None; self.capability_data = None
         self._probe_serial += 1  # Discard an old variant/model probe immediately.
         self._render()
         if refresh: self.refresh_capabilities()
+
 
     def _save_model_choice(self, *, level=None, uncensored=None):
         from account_permissions import require_user
@@ -156,30 +268,35 @@ class ChatEffortControls:
         return
 
     def _changed(self, value):
-        chosen = LEVELS[max(0, min(2, int(float(value))))]
-        if chosen == self.profile:
+        chosen = SIZE_LEVELS[max(0, min(4, int(float(value))))]
+        current = getattr(self, 'size_profile', self.profile)
+        if chosen == current:
             return
         if self.panel.busy:
-            self.scale.set(LEVELS.index(self.profile))
+            self.scale.set(SIZE_LEVELS.index(current))
             return
         plan = ((self.capability_data or {}).get('profiles') or {}).get(chosen) or {}
+        if chosen in ('moe', 'glm') and not plan:
+            self.scale.set(SIZE_LEVELS.index(current)); self.refresh_capabilities()
+            self.panel._notice('Chat model', 'Checking the installed model and current hardware. Try this position after the check finishes.', kind='warning')
+            return
         if plan and not plan.get('can_apply', False):
-            self.scale.set(LEVELS.index(self.profile))
+            self.scale.set(SIZE_LEVELS.index(current))
+            if chosen in ('moe', 'glm') and plan.get('available') and plan.get('locked'):
+                signature = self._choice_signature
+                def allow():
+                    if self.panel.busy or signature != self._choice_signature: return
+                    self.session_unlocked = True
+                    self._apply_size(chosen)
+                self.panel._confirm('Allow slow model for this session?', str(plan.get('warning') or plan.get('reason')) + '\n\nFresh memory and backend checks still run before loading.', allow, yes_text='Allow and select')
+                return
             self.panel._notice('Chat effort', str(plan.get('reason') or plan.get('warning') or
                 'This profile is not available on the current hardware.') +
                 ('\n\nOpen the effort details (\u2026) to unlock slower profiles for this session.'
                  if plan.get('locked') else ''), kind='warning')
             return
-        try:
-            self._save_model_choice(level=chosen)
-        except Exception as exc:
-            self.scale.set(LEVELS.index(self.profile))
-            self.panel._notice('Chat effort', 'Could not save the chat preference: ' + str(exc), kind='error')
-            return
-        self.profile = chosen
-        self.active_options = {}
-        self._render()
-        self.refresh_capabilities()
+        self._apply_size(chosen)
+
 
     def refresh_capabilities(self):
         if self.panel.busy:
@@ -218,18 +335,79 @@ class ChatEffortControls:
             return
         self.capability_data = value.get('result') or {}
         self._render()
+        if getattr(self, '_choice_notice_pending', False):
+            self._choice_notice_pending = False
+            plan = self._selected_plan()
+            if plan.get('available') and plan.get('locked') and not self.session_unlocked:
+                self._confirm_slow(plan)
+            elif plan and not plan.get('available'):
+                self._choice_notice('Model unavailable', str(plan.get('reason') or
+                    'This loading mode cannot run the selected model on this computer.'), kind='warning')
+
+    def _selected_plan(self):
+        data = self.capability_data or {}
+        return data.get('selected') or (data.get('profiles') or {}).get(
+            getattr(self, 'size_profile', self.profile)) or {}
+
+    def _choice_notice(self, title, text, *, kind='warning'):
+        getattr(self, 'notice_choice', self.panel._notice)(title, text, kind=kind)
+
+    def _confirm_slow(self, plan):
+        signature = self._choice_signature
+        def allow():
+            if self.panel.busy or signature != self._choice_signature:
+                return
+            self.session_unlocked = True
+            self._render()
+            self.refresh_capabilities()
+        getattr(self, 'confirm_choice', self.panel._confirm)(
+            'Allow slow model for this session?',
+            str(plan.get('warning') or plan.get('reason') or 'This model may be very slow.') +
+            '\n\nAllowing this does not start a request. Your draft stays in the composer; '
+            'press Send (or Startup) when ready. Fresh memory and backend checks still apply.',
+            allow, yes_text='Allow for this session')
+
+    def admit_request(self):
+        """Tk-only gate: never consume a draft or start a worker before consent."""
+        self.sync_saved_choice()
+        plan = self._selected_plan()
+        self._choice_notice_pending = False
+        if not plan:
+            self.refresh_capabilities()
+            self._choice_notice('Checking model availability',
+                'The model and hardware check is still running. Your draft is unchanged; try Send or Startup once the check finishes.')
+            return False
+        if not plan.get('available'):
+            self._choice_notice('Model unavailable', str(plan.get('reason') or
+                'The selected model cannot run with this loading mode on this computer.') +
+                '\n\nChoose another model or loading mode. Your draft is unchanged.')
+            return False
+        if plan.get('locked') and not self.session_unlocked:
+            self._confirm_slow(plan)
+            return False
+        return bool(plan.get('can_apply') or (plan.get('locked') and self.session_unlocked))
 
     def _render(self):
-        plan = ((self.capability_data or {}).get('profiles') or {}).get(self.profile) or {}
+        size = getattr(self, 'size_profile', self.profile)
+        plan = self._selected_plan()
         applied = self.active_plan if self.active_plan and self.active_plan.get('profile') == self.profile else {}
-        chosen = model_label(applied.get('model') or plan.get('model') or plan.get('selection'))
+        automatic = getattr(self, '_automatic_model', None)
+        chosen = model_label(applied.get('model') or (automatic[1] if automatic else None) or plan.get('model') or plan.get('selection'))
         # The checkbox already shows variant; keep the compact row readable.
         chosen = chosen.replace(' Abliterated', '').replace(' Standard', '')
         suffix = (' \u00b7 locked' if plan.get('locked') else
                   ' \u00b7 unavailable' if plan and not plan.get('available') else
-                  ' \u00b7 ' + chosen if plan else '')
-        self.label.configure(text=self.profile.title() + suffix,
+                  ' \u00b7 ' + chosen if (plan or automatic) and size not in ('moe', 'glm') else '')
+        if automatic:
+            suffix = ' · ' + chosen + ' · Auto' + (' · locked' if plan.get('locked') else '')
+        self.label.configure(text=(SIZE_LABELS[size] if size in ('moe', 'glm') else self.profile.title()) + suffix,
                              fg=self.panel.COL['gold'] if plan.get('locked') else self.panel.COL['cyan'])
+        if hasattr(self, 'memory_status'):
+            model = applied.get('model') or plan.get('model') or {}
+            route = {'gpu': 'Full GPU', 'shared': 'Shared RAM', 'cpu': 'CPU/RAM', 'hybrid': 'GPU + RAM', 'expert-cache': 'Streamed'}.get(model.get('memory_route'))
+            self.memory_status.configure(text=('Active: ' if applied else 'Next: ') + (route or ('Unavailable' if plan and not plan.get('available') else 'checking…')))
+        self.widget._queue()
+        self._queue_layout()
         if self._details is not None:
             try:
                 if self._details.winfo_exists():
@@ -237,15 +415,19 @@ class ChatEffortControls:
             except tk.TclError:
                 self._details = None
 
+
     def details_text(self):
         lines = [
-            'Fast selects 1.7B, Balanced selects 4B, and Deep selects 27B. '
+            'The five slider positions select 1.7B, 4B, 27B, Qwen MoE 35B-A3B, and GLM 5.3 Flash. '
+            'The last two use Deep reasoning budgets and select the installed edition variant. They are manual choices, not automatic recommendations. '
             'Uncensored independently chooses the matching abliterated variant; unchecked uses Standard. '
-            'The model and variant synchronize with Settings. Automatic in Settings retains hardware fallback.',
+            'The model and variant synchronize with Settings. Automatic in Settings retains hardware fallback. '
+            'After Startup, Auto shows the model that loaded; this does not save a different model choice.',
             'Model size controls much of the speed difference: 1.7B is lighter than 4B, and 4B is lighter than 27B. '
             'The slider also sets reasoning, generated-token allowance and model wait budgets. Tool calls use the separate Chat Preferences budget. '
             'Generated tokens include both thinking and the visible answer. A longer budget does not guarantee a better answer.',
             'Changes apply to the next chat request. Media and science effort settings are separate.',
+            MODE_HELP + ' Model loading is visible beside the chat effort bar and in the main Settings tab. The last saved choice from either tab wins.',
             'Automatic image vision in Settings temporarily uses 2B with Fast or 4B with Balanced '
             '(2B fallback if needed), matching Uncensored. The saved text choice is unchanged. '
             'Images remaining in the active conversation context continue to require vision.',
@@ -257,7 +439,7 @@ class ChatEffortControls:
         data = self.capability_data or {}
         if data.get('error'):
             lines.append('Hardware check: ' + data['error'])
-        for name in LEVELS:
+        for name in SIZE_LEVELS:
             plan = (data.get('profiles') or {}).get(name)
             if not plan:
                 continue
@@ -267,13 +449,22 @@ class ChatEffortControls:
             reasoning = 'model default' if thinking is None else 'on' if thinking else 'off'
             if thinking and (plan.get('chat_template_kwargs') or {}).get('reasoning_effort'):
                 reasoning += ' (' + plan['chat_template_kwargs']['reasoning_effort'] + ')'
-            lines.append(f"{name.title()}: {model}; reasoning {reasoning}; "
+            lines.append(f"{SIZE_LABELS[name]}: {model}; reasoning {reasoning}; "
                          f"up to {plan.get('max_tokens', '?')} output tokens; {state}. "
                          + str(plan.get('reason') or plan.get('warning') or ''))
+            if plan.get('model'):
+                lines.append(self._module('native_streaming').describe(plan['model']))
+        voice = data.get('voice') or {}
+        for row in (voice.get('models') or {}).values():
+            lines.append(row['label'] + ': ' + ('available' if row['available'] else row['reason'])
+                         + f"; {row['ram_required_bytes']/1024**3:g} GiB RAM and {row['vram_required_bytes']/1024**3:g} GiB VRAM admission. Sequential chat/voice handoff preserves memory reserves.")
+        if voice.get('stt'):
+            lines.append('Transcription: Whisper Base on CPU; 3 GiB available RAM including reserve. Fresh admission can release owned chat memory.')
         if self.active_plan:
             lines.append('Last applied: ' + str(self.active_plan.get('profile', self.profile)).title()
                          + ' \u00b7 ' + model_label(self.active_plan.get('model')))
         return '\n\n'.join(lines)
+
 
     def open_details(self):
         # Both entry points use the same staged controls and Save/Cancel contract.
@@ -288,14 +479,16 @@ class ChatEffortControls:
                  'unlock': tk.BooleanVar(parent, value=self.session_unlocked)}
         for key, title in (('chat', 'Chat effort'), ('tools', 'Media / science effort')):
             skin.row(parent, title, lambda row, key=key: skin.combo(row, draft[key], list(LEVELS)))
-        skin.row(parent, 'Memory placement', lambda row: skin.combo(row, draft['memory_mode'], ['auto', 'resident', 'offload']))
-        skin.label(parent, 'Auto fits available memory; resident requires all weights on the GPU; offload permits GPU + RAM. Shared graphics use system RAM. This choice also updates Settings.', muted=True).pack(fill='x', pady=5)
+        from model_loading_ui import memory_selector
+        skin.row(parent, 'Model loading', lambda row: memory_selector(skin, row, draft['memory_mode']))
+        skin.label(parent, MODE_HELP + ' This choice also updates main Settings.', muted=True).pack(fill='x', pady=5)
         skin.check(parent, 'Unlock slower profiles for this session', draft['unlock'])
         skin.label(parent, 'Save applies chat size and synchronizes Settings; the Uncensored checkbox selects the variant. Changes take effect on the next request. Unlock never bypasses RAM, VRAM, backend or storage admission. Stop still cancels continuation.', muted=True).pack(fill='x', pady=5)
         self._details = skin.label(parent, self.details_text(), muted=True)
         self._details.pack(fill='x', pady=5)
         skin.button(parent, 'Refresh hardware check', self.refresh_capabilities).pack(anchor='w', pady=4)
         return draft
+
 
     def save_preferences_draft(self, draft):
         chat, tools, unlock = draft['chat'].get(), draft['tools'].get(), bool(draft['unlock'].get())
@@ -305,7 +498,7 @@ class ChatEffortControls:
         if (chat, tools, unlock) == (self.profile, self.tools_profile, self.session_unlocked) and not changed_memory: return
         if self.panel.busy: raise ValueError('Wait for the current response before changing effort.')
         if chat not in LEVELS or tools not in LEVELS: raise ValueError('Unknown effort choice')
-        if mode is not None and mode not in ('auto', 'resident', 'offload'): raise ValueError('Unknown memory placement')
+        if mode is not None and mode not in MODES: raise ValueError('Unknown memory placement')
         for name, current in ((chat, self.profile), (tools, self.tools_profile)):
             if name == current: continue
             plan = ((self.capability_data or {}).get('profiles') or {}).get(name) or {}
@@ -323,7 +516,8 @@ class ChatEffortControls:
         self._module('effort_policy').save_preferences(self.panel.root, tools=tools)
         self.profile, self.tools_profile, self.session_unlocked = chat, tools, unlock
         self.active_options = {}
-        self.scale.set(LEVELS.index(chat)); self._render(); self.refresh_capabilities()
+        self.scale.set(SIZE_LEVELS.index(getattr(self, 'size_profile', chat))); self._render(); self.refresh_capabilities()
+
 
     def prepare_request(self, cancel_event):
         """Worker-only entry: snapshot the request before any inference or tool."""
@@ -352,13 +546,49 @@ class ChatEffortControls:
     def set_busy(self, busy):
         self.scale.configure(state='disabled' if busy else 'normal')
         self.variant_check.configure(state='disabled' if busy else 'normal')
+        self.memory_combo.configure(state='disabled' if busy else 'readonly')
         if not busy:
             self.sync_saved_choice()
             self._render()
 
+
     def apply_palette(self):
         colors = self.panel.COL
         self.scale.apply_palette(colors)
+        self.memory_skin.apply_palette(colors)
         self.variant_check.configure(bg=colors['panel'], fg=colors['text'],
             activebackground=colors['panel'], activeforeground=colors['text'], selectcolor=colors['panel2'])
+
+
+
+
+    def _apply_size(self, chosen):
+        try:
+            self._save_model_choice(level=chosen)
+        except Exception as exc:
+            self.scale.set(SIZE_LEVELS.index(getattr(self, 'size_profile', self.profile)))
+            self.panel._notice('Chat effort', 'Could not save the chat preference: ' + str(exc), kind='error')
+            return
+        level = effort_for_size(chosen)
+        self.profile = level
+        self.size_profile = chosen
+        self.scale.set(SIZE_LEVELS.index(chosen))
+        self.active_options = {}
+        self._render()
+        self.refresh_capabilities()
+
+
+    def _memory_changed(self, _event=None):
+        previous = self._choice_signature[-1]
+        if self.panel.busy:
+            self.memory_mode.set(previous); return
+        try:
+            from account_permissions import require_user
+            require_user(self.panel.root, getattr(self.panel.app, '_portalai_account_session', None))
+            self._module('model_preferences').save(self.panel.root, {'memory_mode': self.memory_mode.get()})
+            self.sync_saved_choice(prompt_slow=True)
+            if self.on_choice_saved: self.on_choice_saved()
+        except Exception as exc:
+            self.memory_mode.set(previous)
+            self.panel._notice('Model loading', 'Could not save loading choice: ' + str(exc), kind='error')
 

@@ -12,6 +12,8 @@ from account_permissions import require_admin, can_admin, require_user, can_user
 from settings_style import SettingsSkin, SettingsTabs
 from media_choices import CHOICES as MEDIA_DESCRIPTIONS, TITLES as MEDIA_TITLES
 from chat_selection import selected_variant
+from native_streaming import MODES, MODE_HELP
+from model_loading_ui import memory_selector
 
 
 def policy_values(policy):
@@ -140,6 +142,7 @@ class SettingsPage(tk.Frame):
             widget.pack(fill='x', pady=(3, 7))
             return widget
         label(model_section, 'This is an academic version of PortalAI for controlled usage intended as a teaching tool. The abliterated/uncensored version is not available to students.', muted=True)
+        label(model_section, 'Chat model, variant and Model loading save immediately and sync both ways with Chat. The last choice wins. The effort bar reaches 1.7B, 4B, 27B, Qwen MoE and GLM 5.3 Flash; its two largest choices use Deep reasoning budgets. Loading happens on the next request or Startup. Backend and context changes still need Save or Startup.', muted=True)
         d = inventory(root); policy = load_effective_policy(root); self.model_ids = {'Automatic · fit available memory': 'auto'}
         self.model_ids.update({m['label']: m['id'] for m in d['models'] if m['installed'] and not m.get('vision_only')})
         self._installed_choices = [(m['label'], m['id']) for m in d['models'] if m['installed'] and not m.get('vision_only')]
@@ -163,20 +166,20 @@ class SettingsPage(tk.Frame):
             (model_section, 'selection', 'Chat model', selected, list(self.model_ids)),
             (model_section, 'variant_preference', 'Chat variant', selected_variant(policy), ['standard','uncensored']),
             (model_section, 'backend', 'Backend', policy.get('backend','auto'), ['auto','cuda','vulkan','metal','cpu']),
-            (model_section, 'memory_mode', 'Memory placement', policy.get('memory_mode','auto'), ['auto','resident','offload']),
+            (model_section, 'memory_mode', 'Model loading', policy.get('memory_mode','auto'), list(MODES)),
             (model_section, 'context_tokens', 'Context limit', str(policy.get('context_tokens',8192)), ['2048','4096','8192','16384','32768']),
             (model_section, 'vision_routing', 'Automatic image vision', policy.get('vision_routing','off'), ['automatic','off']),
             (model_section, 'coding_routing', 'Coding specialist (Full edition)', 'off', ['off']),
             (model_section, 'weight_edit_profile', 'Weight edit profile', weight_choice, list(self.weight_profile_ids)),
         ):
             var = tk.StringVar(self, value=current); self.variables[key] = var
-            self.selectors[key] = skin.row(section, title, lambda row, var=var, options=options: skin.combo(row, var, options))
+            self.selectors[key] = skin.row(section, title, lambda row, var=var, options=options, key=key: memory_selector(skin, row, var) if key == 'memory_mode' else skin.combo(row, var, options))
         label(model_section, 'The current Swift coding specialist is abliterated and belongs to the Full edition. Academic retains its standard-only model policy.', muted=True)
-        for key in ('selection', 'variant_preference'):
+        for key in ('selection', 'variant_preference', 'memory_mode'):
             self.selectors[key].bind('<<ComboboxSelected>>', lambda event, key=key: self._chat_choice_selected(key), add='+')
         label(model_section, 'Weight profiles apply only to their exact matching model and variant. Create and prepare them in Utilities → Weight-Space Editor. Save to use a prepared profile on the next request; choose Original weights to revert. Experimental profiles can improve one task and worsen another. Switching reloads the model and never replays completed tools.', muted=True)
         label(model_section, 'The Qwen 3 VL 2B and 4B pairs appear in Models, Packages and the inventory below. They are image companions, so the text-model menu excludes them. Maintenance: Small Vision (2B / 4B) checks files and effort routing; Vision Asset Checksums verifies the pinned files without loading a model. Automatic image vision uses 2B for Fast and 4B for Balanced, falling back to 2B when needed. Academic always uses standard vision companions and keeps your text choice. Images still in conversation context require vision. Save to apply; memory and Stop checks remain.', muted=True)
-        label(model_section, 'Memory placement: auto fits the selected model to current free memory; resident requires the whole model in GPU memory; offload permits GPU + system RAM or the optional expert cache. Large CPU/shared-memory choices and file reads can be very slow. Chat Preferences > Effort can allow slower choices for this session. Missing RAM or unsupported backends remain unavailable. Moving the drive triggers fresh hardware checks at launch and before model loading.', muted=True)
+        label(model_section, MODE_HELP + ' Chat Preferences → Effort can allow slower choices for this session. Moving the drive triggers fresh hardware checks at launch and before model loading.', muted=True)
         for key in MEDIA_DESCRIPTIONS:
             self._media_row(self.media_grid, key, policy.get('media',{}).get(key,'auto'))
         skin.label(media_section, 'Select a dropdown to read its requirements below.', muted=True).pack(fill='x', pady=(5, 2))
@@ -274,7 +277,7 @@ class SettingsPage(tk.Frame):
 
     def sync_chat_choice(self):
         """The latest deliberate model/variant change wins; other drafts survive."""
-        self._dirty.difference_update(('selection', 'variant_preference'))
+        self._dirty.difference_update(('selection', 'variant_preference', 'memory_mode'))
         # Force refresh even when a failed UI choice did not change saved policy.
         self.saved_values = {**self.saved_values, 'selection': None}
         self.refresh_saved()
@@ -291,12 +294,14 @@ class SettingsPage(tk.Frame):
             policy = load_effective_policy(self.root_dir)
             if key == 'selection':
                 changes = choice_changes(self.root_dir, policy, selection=self.values('chat')['selection'])
+            elif key == 'memory_mode':
+                changes = {'memory_mode': self.variables['memory_mode'].get()}
             else:
                 changes = choice_changes(self.root_dir, policy,
                     uncensored=self.variables['variant_preference'].get() == 'uncensored')
             save_personal(self.root_dir, changes)
             self.sync_chat_choice()
-            self.status.set('Chat size and variant saved; synchronized with chat effort. Applies on the next request.')
+            self.status.set('Chat model, variant and loading saved; synchronized with Chat. Applies on the next request.')
             if self.on_save: self.on_save()
             self.probe('chat')
         except Exception as exc:

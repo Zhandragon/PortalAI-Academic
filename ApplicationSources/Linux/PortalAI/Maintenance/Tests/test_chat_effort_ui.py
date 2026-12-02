@@ -62,16 +62,14 @@ class ChatEffortUITests(unittest.TestCase):
         control._save_model_choice.assert_not_called()
         control.uncensored.set.assert_called_once_with(False)
 
-    def test_failed_checkbox_save_restores_saved_variant(self):
+    def test_academic_checkbox_cannot_save_uncensored_variant(self):
         control = controls()
         control._choice_signature = ('qwen4-q4', 'standard')
         control.uncensored = Mock()
         control.uncensored.get.return_value = True
-        control._save_model_choice.side_effect = OSError('drive unavailable')
         control._variant_changed()
-        control._save_model_choice.assert_called_once_with(uncensored=True)
+        control._save_model_choice.assert_not_called()
         control.uncensored.set.assert_called_once_with(False)
-        control.panel._notice.assert_called_once()
 
     def test_only_chat_preference_is_persisted(self):
         control = controls()

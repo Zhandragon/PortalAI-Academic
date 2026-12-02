@@ -110,4 +110,28 @@ class FollowupUITests(unittest.TestCase):
         self.assertIsNone(p._followup_state().peek());self.assertEqual(self.started,[])
 
 
+    def test_model_warning_pauses_queue_without_consuming_next_message(self):
+        p=self.panel();p.busy=False;p.effort=Mock();p.effort.admit_request.return_value=False
+        q=p._followup_state();entry=q.add('queued',[])
+        p._drain_followups()
+        self.assertIs(q.peek(),entry);self.assertTrue(q.paused)
+        self.assertEqual(p.session['messages'],[]);self.assertEqual(self.started,[])
+
+
+
+    def test_model_warning_preserves_draft_attachments_and_transcript(self):
+        p=self.panel();p.busy=False;p.effort=Mock();p.effort.admit_request.return_value=False
+        p.prompt.insert('1.0','are you there?');p.pending_attachments=[{'name':'note','size':4}]
+        p.submit()
+        self.assertEqual(p.prompt.get('1.0','end').strip(),'are you there?')
+        self.assertEqual(p.pending_attachments,[{'name':'note','size':4}])
+        self.assertEqual(p.session['messages'],[]);self.assertEqual(self.started,[])
+        p.store.save_session.assert_not_called()
+        p.effort.admit_request.return_value=True
+        p.submit()
+        self.assertEqual(self.started,['are you there?'])
+        self.assertEqual(len(p.session['messages']),1)
+
+
+
 if __name__=='__main__':unittest.main()

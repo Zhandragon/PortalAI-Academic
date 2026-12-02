@@ -28,6 +28,19 @@ class NativeMemoryTests(unittest.TestCase):
         self.assertEqual(p['memory_route'], 'cpu')
         self.assertFalse(p['slow_memory_route'])
 
+    def test_fully_loaded_cpu_uses_ram_but_large_model_still_refused(self):
+        self.assertTrue(self.plan(2.33,12,mode='resident')['allowed'])
+        self.assertFalse(self.plan(95,30,mode='resident')['allowed'])
+
+    def test_fully_loaded_shared_memory_uses_one_ram_budget(self):
+        p=self.plan(16,28,8,shared=True,mode='resident')
+        self.assertTrue(p['allowed']);self.assertEqual(p['memory_route'],'shared')
+        self.assertFalse(self.plan(16,16,8,shared=True,mode='resident')['allowed'])
+
+    def test_stream_mode_needs_expert_adapter(self):
+        p=self.plan(2.33,12,24,mode='stream')
+        self.assertFalse(p['allowed']);self.assertIn('supported MoE',p['reason'])
+
     def test_radeon_890m_cannot_count_shared_memory_twice(self):
         p = self.plan(17.7, 16, 16, shared=True)
         self.assertFalse(p['allowed'])

@@ -285,6 +285,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [ControlCenter/model_calibration.py](../ApplicationSources/Windows/PortalAI/ControlCenter/model_calibration.py) | Opt-in, small deterministic capability probes. Never executes generated code. |
 | [ControlCenter/model_comparison.py](../ApplicationSources/Windows/PortalAI/ControlCenter/model_comparison.py) | Explicit text-only comparisons; ordinary chat never starts extra models. |
 | [ControlCenter/model_connection.py](../ApplicationSources/Windows/PortalAI/ControlCenter/model_connection.py) | Cancellable readiness checks; never starts a server or repeats a tool action. |
+| [ControlCenter/model_loading_ui.py](../ApplicationSources/Windows/PortalAI/ControlCenter/model_loading_ui.py) | One labeled loading selector backed by the same portable policy in both tabs. |
 | [ControlCenter/model_settings.py](../ApplicationSources/Windows/PortalAI/ControlCenter/model_settings.py) | Compatibility dialog; the main GUI now exposes a Settings page. |
 | [ControlCenter/native_chat.py](../ApplicationSources/Windows/PortalAI/ControlCenter/native_chat.py) | No module overview; see source and symbol inventory. |
 | [ControlCenter/native_chat_command.py](../ApplicationSources/Windows/PortalAI/ControlCenter/native_chat_command.py) | Narrow quick-chat actions on the Tk thread; never a native-v2 write API. |
@@ -509,6 +510,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_chat_hydration.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_hydration.py) | Lazy chat I/O boundaries using temporary profiles; no model or user data. |
 | [Maintenance/Tests/test_chat_layout_tk.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_layout_tk.py) | Real native chat layout with harmless in-memory conversations and no workers. |
 | [Maintenance/Tests/test_chat_loading_jobs.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_loading_jobs.py) | Deferred chat reads cannot block Tk or publish after Stop/login changes. |
+| [Maintenance/Tests/test_chat_model_loading.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_model_loading.py) | Five model positions and last-action-wins synchronization through real Tk controls. |
 | [Maintenance/Tests/test_chat_model_switch.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_model_switch.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_chat_priority.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_priority.py) | Real local sockets/OS locks with disposable mission records; no model needed. |
 | [Maintenance/Tests/test_chat_progress.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_progress.py) | Deterministic deadline/progress contracts; no server, Tk or live profile. |

@@ -351,6 +351,26 @@ class ResponseWatchIntegrationTests(unittest.TestCase):
         self.assertIn('continue',text)
 
 
+    def test_streaming_engine_prefill_progress_is_visible_without_becoming_reply_or_tool(self):
+        p=panel();watch=MagicMock(error=None)
+        p.effort=SimpleNamespace(active_options={},active_plan={'model':{'streaming_executable':'fixture'}})
+        progress={'processed':4,'total':80,'cache':0,'time_ms':20000}
+        response=Mock(status=200)
+        response.readline.side_effect=[b'data: '+json.dumps({'prompt_progress':progress,'choices':[]}).encode()+b'\n',
+            b'data: {"choices":[{"delta":{"content":"Ready"},"finish_reason":"stop"}]}\n',b'']
+        connection=Mock();connection.getresponse.return_value=response
+        with patch.object(p,'_response_watch',return_value=watch), \
+             patch.object(chat,'model_id',return_value='fixture'), \
+             patch.object(chat.http.client,'HTTPConnection',return_value=connection):
+            self.assertEqual(p._stream_completion_once([]),('Ready','',[]))
+        watch.prompt_progress.assert_called_once_with(progress)
+        self.assertEqual(watch.touch.call_count,1)
+        p.tool_runtime.execute.assert_not_called()
+        body=json.loads(connection.request.call_args.kwargs['body'])
+        self.assertTrue(body['return_progress'])
+
+
+
 class ToolWaitRecoveryTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)

@@ -1,9 +1,9 @@
 {
   "scope": "Tracked and new non-vendored code under ApplicationSources only; not a live-drive or binary-release audit.",
   "files_per_platform": {
-    "Linux": 845,
-    "Mac": 820,
-    "Windows": 1047
+    "Linux": 847,
+    "Mac": 822,
+    "Windows": 1049
   },
   "python_files_without_module_overview": [
     "ApplicationSources/Linux/PortalAI/Agent/_common.py",
@@ -1539,7 +1539,7 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/chat_model_switch.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "025951e4c6f550c5d17e787d174304ecd959c7c27b6c24ae18789a0a400e0445",
+      "sha256": "e466d72eabf509b26362b48018701e47012a72ea88aec4ae2a6e8b9840fa2db6",
       "lines": 341,
       "overview": "Apply chat effort between requests with owned, generation-fenced model recovery.",
       "symbols": [
@@ -1644,23 +1644,33 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/chat_selection.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "8e2078629bc10ecd5cf26c59a810f51886d45130f27720e47bbd60f3ed5c584b",
-      "lines": 50,
+      "sha256": "3c8f644a29673c2a296876f9d01b88663cd03ea0da29e29eb2d1e64fe870579c",
+      "lines": 72,
       "overview": "Shared size/variant mapping for the chat slider and model Settings.",
       "symbols": [
         {
+          "name": "size_for_model",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "effort_for_size",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "tier_for_model",
-          "line": 12,
+          "line": 26,
           "kind": "FunctionDef"
         },
         {
           "name": "selected_variant",
-          "line": 17,
+          "line": 31,
           "kind": "FunctionDef"
         },
         {
           "name": "choice_changes",
-          "line": 21,
+          "line": 35,
           "kind": "FunctionDef"
         }
       ]
@@ -1914,8 +1924,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/effort_policy.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "39033d485e2983bdba52396b901bab31fe9a0f843836de3da0d9cb4b78f2b440",
-      "lines": 391,
+      "sha256": "bb45cbb6bd640fc8a40085b6c2901fd8c289524ed39d9b0925c512954b49537f",
+      "lines": 402,
       "overview": "Chat effort preferences and admission, without launching or reconfiguring models.",
       "symbols": [
         {
@@ -1975,32 +1985,32 @@
         },
         {
           "name": "require_chat_plan",
-          "line": 268,
+          "line": 279,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_preferences",
-          "line": 286,
+          "line": 297,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_effort",
-          "line": 312,
+          "line": 323,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_environment",
-          "line": 340,
+          "line": 351,
           "kind": "FunctionDef"
         },
         {
           "name": "image_steps",
-          "line": 358,
+          "line": 369,
           "kind": "FunctionDef"
         },
         {
           "name": "sd15_workflow_steps",
-          "line": 382,
+          "line": 393,
           "kind": "FunctionDef"
         }
       ]
@@ -2329,8 +2339,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/linux_lifecycle.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "9be9f078a1d548543ba0f52c917d55c2a2213d81be6339c02a8c6c2a5308a033",
-      "lines": 60,
+      "sha256": "3517e1c8098fe68acde0bbd3913a48851a66de8c3f79162d8605d464121a7d0f",
+      "lines": 61,
       "overview": "Native Linux GUI lifecycle, with owned listeners and durable Stop generation.",
       "symbols": [
         {
@@ -2584,8 +2594,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/macos_lifecycle.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "7e9c02ea486e1c81a2d4b40ee35e0455df0467750e26eb954991ad4acedd54f7",
-      "lines": 30,
+      "sha256": "4c7f538f37342e2d2f20938c8cd7f248d8ac885c0a7dacfd44a5c90984cb7ba2",
+      "lines": 31,
       "overview": "macOS desktop start/stop glue using the native POSIX managed-process layer.",
       "symbols": [
         {
@@ -4343,33 +4353,33 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/native_streaming.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "96340f24b237f5b39bc178861685d6a411429fe977fd637eac21b751ef492b24",
-      "lines": 105,
+      "sha256": "77e877001bdb10025625e4da0a0f42e98c550e1138e1f6e1a7e1ebba8a6b233f",
+      "lines": 113,
       "overview": "Portable native inference planning; no model copies or host dependencies.",
       "symbols": [
         {
           "name": "model_files",
-          "line": 22,
+          "line": 28,
           "kind": "FunctionDef"
         },
         {
           "name": "weight_bytes",
-          "line": 41,
+          "line": 47,
           "kind": "FunctionDef"
         },
         {
           "name": "placement",
-          "line": 45,
+          "line": 51,
           "kind": "FunctionDef"
         },
         {
           "name": "describe",
-          "line": 90,
+          "line": 98,
           "kind": "FunctionDef"
         },
         {
           "name": "io_lower_bound",
-          "line": 97,
+          "line": 105,
           "kind": "FunctionDef"
         }
       ]
@@ -5921,8 +5931,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Agent/streaming_engine.py",
       "platform": "Linux",
       "component": "Agent",
-      "sha256": "90f2a861bbcdc82bfd88f01ff52757809bd30da2b5e10104b1a577a86c478067",
-      "lines": 148,
+      "sha256": "5a4871f8d5b8edc1a90112447b657b5cfde6633560f6f0193f9a25055cd6c505",
+      "lines": 151,
       "overview": "PortalAI-owned policy for its independent native expert-cache implementation.",
       "symbols": [
         {
@@ -5952,7 +5962,7 @@
         },
         {
           "name": "command_options",
-          "line": 139,
+          "line": 142,
           "kind": "FunctionDef"
         }
       ]
@@ -7416,8 +7426,8 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/PortableAI_GUI.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "02559a54df0dc5d220f50bfcdc544f9e5d77ff77299db57082ca48148d81ec72",
-      "lines": 4363,
+      "sha256": "280c8e24a734e88e0b96f03f51e8d61aa79a2285c9c59776c32ead68cd19d9a8",
+      "lines": 4387,
       "overview": "",
       "symbols": [
         {
@@ -7427,7 +7437,7 @@
         },
         {
           "name": "run_application",
-          "line": 4355,
+          "line": 4379,
           "kind": "FunctionDef"
         }
       ]
@@ -7996,28 +8006,28 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/chat_effort_ui.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "052fed29f4eeb47c35223aa69e0b3149df00ebd706e231cfea0580bd1e59dabd",
-      "lines": 364,
+      "sha256": "51f5c1be801866ea045ab7adc0bd8b73a16dbb13b47cfda4c6a144389feb22db",
+      "lines": 594,
       "overview": "Compact chat effort controls; model switching is delegated to the lifecycle API.",
       "symbols": [
         {
           "name": "requires_vision",
-          "line": 16,
+          "line": 18,
           "kind": "FunctionDef"
         },
         {
           "name": "model_label",
-          "line": 34,
+          "line": 36,
           "kind": "FunctionDef"
         },
         {
           "name": "completion_options",
-          "line": 56,
+          "line": 64,
           "kind": "FunctionDef"
         },
         {
           "name": "ChatEffortControls",
-          "line": 72,
+          "line": 80,
           "kind": "ClassDef"
         }
       ]
@@ -8116,8 +8126,8 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/chat_progress.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "e629768430bfd73cffd9ec83f9bca0bcb78046026e0b078fddeb0ca9c1364009",
-      "lines": 272,
+      "sha256": "f8761a0bbc80d38642a53ef289ab14e68cb358f5560c0be4981b54599c5266cd",
+      "lines": 301,
       "overview": "Honest model progress and bounded inference waits, without replaying actions.",
       "symbols": [
         {
@@ -9227,6 +9237,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Linux/PortalAI/ControlCenter/model_loading_ui.py",
+      "platform": "Linux",
+      "component": "ControlCenter",
+      "sha256": "54d978ce98d13793f31b29399e2c8f6c78674b0a9affb7e5d779d0411c0a0342",
+      "lines": 15,
+      "overview": "One labeled loading selector backed by the same portable policy in both tabs.",
+      "symbols": [
+        {
+          "name": "memory_selector",
+          "line": 6,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/model_settings.py",
       "platform": "Linux",
       "component": "ControlCenter",
@@ -9245,8 +9270,8 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/native_chat.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "50122dc2c63b61a9feae0bba7d00affff1d69f2ac2cbb270d88523baed7aa86e",
-      "lines": 6927,
+      "sha256": "4018aba80e830fae96fb57da3e23f8263b3c105b4f2c6fb0aef1678bf6436793",
+      "lines": 6939,
       "overview": "",
       "symbols": [
         {
@@ -9396,7 +9421,7 @@
         },
         {
           "name": "main",
-          "line": 6915,
+          "line": 6927,
           "kind": "FunctionDef"
         }
       ]
@@ -11005,7 +11030,7 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/release_version.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "dd23d4bd0c0cf5c51a0f7dc985524788c433d9c9759170cdb013f921d493b07f",
+      "sha256": "c140ab37d0478449d86aa4db91df3a708ae447c4630014568d59f93fbc6cdf24",
       "lines": 2,
       "overview": "Verified PortalAI distribution version.",
       "symbols": []
@@ -11229,48 +11254,48 @@
       "path": "ApplicationSources/Linux/PortalAI/ControlCenter/settings_page.py",
       "platform": "Linux",
       "component": "ControlCenter",
-      "sha256": "1b8937e980d4260647d18eef55fb187eb9ca63e1997ff1881c493ff7da61fd27",
-      "lines": 475,
+      "sha256": "e39a3a8c171429819e89f5519a26d033f7feca136662d0ff35dbcdff19d700b5",
+      "lines": 480,
       "overview": "Visible themed settings, independent of the GUI's lifecycle buttons.",
       "symbols": [
         {
           "name": "policy_values",
-          "line": 17,
+          "line": 19,
           "kind": "FunctionDef"
         },
         {
           "name": "model_inventory_note",
-          "line": 26,
+          "line": 28,
           "kind": "FunctionDef"
         },
         {
           "name": "save_settings",
-          "line": 31,
+          "line": 33,
           "kind": "FunctionDef"
         },
         {
           "name": "media_fit",
-          "line": 56,
+          "line": 58,
           "kind": "FunctionDef"
         },
         {
           "name": "SettingsPage",
-          "line": 96,
+          "line": 98,
           "kind": "ClassDef"
         },
         {
           "name": "validated_storage",
-          "line": 408,
+          "line": 413,
           "kind": "FunctionDef"
         },
         {
           "name": "save_storage_settings",
-          "line": 421,
+          "line": 426,
           "kind": "FunctionDef"
         },
         {
           "name": "StorageReservesPage",
-          "line": 428,
+          "line": 433,
           "kind": "ClassDef"
         }
       ]
@@ -12264,8 +12289,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Launchers/Start_PortableAI_Native_v15_133.py",
       "platform": "Linux",
       "component": "Launchers",
-      "sha256": "f43034d2f2cf7278e6502067fbfcfdf877947b33d37f3b437a862a0873ebb2ff",
-      "lines": 395,
+      "sha256": "db7baf88827b1494a2eb5ec7a0e33370b1895e9a647d3e5c38974e31e12c86cb",
+      "lines": 396,
       "overview": "",
       "symbols": [
         {
@@ -13066,8 +13091,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_chat_completion_recovery.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "07c00c012553eeb12991feb8af72ad7a6cab6e4c8baf46b6c3c55077e782b448",
-      "lines": 510,
+      "sha256": "921de85310c6049a3cc7cf707b4d5171420067a3684d7aed680ff2a4931435f0",
+      "lines": 530,
       "overview": "Synthetic completion failures retain evidence without replaying tool effects.",
       "symbols": [
         {
@@ -13112,7 +13137,7 @@
         },
         {
           "name": "ToolWaitRecoveryTests",
-          "line": 354,
+          "line": 374,
           "kind": "ClassDef"
         }
       ]
@@ -13166,8 +13191,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_chat_effort_ui.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "f4e0b852205c7c614bbbe0498e219cb27358c3ac49122577b4e1465d7bd4a80c",
-      "lines": 231,
+      "sha256": "8c38fe700f5a0c3764ce0714ff2c499b065ac5f00344f2b74da3039fb0b0e18a",
+      "lines": 229,
       "overview": "",
       "symbols": [
         {
@@ -13186,8 +13211,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_chat_followups.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "57b3e00458595e482fefc0d5f25a3e2185bbdb32457ac1d42d78462f957ebee5",
-      "lines": 113,
+      "sha256": "ce95f5fc3c2f1435c2dd1416d0221daa86953b0b4d3ba6a25a4adb083c518d27",
+      "lines": 137,
       "overview": "Real Tk composer/event pump, isolated store and workers; no inference or account.",
       "symbols": [
         {
@@ -13353,6 +13378,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_chat_model_loading.py",
+      "platform": "Linux",
+      "component": "Maintenance",
+      "sha256": "57e0fdf0e02b081b83a6984765d1a6e583e01e509e7f57ffa739399e8cf5b288",
+      "lines": 203,
+      "overview": "Five model positions and last-action-wins synchronization through real Tk controls.",
+      "symbols": [
+        {
+          "name": "ModelLoadingControls",
+          "line": 23,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_chat_model_switch.py",
       "platform": "Linux",
       "component": "Maintenance",
@@ -13396,8 +13436,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_chat_progress.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "d650882043cb886b6d74a95fbb2168cf4d5c5fde508601e5bb657f27955353a9",
-      "lines": 165,
+      "sha256": "5eabbc4df103108b02d4aecb0a275229d0130423a119c80d72452600e6c3428b",
+      "lines": 201,
       "overview": "Deterministic deadline/progress contracts; no server, Tk or live profile.",
       "symbols": [
         {
@@ -15336,8 +15376,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_native_streaming.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "4f052c99ef55e04a8f33e0735be53dc0ab4d55ad7851b7e60978c8a93a21b282",
-      "lines": 83,
+      "sha256": "3e2317a1e9a4b0103b01f8fba1cc903d14e82e5812bee53524e97e987b4c8125",
+      "lines": 96,
       "overview": "",
       "symbols": [
         {
@@ -16756,8 +16796,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_startup_settings.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "ae4823d6b3a74f62767c4ef7015e7a02bf51336a7ed9eb9a5abc7106278ac5fb",
-      "lines": 195,
+      "sha256": "c5727f29bdf99677a7f5657f544ac3f243fc736e084b4f19c0ef640bb49be879",
+      "lines": 212,
       "overview": "Settings/Startup integration with disposable files and owned lifecycle fixtures.",
       "symbols": [
         {
@@ -16767,7 +16807,7 @@
         },
         {
           "name": "SettingsStartupTkTests",
-          "line": 110,
+          "line": 127,
           "kind": "ClassDef"
         }
       ]
@@ -16826,8 +16866,8 @@
       "path": "ApplicationSources/Linux/PortalAI/Maintenance/Tests/test_streaming_engine.py",
       "platform": "Linux",
       "component": "Maintenance",
-      "sha256": "fc7d1739c9ced10588e30ade6b89b4b1f7edc5615a52949e2bb5f6da7dd519d7",
-      "lines": 91,
+      "sha256": "139dac95d3f8319a00aa16654ca5b087d5b1b46d8862e1c6a2e52e084fe97269",
+      "lines": 110,
       "overview": "",
       "symbols": [
         {
@@ -24780,7 +24820,7 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/chat_model_switch.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "025951e4c6f550c5d17e787d174304ecd959c7c27b6c24ae18789a0a400e0445",
+      "sha256": "e466d72eabf509b26362b48018701e47012a72ea88aec4ae2a6e8b9840fa2db6",
       "lines": 341,
       "overview": "Apply chat effort between requests with owned, generation-fenced model recovery.",
       "symbols": [
@@ -24885,23 +24925,33 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/chat_selection.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "8e2078629bc10ecd5cf26c59a810f51886d45130f27720e47bbd60f3ed5c584b",
-      "lines": 50,
+      "sha256": "3c8f644a29673c2a296876f9d01b88663cd03ea0da29e29eb2d1e64fe870579c",
+      "lines": 72,
       "overview": "Shared size/variant mapping for the chat slider and model Settings.",
       "symbols": [
         {
+          "name": "size_for_model",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "effort_for_size",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "tier_for_model",
-          "line": 12,
+          "line": 26,
           "kind": "FunctionDef"
         },
         {
           "name": "selected_variant",
-          "line": 17,
+          "line": 31,
           "kind": "FunctionDef"
         },
         {
           "name": "choice_changes",
-          "line": 21,
+          "line": 35,
           "kind": "FunctionDef"
         }
       ]
@@ -25155,8 +25205,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/effort_policy.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "39033d485e2983bdba52396b901bab31fe9a0f843836de3da0d9cb4b78f2b440",
-      "lines": 391,
+      "sha256": "bb45cbb6bd640fc8a40085b6c2901fd8c289524ed39d9b0925c512954b49537f",
+      "lines": 402,
       "overview": "Chat effort preferences and admission, without launching or reconfiguring models.",
       "symbols": [
         {
@@ -25216,32 +25266,32 @@
         },
         {
           "name": "require_chat_plan",
-          "line": 268,
+          "line": 279,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_preferences",
-          "line": 286,
+          "line": 297,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_effort",
-          "line": 312,
+          "line": 323,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_environment",
-          "line": 340,
+          "line": 351,
           "kind": "FunctionDef"
         },
         {
           "name": "image_steps",
-          "line": 358,
+          "line": 369,
           "kind": "FunctionDef"
         },
         {
           "name": "sd15_workflow_steps",
-          "line": 382,
+          "line": 393,
           "kind": "FunctionDef"
         }
       ]
@@ -25570,8 +25620,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/linux_lifecycle.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "5ea310f6e1feb63c8b88c1d853b4b834114e667608a8dfd98e579a322a8dafb2",
-      "lines": 61,
+      "sha256": "8a3f43741eb6b7c58d3472b7dffd35fb33d3b4d0d751d3165e06a0b8b517b99f",
+      "lines": 62,
       "overview": "Native POSIX GUI lifecycle, with owned listeners and durable Stop generation.",
       "symbols": [
         {
@@ -25825,8 +25875,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/macos_lifecycle.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "7e9c02ea486e1c81a2d4b40ee35e0455df0467750e26eb954991ad4acedd54f7",
-      "lines": 30,
+      "sha256": "4c7f538f37342e2d2f20938c8cd7f248d8ac885c0a7dacfd44a5c90984cb7ba2",
+      "lines": 31,
       "overview": "macOS desktop start/stop glue using the native POSIX managed-process layer.",
       "symbols": [
         {
@@ -27584,33 +27634,33 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/native_streaming.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "96340f24b237f5b39bc178861685d6a411429fe977fd637eac21b751ef492b24",
-      "lines": 105,
+      "sha256": "77e877001bdb10025625e4da0a0f42e98c550e1138e1f6e1a7e1ebba8a6b233f",
+      "lines": 113,
       "overview": "Portable native inference planning; no model copies or host dependencies.",
       "symbols": [
         {
           "name": "model_files",
-          "line": 22,
+          "line": 28,
           "kind": "FunctionDef"
         },
         {
           "name": "weight_bytes",
-          "line": 41,
+          "line": 47,
           "kind": "FunctionDef"
         },
         {
           "name": "placement",
-          "line": 45,
+          "line": 51,
           "kind": "FunctionDef"
         },
         {
           "name": "describe",
-          "line": 90,
+          "line": 98,
           "kind": "FunctionDef"
         },
         {
           "name": "io_lower_bound",
-          "line": 97,
+          "line": 105,
           "kind": "FunctionDef"
         }
       ]
@@ -29162,8 +29212,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Agent/streaming_engine.py",
       "platform": "Mac",
       "component": "Agent",
-      "sha256": "90f2a861bbcdc82bfd88f01ff52757809bd30da2b5e10104b1a577a86c478067",
-      "lines": 148,
+      "sha256": "5a4871f8d5b8edc1a90112447b657b5cfde6633560f6f0193f9a25055cd6c505",
+      "lines": 151,
       "overview": "PortalAI-owned policy for its independent native expert-cache implementation.",
       "symbols": [
         {
@@ -29193,7 +29243,7 @@
         },
         {
           "name": "command_options",
-          "line": 139,
+          "line": 142,
           "kind": "FunctionDef"
         }
       ]
@@ -30657,8 +30707,8 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/PortableAI_GUI.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "c4aa6b698242b8c888146be1038153540765b21f7f0f9c5c13216de407021713",
-      "lines": 4369,
+      "sha256": "7fadcd1cb3ab3df42e3b11caba09338ea5704599adc4fa77c2e82c61f826bd41",
+      "lines": 4393,
       "overview": "",
       "symbols": [
         {
@@ -30668,7 +30718,7 @@
         },
         {
           "name": "run_application",
-          "line": 4361,
+          "line": 4385,
           "kind": "FunctionDef"
         }
       ]
@@ -31237,28 +31287,28 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/chat_effort_ui.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "052fed29f4eeb47c35223aa69e0b3149df00ebd706e231cfea0580bd1e59dabd",
-      "lines": 364,
+      "sha256": "51f5c1be801866ea045ab7adc0bd8b73a16dbb13b47cfda4c6a144389feb22db",
+      "lines": 594,
       "overview": "Compact chat effort controls; model switching is delegated to the lifecycle API.",
       "symbols": [
         {
           "name": "requires_vision",
-          "line": 16,
+          "line": 18,
           "kind": "FunctionDef"
         },
         {
           "name": "model_label",
-          "line": 34,
+          "line": 36,
           "kind": "FunctionDef"
         },
         {
           "name": "completion_options",
-          "line": 56,
+          "line": 64,
           "kind": "FunctionDef"
         },
         {
           "name": "ChatEffortControls",
-          "line": 72,
+          "line": 80,
           "kind": "ClassDef"
         }
       ]
@@ -31357,8 +31407,8 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/chat_progress.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "e629768430bfd73cffd9ec83f9bca0bcb78046026e0b078fddeb0ca9c1364009",
-      "lines": 272,
+      "sha256": "f8761a0bbc80d38642a53ef289ab14e68cb358f5560c0be4981b54599c5266cd",
+      "lines": 301,
       "overview": "Honest model progress and bounded inference waits, without replaying actions.",
       "symbols": [
         {
@@ -32468,6 +32518,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Mac/PortalAI/ControlCenter/model_loading_ui.py",
+      "platform": "Mac",
+      "component": "ControlCenter",
+      "sha256": "54d978ce98d13793f31b29399e2c8f6c78674b0a9affb7e5d779d0411c0a0342",
+      "lines": 15,
+      "overview": "One labeled loading selector backed by the same portable policy in both tabs.",
+      "symbols": [
+        {
+          "name": "memory_selector",
+          "line": 6,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/model_settings.py",
       "platform": "Mac",
       "component": "ControlCenter",
@@ -32486,8 +32551,8 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/native_chat.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "fc213eb55fdf0f4a6d0501d4035661e043eda475c82aacf9fad7783ba8507923",
-      "lines": 6932,
+      "sha256": "d05e41337bc073311937d8772e77b744c98bbc7830e2d6a8cb615c70f24e897d",
+      "lines": 6944,
       "overview": "",
       "symbols": [
         {
@@ -32637,7 +32702,7 @@
         },
         {
           "name": "main",
-          "line": 6920,
+          "line": 6932,
           "kind": "FunctionDef"
         }
       ]
@@ -34246,7 +34311,7 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/release_version.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "dd23d4bd0c0cf5c51a0f7dc985524788c433d9c9759170cdb013f921d493b07f",
+      "sha256": "c140ab37d0478449d86aa4db91df3a708ae447c4630014568d59f93fbc6cdf24",
       "lines": 2,
       "overview": "Verified PortalAI distribution version.",
       "symbols": []
@@ -34470,48 +34535,48 @@
       "path": "ApplicationSources/Mac/PortalAI/ControlCenter/settings_page.py",
       "platform": "Mac",
       "component": "ControlCenter",
-      "sha256": "1b8937e980d4260647d18eef55fb187eb9ca63e1997ff1881c493ff7da61fd27",
-      "lines": 475,
+      "sha256": "e39a3a8c171429819e89f5519a26d033f7feca136662d0ff35dbcdff19d700b5",
+      "lines": 480,
       "overview": "Visible themed settings, independent of the GUI's lifecycle buttons.",
       "symbols": [
         {
           "name": "policy_values",
-          "line": 17,
+          "line": 19,
           "kind": "FunctionDef"
         },
         {
           "name": "model_inventory_note",
-          "line": 26,
+          "line": 28,
           "kind": "FunctionDef"
         },
         {
           "name": "save_settings",
-          "line": 31,
+          "line": 33,
           "kind": "FunctionDef"
         },
         {
           "name": "media_fit",
-          "line": 56,
+          "line": 58,
           "kind": "FunctionDef"
         },
         {
           "name": "SettingsPage",
-          "line": 96,
+          "line": 98,
           "kind": "ClassDef"
         },
         {
           "name": "validated_storage",
-          "line": 408,
+          "line": 413,
           "kind": "FunctionDef"
         },
         {
           "name": "save_storage_settings",
-          "line": 421,
+          "line": 426,
           "kind": "FunctionDef"
         },
         {
           "name": "StorageReservesPage",
-          "line": 428,
+          "line": 433,
           "kind": "ClassDef"
         }
       ]
@@ -35505,8 +35570,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Launchers/Start_PortableAI_Native_v15_133.py",
       "platform": "Mac",
       "component": "Launchers",
-      "sha256": "f43034d2f2cf7278e6502067fbfcfdf877947b33d37f3b437a862a0873ebb2ff",
-      "lines": 395,
+      "sha256": "db7baf88827b1494a2eb5ec7a0e33370b1895e9a647d3e5c38974e31e12c86cb",
+      "lines": 396,
       "overview": "",
       "symbols": [
         {
@@ -36307,8 +36372,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_chat_completion_recovery.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "07c00c012553eeb12991feb8af72ad7a6cab6e4c8baf46b6c3c55077e782b448",
-      "lines": 510,
+      "sha256": "921de85310c6049a3cc7cf707b4d5171420067a3684d7aed680ff2a4931435f0",
+      "lines": 530,
       "overview": "Synthetic completion failures retain evidence without replaying tool effects.",
       "symbols": [
         {
@@ -36353,7 +36418,7 @@
         },
         {
           "name": "ToolWaitRecoveryTests",
-          "line": 354,
+          "line": 374,
           "kind": "ClassDef"
         }
       ]
@@ -36407,8 +36472,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_chat_effort_ui.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "f4e0b852205c7c614bbbe0498e219cb27358c3ac49122577b4e1465d7bd4a80c",
-      "lines": 231,
+      "sha256": "8c38fe700f5a0c3764ce0714ff2c499b065ac5f00344f2b74da3039fb0b0e18a",
+      "lines": 229,
       "overview": "",
       "symbols": [
         {
@@ -36427,8 +36492,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_chat_followups.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "57b3e00458595e482fefc0d5f25a3e2185bbdb32457ac1d42d78462f957ebee5",
-      "lines": 113,
+      "sha256": "ce95f5fc3c2f1435c2dd1416d0221daa86953b0b4d3ba6a25a4adb083c518d27",
+      "lines": 137,
       "overview": "Real Tk composer/event pump, isolated store and workers; no inference or account.",
       "symbols": [
         {
@@ -36594,6 +36659,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_chat_model_loading.py",
+      "platform": "Mac",
+      "component": "Maintenance",
+      "sha256": "57e0fdf0e02b081b83a6984765d1a6e583e01e509e7f57ffa739399e8cf5b288",
+      "lines": 203,
+      "overview": "Five model positions and last-action-wins synchronization through real Tk controls.",
+      "symbols": [
+        {
+          "name": "ModelLoadingControls",
+          "line": 23,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_chat_model_switch.py",
       "platform": "Mac",
       "component": "Maintenance",
@@ -36637,8 +36717,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_chat_progress.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "d650882043cb886b6d74a95fbb2168cf4d5c5fde508601e5bb657f27955353a9",
-      "lines": 165,
+      "sha256": "5eabbc4df103108b02d4aecb0a275229d0130423a119c80d72452600e6c3428b",
+      "lines": 201,
       "overview": "Deterministic deadline/progress contracts; no server, Tk or live profile.",
       "symbols": [
         {
@@ -38577,8 +38657,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_native_streaming.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "4f052c99ef55e04a8f33e0735be53dc0ab4d55ad7851b7e60978c8a93a21b282",
-      "lines": 83,
+      "sha256": "3e2317a1e9a4b0103b01f8fba1cc903d14e82e5812bee53524e97e987b4c8125",
+      "lines": 96,
       "overview": "",
       "symbols": [
         {
@@ -39997,8 +40077,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_startup_settings.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "ae4823d6b3a74f62767c4ef7015e7a02bf51336a7ed9eb9a5abc7106278ac5fb",
-      "lines": 195,
+      "sha256": "c5727f29bdf99677a7f5657f544ac3f243fc736e084b4f19c0ef640bb49be879",
+      "lines": 212,
       "overview": "Settings/Startup integration with disposable files and owned lifecycle fixtures.",
       "symbols": [
         {
@@ -40008,7 +40088,7 @@
         },
         {
           "name": "SettingsStartupTkTests",
-          "line": 110,
+          "line": 127,
           "kind": "ClassDef"
         }
       ]
@@ -40067,8 +40147,8 @@
       "path": "ApplicationSources/Mac/PortalAI/Maintenance/Tests/test_streaming_engine.py",
       "platform": "Mac",
       "component": "Maintenance",
-      "sha256": "fc7d1739c9ced10588e30ade6b89b4b1f7edc5615a52949e2bb5f6da7dd519d7",
-      "lines": 91,
+      "sha256": "139dac95d3f8319a00aa16654ca5b087d5b1b46d8862e1c6a2e52e084fe97269",
+      "lines": 110,
       "overview": "",
       "symbols": [
         {
@@ -47319,7 +47399,7 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/chat_model_switch.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "0f0cfb67c3a3d63b38f9f441b7a2bfcad5a285b34fab908d8f07db5634601ccf",
+      "sha256": "28192efc8636442009753cf2d87f7bfe56d5358a059276a20482fe84789498ef",
       "lines": 422,
       "overview": "Apply chat effort between requests with owned, generation-fenced model recovery.",
       "symbols": [
@@ -47439,23 +47519,33 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/chat_selection.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "02925acb2308bac6f1fc708b3b6896cb5780bf1e7f8c9fc774c035ba537b158d",
-      "lines": 52,
+      "sha256": "b1054a436060689bf3b9bf2333bb9d330523bc7f0e1e4cb19add3421a9c11d99",
+      "lines": 74,
       "overview": "Shared size/variant mapping for the chat slider and model Settings.",
       "symbols": [
         {
+          "name": "size_for_model",
+          "line": 15,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "effort_for_size",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
           "name": "tier_for_model",
-          "line": 12,
+          "line": 26,
           "kind": "FunctionDef"
         },
         {
           "name": "selected_variant",
-          "line": 19,
+          "line": 33,
           "kind": "FunctionDef"
         },
         {
           "name": "choice_changes",
-          "line": 23,
+          "line": 37,
           "kind": "FunctionDef"
         }
       ]
@@ -47819,8 +47909,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/effort_policy.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "e35bd7eab11d1190d98fb3ac9acc1819cc889d2de72d191431bb9165e70e5add",
-      "lines": 396,
+      "sha256": "6765f327ad9bfa86f164bf656c640353a63811c10d0e67673b322d36c2310e46",
+      "lines": 407,
       "overview": "Chat effort preferences and admission, without launching or reconfiguring models.",
       "symbols": [
         {
@@ -47880,32 +47970,32 @@
         },
         {
           "name": "require_chat_plan",
-          "line": 273,
+          "line": 284,
           "kind": "FunctionDef"
         },
         {
           "name": "tool_preferences",
-          "line": 291,
+          "line": 302,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_effort",
-          "line": 317,
+          "line": 328,
           "kind": "FunctionDef"
         },
         {
           "name": "apply_tool_environment",
-          "line": 345,
+          "line": 356,
           "kind": "FunctionDef"
         },
         {
           "name": "image_steps",
-          "line": 363,
+          "line": 374,
           "kind": "FunctionDef"
         },
         {
           "name": "sd15_workflow_steps",
-          "line": 387,
+          "line": 398,
           "kind": "FunctionDef"
         }
       ]
@@ -48234,8 +48324,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/linux_lifecycle.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "9be9f078a1d548543ba0f52c917d55c2a2213d81be6339c02a8c6c2a5308a033",
-      "lines": 60,
+      "sha256": "3517e1c8098fe68acde0bbd3913a48851a66de8c3f79162d8605d464121a7d0f",
+      "lines": 61,
       "overview": "Native Linux GUI lifecycle, with owned listeners and durable Stop generation.",
       "symbols": [
         {
@@ -48489,8 +48579,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/macos_lifecycle.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "7e9c02ea486e1c81a2d4b40ee35e0455df0467750e26eb954991ad4acedd54f7",
-      "lines": 30,
+      "sha256": "4c7f538f37342e2d2f20938c8cd7f248d8ac885c0a7dacfd44a5c90984cb7ba2",
+      "lines": 31,
       "overview": "macOS desktop start/stop glue using the native POSIX managed-process layer.",
       "symbols": [
         {
@@ -50333,33 +50423,33 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/native_streaming.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "96340f24b237f5b39bc178861685d6a411429fe977fd637eac21b751ef492b24",
-      "lines": 105,
+      "sha256": "77e877001bdb10025625e4da0a0f42e98c550e1138e1f6e1a7e1ebba8a6b233f",
+      "lines": 113,
       "overview": "Portable native inference planning; no model copies or host dependencies.",
       "symbols": [
         {
           "name": "model_files",
-          "line": 22,
+          "line": 28,
           "kind": "FunctionDef"
         },
         {
           "name": "weight_bytes",
-          "line": 41,
+          "line": 47,
           "kind": "FunctionDef"
         },
         {
           "name": "placement",
-          "line": 45,
+          "line": 51,
           "kind": "FunctionDef"
         },
         {
           "name": "describe",
-          "line": 90,
+          "line": 98,
           "kind": "FunctionDef"
         },
         {
           "name": "io_lower_bound",
-          "line": 97,
+          "line": 105,
           "kind": "FunctionDef"
         }
       ]
@@ -52166,8 +52256,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Agent/streaming_engine.py",
       "platform": "Windows",
       "component": "Agent",
-      "sha256": "90f2a861bbcdc82bfd88f01ff52757809bd30da2b5e10104b1a577a86c478067",
-      "lines": 148,
+      "sha256": "5a4871f8d5b8edc1a90112447b657b5cfde6633560f6f0193f9a25055cd6c505",
+      "lines": 151,
       "overview": "PortalAI-owned policy for its independent native expert-cache implementation.",
       "symbols": [
         {
@@ -52197,7 +52287,7 @@
         },
         {
           "name": "command_options",
-          "line": 139,
+          "line": 142,
           "kind": "FunctionDef"
         }
       ]
@@ -53874,8 +53964,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/PortableAI_GUI.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "212efc6a577e5a76d7205fbe112e4ca1695222366d3db6593ae3b17718d6bef6",
-      "lines": 4389,
+      "sha256": "1f0f49cc6c34bdffbe3c215df8e31bda940f7da87214b9fc2cd4e5de666816ae",
+      "lines": 4413,
       "overview": "",
       "symbols": [
         {
@@ -53885,7 +53975,7 @@
         },
         {
           "name": "run_application",
-          "line": 4381,
+          "line": 4405,
           "kind": "FunctionDef"
         }
       ]
@@ -54506,28 +54596,28 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/chat_effort_ui.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "a1e88e64f9d70651aaea7b5ccde5221fc3bce06a4d4e323cea5da9c3dbcfbd8c",
-      "lines": 431,
+      "sha256": "834d724f759c2f8c7420edc1a6dac78e2fff9c0115fbd3df7a9896a04e793d9f",
+      "lines": 635,
       "overview": "Compact chat effort controls; model switching is delegated to the lifecycle API.",
       "symbols": [
         {
           "name": "requires_vision",
-          "line": 16,
+          "line": 18,
           "kind": "FunctionDef"
         },
         {
           "name": "model_label",
-          "line": 34,
+          "line": 36,
           "kind": "FunctionDef"
         },
         {
           "name": "completion_options",
-          "line": 58,
+          "line": 64,
           "kind": "FunctionDef"
         },
         {
           "name": "ChatEffortControls",
-          "line": 74,
+          "line": 80,
           "kind": "ClassDef"
         }
       ]
@@ -54641,8 +54731,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/chat_progress.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "e629768430bfd73cffd9ec83f9bca0bcb78046026e0b078fddeb0ca9c1364009",
-      "lines": 272,
+      "sha256": "f8761a0bbc80d38642a53ef289ab14e68cb358f5560c0be4981b54599c5266cd",
+      "lines": 301,
       "overview": "Honest model progress and bounded inference waits, without replaying actions.",
       "symbols": [
         {
@@ -56182,6 +56272,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/ControlCenter/model_loading_ui.py",
+      "platform": "Windows",
+      "component": "ControlCenter",
+      "sha256": "54d978ce98d13793f31b29399e2c8f6c78674b0a9affb7e5d779d0411c0a0342",
+      "lines": 15,
+      "overview": "One labeled loading selector backed by the same portable policy in both tabs.",
+      "symbols": [
+        {
+          "name": "memory_selector",
+          "line": 6,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/model_settings.py",
       "platform": "Windows",
       "component": "ControlCenter",
@@ -56200,8 +56305,8 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/native_chat.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "ec2a12030755b40a1f48e1700bd3a26355567830727762ccbef94cb0116a5899",
-      "lines": 7434,
+      "sha256": "1a0da90c6897081da9c75bd6487b68fc317e48dfc36f706d3dbc44a5b37400c4",
+      "lines": 7446,
       "overview": "",
       "symbols": [
         {
@@ -56361,7 +56466,7 @@
         },
         {
           "name": "main",
-          "line": 7422,
+          "line": 7434,
           "kind": "FunctionDef"
         }
       ]
@@ -58015,7 +58120,7 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/release_version.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "04e75e88cfb8b187d32d6c191d511c97f02fc9be59901e1a6b8f0ab4ccdd7b4b",
+      "sha256": "a9030925e0e140a4d6dd0250716ee1ebb8cc6b2640a9dd8b165cdbd666e752f3",
       "lines": 2,
       "overview": "Verified PortalAI distribution version.",
       "symbols": []
@@ -58279,53 +58384,53 @@
       "path": "ApplicationSources/Windows/PortalAI/ControlCenter/settings_page.py",
       "platform": "Windows",
       "component": "ControlCenter",
-      "sha256": "cc0c0d3146c9b59e43a4777c8a90357a3590bff02335889fa328198f87c9a757",
-      "lines": 514,
+      "sha256": "a25330de7abd1826373764e878fe56d5779cdf177d06ebadfc86a2417d6f91c4",
+      "lines": 519,
       "overview": "Visible themed settings, independent of the GUI's lifecycle buttons.",
       "symbols": [
         {
           "name": "policy_values",
-          "line": 17,
+          "line": 19,
           "kind": "FunctionDef"
         },
         {
           "name": "model_inventory_note",
-          "line": 28,
+          "line": 30,
           "kind": "FunctionDef"
         },
         {
           "name": "weight_profile_choices",
-          "line": 33,
+          "line": 35,
           "kind": "FunctionDef"
         },
         {
           "name": "save_settings",
-          "line": 44,
+          "line": 46,
           "kind": "FunctionDef"
         },
         {
           "name": "media_fit",
-          "line": 75,
+          "line": 77,
           "kind": "FunctionDef"
         },
         {
           "name": "SettingsPage",
-          "line": 120,
+          "line": 122,
           "kind": "ClassDef"
         },
         {
           "name": "validated_storage",
-          "line": 446,
+          "line": 451,
           "kind": "FunctionDef"
         },
         {
           "name": "save_storage_settings",
-          "line": 460,
+          "line": 465,
           "kind": "FunctionDef"
         },
         {
           "name": "StorageReservesPage",
-          "line": 467,
+          "line": 472,
           "kind": "ClassDef"
         }
       ]
@@ -59962,8 +60067,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Launchers/Start_PortableAI_Native_v15_133.py",
       "platform": "Windows",
       "component": "Launchers",
-      "sha256": "f43034d2f2cf7278e6502067fbfcfdf877947b33d37f3b437a862a0873ebb2ff",
-      "lines": 395,
+      "sha256": "db7baf88827b1494a2eb5ec7a0e33370b1895e9a647d3e5c38974e31e12c86cb",
+      "lines": 396,
       "overview": "",
       "symbols": [
         {
@@ -60978,8 +61083,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_completion_recovery.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "07c00c012553eeb12991feb8af72ad7a6cab6e4c8baf46b6c3c55077e782b448",
-      "lines": 510,
+      "sha256": "921de85310c6049a3cc7cf707b4d5171420067a3684d7aed680ff2a4931435f0",
+      "lines": 530,
       "overview": "Synthetic completion failures retain evidence without replaying tool effects.",
       "symbols": [
         {
@@ -61024,7 +61129,7 @@
         },
         {
           "name": "ToolWaitRecoveryTests",
-          "line": 354,
+          "line": 374,
           "kind": "ClassDef"
         }
       ]
@@ -61098,8 +61203,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_followups.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "57b3e00458595e482fefc0d5f25a3e2185bbdb32457ac1d42d78462f957ebee5",
-      "lines": 113,
+      "sha256": "ce95f5fc3c2f1435c2dd1416d0221daa86953b0b4d3ba6a25a4adb083c518d27",
+      "lines": 137,
       "overview": "Real Tk composer/event pump, isolated store and workers; no inference or account.",
       "symbols": [
         {
@@ -61325,6 +61430,21 @@
       ]
     },
     {
+      "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_model_loading.py",
+      "platform": "Windows",
+      "component": "Maintenance",
+      "sha256": "57e0fdf0e02b081b83a6984765d1a6e583e01e509e7f57ffa739399e8cf5b288",
+      "lines": 203,
+      "overview": "Five model positions and last-action-wins synchronization through real Tk controls.",
+      "symbols": [
+        {
+          "name": "ModelLoadingControls",
+          "line": 23,
+          "kind": "ClassDef"
+        }
+      ]
+    },
+    {
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_model_switch.py",
       "platform": "Windows",
       "component": "Maintenance",
@@ -61368,8 +61488,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_chat_progress.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "d650882043cb886b6d74a95fbb2168cf4d5c5fde508601e5bb657f27955353a9",
-      "lines": 165,
+      "sha256": "5eabbc4df103108b02d4aecb0a275229d0130423a119c80d72452600e6c3428b",
+      "lines": 201,
       "overview": "Deterministic deadline/progress contracts; no server, Tk or live profile.",
       "symbols": [
         {
@@ -63603,8 +63723,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_native_streaming.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "4f052c99ef55e04a8f33e0735be53dc0ab4d55ad7851b7e60978c8a93a21b282",
-      "lines": 83,
+      "sha256": "3e2317a1e9a4b0103b01f8fba1cc903d14e82e5812bee53524e97e987b4c8125",
+      "lines": 96,
       "overview": "",
       "symbols": [
         {
@@ -65373,8 +65493,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_startup_settings.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "3e378e8b63f7ffdc221dbee9e0eb8b3e963cfe1bd1ea0c74e78f208cf995441a",
-      "lines": 201,
+      "sha256": "cb4058a106fea9a0b57ea75b1f453a6caca3eb7db2cb8eebf3d8794912b8d9ca",
+      "lines": 210,
       "overview": "Settings/Startup integration with disposable files and owned lifecycle fixtures.",
       "symbols": [
         {
@@ -65384,7 +65504,7 @@
         },
         {
           "name": "SettingsStartupTkTests",
-          "line": 116,
+          "line": 125,
           "kind": "ClassDef"
         }
       ]
@@ -65443,8 +65563,8 @@
       "path": "ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_engine.py",
       "platform": "Windows",
       "component": "Maintenance",
-      "sha256": "fc7d1739c9ced10588e30ade6b89b4b1f7edc5615a52949e2bb5f6da7dd519d7",
-      "lines": 91,
+      "sha256": "139dac95d3f8319a00aa16654ca5b087d5b1b46d8862e1c6a2e52e084fe97269",
+      "lines": 110,
       "overview": "",
       "symbols": [
         {

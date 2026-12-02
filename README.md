@@ -18,22 +18,22 @@ Academic uses standard-only chat, vision and media. Full-only model assets and P
 
 ## Download and install
 
-Academic retains the standard GLM 5.3 Flash IQ2 model; Full uses the Lucid abliterated Q2_K_XL model. GLM is an optional experimental download with hardware-aware streaming and synchronized Chat/Settings controls. Storage-backed generation can be extremely slow. [r89 variants and validation limits](Documentation/RELEASE-r89.md).
+Chat now exposes five model sizes and loading modes in a separate responsive control area. Chat and main Settings stay synchronized; slow choices require session acknowledgement, and native streaming reports prompt-processing progress. GLM remains experimental and can be extremely slow. [r91 controls and validation limits](Documentation/RELEASE-r91.md).
 
 **Choose one complete bundle.** Models download separately during setup; utilities are optional. On supported Windows NVIDIA hardware, choose Auto, Lightning, Full or Existing image editing and Auto, Guided or Direct planning in Settings. Qwen weights are optional and require publisher terms review.
 
 <table>
 <tr>
-<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle10/PortalAI-Academic-Windows-Bundle-2026.12.01-bundle10.zip"><img src="Documentation/assets/download-windows.svg" width="288" height="76" alt="Download Windows bundle" /></a><br/><strong>Windows x64 · r89</strong><br/><sub>Optional Projection and Home Assistant setup included.</sub></td>
-<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle10/PortalAI-Academic-Mac-Bundle-2026.12.01-bundle10.zip"><img src="Documentation/assets/download-mac.svg" width="288" height="76" alt="Download Mac bundle" /></a><br/><strong>Mac · experimental r89</strong><br/><sub>Apple silicon / Intel. Optional Projection requires macOS 14+.</sub></td>
+<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle12/PortalAI-Academic-Windows-Bundle-2026.12.01-bundle12.zip"><img src="Documentation/assets/download-windows.svg" width="288" height="76" alt="Download Windows bundle" /></a><br/><strong>Windows x64 · r91</strong><br/><sub>Optional Projection and Home Assistant setup included.</sub></td>
+<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle12/PortalAI-Academic-Mac-Bundle-2026.12.01-bundle12.zip"><img src="Documentation/assets/download-mac.svg" width="288" height="76" alt="Download Mac bundle" /></a><br/><strong>Mac · experimental r91</strong><br/><sub>Apple silicon / Intel. Optional Projection requires macOS 14+.</sub></td>
 </tr>
 <tr>
-<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle10/PortalAI-Academic-Linux-Bundle-2026.12.01-bundle10.zip"><img src="Documentation/assets/download-linux.svg" width="288" height="76" alt="Download Linux bundle" /></a><br/><strong>Linux x86-64 · experimental r89</strong><br/><sub>Optional Projection and Home Assistant setup included.</sub></td>
-<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle10/PortalAI-Academic-Universal-Bundle-2026.12.01-bundle10.zip"><img src="Documentation/assets/download-universal.svg" width="288" height="76" alt="Download all three operating systems bundle" /></a><br/><strong>All three OSes · Windows r89 + Mac/Linux r89</strong><br/><sub>All native installers and their optional utilities in one download.</sub></td>
+<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle12/PortalAI-Academic-Linux-Bundle-2026.12.01-bundle12.zip"><img src="Documentation/assets/download-linux.svg" width="288" height="76" alt="Download Linux bundle" /></a><br/><strong>Linux x86-64 · experimental r91</strong><br/><sub>Optional Projection and Home Assistant setup included.</sub></td>
+<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle12/PortalAI-Academic-Universal-Bundle-2026.12.01-bundle12.zip"><img src="Documentation/assets/download-universal.svg" width="288" height="76" alt="Download all three operating systems bundle" /></a><br/><strong>All three OSes · Windows r91 + Mac/Linux r91</strong><br/><sub>All native installers and their optional utilities in one download.</sub></td>
 </tr>
 </table>
 
-[Checksums](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle10/SHA256SUMS.txt) · [Requirements](Documentation/INSTALLATION.md) · [Bundle contents](Documentation/CURRENT-DOWNLOADS.md)
+[Checksums](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle12/SHA256SUMS.txt) · [Requirements](Documentation/INSTALLATION.md) · [Bundle contents](Documentation/CURRENT-DOWNLOADS.md)
 
 1. **Extract the complete ZIP** into a new folder on a suitable drive.
 2. **Open Start Setup:** `.cmd` on Windows, `.command` on Mac, or `bash prepare-setup.sh` on Linux.
@@ -41,7 +41,7 @@ Academic retains the standard GLM 5.3 Flash IQ2 model; Full uses the Lucid ablit
 
 **Already installed?** Exit PortalAI normally and choose **Update existing** on Windows. [Upgrade guide](Documentation/INSTALLATION.md#updating-an-existing-installation).
 
-**Platform status:** Windows x64 r89 is the primary supported version. Native Mac/Linux r89 remain experimental, with limited feature parity. Universal contains a separate installer for each OS. Windows installers are unsigned. [Compatibility and drive formats](Documentation/INSTALLATION.md).
+**Platform status:** Windows x64 r91 is the primary supported version. Native Mac/Linux r91 remain experimental, with limited feature parity. Universal contains a separate installer for each OS. Windows installers are unsigned. [Compatibility and drive formats](Documentation/INSTALLATION.md).
 
 ## A look inside
 
@@ -63,6 +63,6 @@ Supported local workflows can run offline after installation; web tools and remo
 
 Use built-in **Help**, or right-click a control for its help topic. [Documentation](Documentation/README.md) · [Troubleshooting](Documentation/INSTALLATION.md) · [Report an issue](https://github.com/Zhandragon/PortalAI-Academic/issues).
 
-[Release notes and history](Documentation/RELEASE-HISTORY.md) · [Measured r89 validation](Documentation/VALIDATION-r89.json) · [Application source](Documentation/SOURCE-MAP.md) · [Installer source](InstallerSources/) · [License](LICENSE).
+[Release notes and history](Documentation/RELEASE-HISTORY.md) · [Measured r91 validation](Documentation/VALIDATION-r91.json) · [Application source](Documentation/SOURCE-MAP.md) · [Installer source](InstallerSources/) · [License](LICENSE).
 
 <p align="center"><a href="https://github.com/sponsors/Zhandragon"><img src="Documentation/assets/sponsor-button.svg" width="252" height="48" alt="Sponsor on GitHub" /></a><br/><sub><a href="Documentation/DONATIONS.md">Support PortalAI development</a></sub></p>

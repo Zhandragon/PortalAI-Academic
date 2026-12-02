@@ -295,9 +295,9 @@ def launch_baseline(root: Path) -> dict:
     raise RuntimeError(("Qwen opened port 8080 but did not become API-ready within 5 minutes.\n\n").replace('port 8080', 'port '+str(_instance_port('qwen'))) + tail(qlog, 120))
 
 
-def recover_or_adopt(root: Path, requested_at=None) -> dict:
+def recover_or_adopt(root: Path, requested_at=None, unlock_slow=False) -> dict:
     from chat_model_switch import prepare_startup
-    result = prepare_startup(root, requested_at=requested_at, on_status=lambda message: log(root, message))
+    result = prepare_startup(root, requested_at=requested_at, unlock_slow=unlock_slow, on_status=lambda message: log(root, message))
     model = result['model']
     return {'ready': True, 'already_running': not result['changed'], 'port': PORT,
             'profile': model['id'], 'model': model,
@@ -355,6 +355,7 @@ def main() -> int:
     ap.add_argument("--root", required=True)
     ap.add_argument("--preflight", action="store_true")
     ap.add_argument("--requested-at", type=float)
+    ap.add_argument("--allow-slow", action="store_true", help="Acknowledge slow models for this invocation; memory admission still applies")
     ns = ap.parse_args()
     root = Path(str(ns.root).strip().strip('"').rstrip('"')).resolve()
     rtd = runtime_dir(root)
@@ -370,7 +371,7 @@ def main() -> int:
     write_state(root, state)
     log(root, f"Native Startup v{VERSION} requested helper={Path(__file__).resolve()}")
     try:
-        state["qwen"] = recover_or_adopt(root, requested_at=requested_at)
+        state["qwen"] = recover_or_adopt(root, requested_at=requested_at, unlock_slow=ns.allow_slow)
         from chat_model_switch import _guard
         _guard(root, requested_at)
         state["stage"] = "starting-preview"; write_state(root, state)

@@ -1,0 +1,477 @@
+{
+  "version": "2026.12.01-Desktop-r91",
+  "host": {
+    "cpu": "Intel i9-12900KF",
+    "ram_gib": 32,
+    "gpu": "NVIDIA RTX 3090",
+    "vram_gib": 24,
+    "os": "Windows x64"
+  },
+  "edition_variants_unchanged_since_r89": true,
+  "model_selection_evidence": "GLM-VARIANT-SELECTION-r89.json",
+  "quality_benchmark_performed": false,
+  "focused_application_tests": [
+    {
+      "repo": "PortalAI",
+      "platform_source": "Windows",
+      "host": "Windows",
+      "passed": true,
+      "log": "r90-fixed-PortalAI-Windows.log",
+      "tests": 131
+    },
+    {
+      "repo": "PortalAI",
+      "platform_source": "Linux",
+      "host": "Windows",
+      "passed": true,
+      "log": "r90-fixed-PortalAI-Linux.log",
+      "tests": 129
+    },
+    {
+      "repo": "PortalAI",
+      "platform_source": "Mac",
+      "host": "Windows",
+      "passed": true,
+      "log": "r90-fixed-PortalAI-Mac.log",
+      "tests": 129
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform_source": "Windows",
+      "host": "Windows",
+      "passed": true,
+      "log": "r90-fixed-PortalAI-Academic-Windows.log",
+      "tests": 131
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform_source": "Linux",
+      "host": "Windows",
+      "passed": true,
+      "log": "r90-fixed-PortalAI-Academic-Linux.log",
+      "tests": 129
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform_source": "Mac",
+      "host": "Windows",
+      "passed": true,
+      "log": "r90-fixed-PortalAI-Academic-Mac.log",
+      "tests": 129
+    }
+  ],
+  "headless_stop_maintenance_handoff_tests": [
+    {
+      "repo": "PortalAI",
+      "platform": "Windows",
+      "modules": [
+        "test_chat_handoff",
+        "test_gui_maintenance",
+        "test_gui_stop_contract"
+      ],
+      "tests": 51,
+      "passed": true,
+      "log": "r91-headless-contracts-PortalAI-Windows.log"
+    },
+    {
+      "repo": "PortalAI",
+      "platform": "Linux",
+      "modules": [
+        "test_chat_handoff",
+        "test_gui_maintenance",
+        "test_gui_stop_contract"
+      ],
+      "tests": 45,
+      "passed": true,
+      "log": "r91-headless-contracts-PortalAI-Linux.log"
+    },
+    {
+      "repo": "PortalAI",
+      "platform": "Mac",
+      "modules": [
+        "test_chat_handoff",
+        "test_gui_maintenance",
+        "test_gui_stop_contract"
+      ],
+      "tests": 45,
+      "passed": true,
+      "log": "r91-headless-contracts-PortalAI-Mac.log"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Windows",
+      "modules": [
+        "test_chat_handoff",
+        "test_gui_maintenance",
+        "test_gui_stop_contract"
+      ],
+      "tests": 51,
+      "passed": true,
+      "log": "r91-headless-contracts-PortalAI-Academic-Windows.log"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Linux",
+      "modules": [
+        "test_chat_handoff",
+        "test_gui_maintenance",
+        "test_gui_stop_contract"
+      ],
+      "tests": 45,
+      "passed": true,
+      "log": "r91-headless-contracts-PortalAI-Academic-Linux.log"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Mac",
+      "modules": [
+        "test_chat_handoff",
+        "test_gui_maintenance",
+        "test_gui_stop_contract"
+      ],
+      "tests": 45,
+      "passed": true,
+      "log": "r91-headless-contracts-PortalAI-Academic-Mac.log"
+    }
+  ],
+  "live_gpu_handoff_smokes_rerun": false,
+  "live_gpu_handoff_smokes_note": "Not rerun in this release validation session. Existing native loading evidence and headless contracts are separate checks, not a replacement for physical acceptance.",
+  "layout": {
+    "default_composer_width": 866,
+    "narrow_composer_width": 440,
+    "real_tk_geometry_checks": true,
+    "visual_fixture_inspected": true,
+    "compact_control_rows": 2
+  },
+  "baseline_failures": {
+    "unrelated_media_settings_yview": "Same on published r89",
+    "unrelated_tool_wait_fixture_assertions": 5,
+    "baseline_comparison": "Published r89 native_chat reproduces the same five failures"
+  },
+  "installer_regression": [
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_bundle_archive_layout",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_download_bundles",
+      "tests": 17,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_install_destination",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_complete_models",
+      "tests": 13,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_bundled_companions",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_suite_installer",
+      "tests": 26,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_storage_preflight",
+      "tests": 18,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_model_choices",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_custom_models",
+      "tests": 4,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_archive_allowlist",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_installer_progress",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_glm_variant_catalog",
+      "tests": 1,
+      "passed": true
+    }
+  ],
+  "current_installer_copy_tests_passed": true,
+  "independent_native_engine": {
+    "unchanged_since_r88": true,
+    "prior_validation": "VALIDATION-r88.json",
+    "polystrata_dependency": false
+  },
+  "native_loading_acceptance": {
+    "passed": true,
+    "scope": "Eight-token CUDA Qwen MoE checks with identical deterministic output; not a quality or general speed benchmark",
+    "rows": [
+      {
+        "mode": "resident",
+        "route": "gpu",
+        "passed": true,
+        "tokens": 8,
+        "content": ",\n\nI am trying to use the",
+        "cache_mib": 0,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1,
+          "prompt_ms": 204.862,
+          "prompt_per_token_ms": 204.862,
+          "prompt_per_second": 4.881334752174634,
+          "predicted_n": 8,
+          "predicted_ms": 164.013,
+          "predicted_per_token_ms": 23.43042857142857,
+          "predicted_per_second": 42.67954369470712
+        },
+        "ready_seconds": 63.34399999999732,
+        "report": "E:\\PortalAI Windows\\Documentation\\Qwen_resident_E_r90.json"
+      },
+      {
+        "mode": "stream",
+        "route": "expert-cache",
+        "passed": true,
+        "tokens": 8,
+        "content": ",\n\nI am trying to use the",
+        "cache_mib": 6751,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1,
+          "prompt_ms": 578.767,
+          "prompt_per_token_ms": 578.767,
+          "prompt_per_second": 1.727811018941992,
+          "predicted_n": 8,
+          "predicted_ms": 3963.948,
+          "predicted_per_token_ms": 566.2782857142857,
+          "predicted_per_second": 1.7659162027352528
+        },
+        "ready_seconds": 10.75,
+        "report": "E:\\PortalAI Windows\\Documentation\\Qwen_stream_E_r90.json"
+      }
+    ]
+  },
+  "glm_streaming_performance": {
+    "scope": "Three bounded synthetic 15-input-token / four-output-token tests on D, RTX 3090 24 GiB, 32 GiB system RAM; not full native-chat acceptance or a quality benchmark",
+    "rows": [
+      {
+        "cache_mib": 5055,
+        "ubatch": 1,
+        "ready_seconds": 28.85899999999674,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 15,
+          "prompt_ms": 92737.983,
+          "prompt_per_token_ms": 6182.5322,
+          "prompt_per_second": 0.16174602374088728,
+          "predicted_n": 4,
+          "predicted_ms": 14117.626,
+          "predicted_per_token_ms": 4705.875333333333,
+          "predicted_per_second": 0.2125003169796395
+        },
+        "passed": true,
+        "owned_process_stopped": true,
+        "minimum_free_vram_mib": 10752,
+        "native_prefill_progress_events": 5
+      },
+      {
+        "cache_mib": 12288,
+        "ubatch": 1,
+        "ready_seconds": 39.515999999995984,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 15,
+          "prompt_ms": 88219.96,
+          "prompt_per_token_ms": 5881.330666666667,
+          "prompt_per_second": 0.17002954886853267,
+          "predicted_n": 4,
+          "predicted_ms": 12988.678,
+          "predicted_per_token_ms": 4329.559333333334,
+          "predicted_per_second": 0.23097038821040908
+        },
+        "passed": true,
+        "owned_process_stopped": true,
+        "minimum_free_vram_mib": 3503,
+        "native_prefill_progress_events": 5
+      },
+      {
+        "cache_mib": 12288,
+        "ubatch": 4,
+        "ready_seconds": 48.48399999999674,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 15,
+          "prompt_ms": 95981.638,
+          "prompt_per_token_ms": 6398.775866666667,
+          "prompt_per_second": 0.156279891785135,
+          "predicted_n": 4,
+          "predicted_ms": 12946.772,
+          "predicted_per_token_ms": 4315.590666666667,
+          "predicted_per_second": 0.2317179911718535
+        },
+        "passed": true,
+        "owned_process_stopped": true,
+        "minimum_free_vram_mib": 3458,
+        "native_prefill_progress_events": 0
+      }
+    ],
+    "host_file_cache_controlled": false,
+    "repeated_trials": false,
+    "saved_settings_changed": false,
+    "default_cache_policy_changed": false,
+    "finding": "A 12 GiB cache fits, but observed prompt/output speed remains below 0.24 tokens/s. Larger cache alone does not make this model practical for interactive PortalAI agent prompts on this host. Small differences between single runs are not a causal benchmark.",
+    "native_prefill_progress_verified": true
+  },
+  "installer_builds": [
+    {
+      "version": "2026.12.01-Desktop-r91",
+      "edition": "Academic",
+      "trial": false,
+      "sha256": "9b451e8cfc0e09f4a2e0406097b105f6fa4558f450faa601997a863ee33efee8",
+      "payload_files": 14748,
+      "existing_component_pins_unchanged": true,
+      "optional_streaming_added": true,
+      "bundled_new_model_bytes": 0,
+      "native_installer_unchanged": true,
+      "archive_and_payload_verified": true,
+      "minimum_and_full_install_plans_passed": true,
+      "recipient_install_tested": false
+    },
+    {
+      "version": "2026.12.01-Desktop-r91",
+      "edition": "Academic",
+      "platform": "Linux",
+      "sha256": "379a315c6ea696116e1c7529268e9fbf2ca09f50741f93f451a331fdc3418553",
+      "bytes": 532322898,
+      "previous_sha256": "fcfc9f3a3deaf1f89d5f71ff4387b1984d3872782f7c71f3858c86abb45795a4",
+      "payload_members": 4671,
+      "dependency_pins_unchanged": true,
+      "unmodified_payload_members_verified": true,
+      "native_recipient_execution": false
+    },
+    {
+      "version": "2026.12.01-Desktop-r91",
+      "edition": "Academic",
+      "platform": "Mac",
+      "sha256": "a1eb5b3e32de1de56103a0d8196465fc30cbf413e71183971ea4bc92fad845dc",
+      "bytes": 589080502,
+      "previous_sha256": "1ab145d3c038a5b411a731a421978fbe7fd7e755af9b14cc5c1245a6322f4065",
+      "payload_members": 2324,
+      "dependency_pins_unchanged": true,
+      "unmodified_payload_members_verified": true,
+      "native_recipient_execution": false
+    }
+  ],
+  "storefront_reconstruction": [
+    {
+      "kind": "full",
+      "platform": "Linux",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r91",
+      "packaging_revision": "2026.12.01-PayHip-online21",
+      "verified_payload_members": 4681,
+      "full_baseline_sha256": "a9ffac54338553f90fb6d657a6c981f1708f64ff7ad3fc9691ec631e64da1ee1",
+      "shared_runtime_sha256": "379a315c6ea696116e1c7529268e9fbf2ca09f50741f93f451a331fdc3418553",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "full",
+      "platform": "Mac",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r91",
+      "packaging_revision": "2026.12.01-PayHip-online21",
+      "verified_payload_members": 2334,
+      "full_baseline_sha256": "5c977a4a0107b831744215bcc1607daa79ed99052053a305afcb915c1444ebd0",
+      "shared_runtime_sha256": "a1eb5b3e32de1de56103a0d8196465fc30cbf413e71183971ea4bc92fad845dc",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "full",
+      "platform": "Windows",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r91",
+      "packaging_revision": "2026.12.01-PayHip-online21",
+      "verified_payload_members": 14761,
+      "full_baseline_sha256": "bafb6a8e0bfed491e3e38946159966754371642e25f14bdece0564cda3de3ca0",
+      "shared_runtime_sha256": "9b451e8cfc0e09f4a2e0406097b105f6fa4558f450faa601997a863ee33efee8",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "trial",
+      "platform": "Linux",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r91",
+      "packaging_revision": "2026.12.01-Trial-online18",
+      "verified_payload_members": 4684,
+      "full_baseline_sha256": "a9ffac54338553f90fb6d657a6c981f1708f64ff7ad3fc9691ec631e64da1ee1",
+      "shared_runtime_sha256": "379a315c6ea696116e1c7529268e9fbf2ca09f50741f93f451a331fdc3418553",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    },
+    {
+      "kind": "trial",
+      "platform": "Mac",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r91",
+      "packaging_revision": "2026.12.01-Trial-online18",
+      "verified_payload_members": 2337,
+      "full_baseline_sha256": "5c977a4a0107b831744215bcc1607daa79ed99052053a305afcb915c1444ebd0",
+      "shared_runtime_sha256": "a1eb5b3e32de1de56103a0d8196465fc30cbf413e71183971ea4bc92fad845dc",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    },
+    {
+      "kind": "trial",
+      "platform": "Windows",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r91",
+      "packaging_revision": "2026.12.01-Trial-online18",
+      "verified_payload_members": 14764,
+      "full_baseline_sha256": "bafb6a8e0bfed491e3e38946159966754371642e25f14bdece0564cda3de3ca0",
+      "shared_runtime_sha256": "9b451e8cfc0e09f4a2e0406097b105f6fa4558f450faa601997a863ee33efee8",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    }
+  ],
+  "physical_radeon_linux_gpu_metal_acceptance": false
+}

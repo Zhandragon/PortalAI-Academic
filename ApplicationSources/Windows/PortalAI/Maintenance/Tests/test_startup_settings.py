@@ -113,6 +113,15 @@ class StartupModelTests(unittest.TestCase):
             self.assertTrue(result['ok']); self.assertIn('qwen4-abliterated-q4', result['detail'])
 
 
+    def test_startup_carries_explicit_session_acknowledgement_to_same_memory_gate(self):
+        with patch.object(switch,'prepare_chat',return_value={}) as prepare, \
+             patch.object(runtime_policy,'load_effective_policy',return_value={'selection':'glm'}):
+            switch.prepare_startup(ROOT,unlock_slow=True)
+        self.assertTrue(prepare.call_args.kwargs['unlock_slow'])
+        self.assertEqual(prepare.call_args.kwargs['_policy']['selection'],'glm')
+
+
+
 class SettingsStartupTkTests(unittest.TestCase):
     def setUp(self):
         try:self.app = tk.Tk()

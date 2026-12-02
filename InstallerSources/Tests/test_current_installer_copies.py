@@ -41,7 +41,7 @@ class CurrentCopies(unittest.TestCase):
     def test_secondary_windows_application_uses_r89_and_cannot_be_saved_as_an_old_copy(self):
         rows=suite.choices(self.catalog(),'Full','Windows','Full')
         app=next(r for r in rows if r['id']=='app:Academic')
-        self.assertEqual(app['asset']['tag'],'v2026.12.01-Desktop-r89')
+        self.assertEqual(app['asset']['tag'],'v2026.12.01-Desktop-r91')
         self.assertTrue(app['asset']['application_only'])
         self.assertNotIn('copy:'+app['asset']['id'],[r['id'] for r in rows])
     def test_resolved_universal_copy_is_verified_and_saved_at_selected_root(self):

@@ -70,12 +70,13 @@ def metadata(path):
     return _metadata[key]
 
 def placement(root,model,weights,overhead,hardware,backend,mode):
-    normal=native_placement(weights,int(model['layers']),overhead,0,hardware,backend,mode=mode)
+    forced = mode == 'stream'
+    normal=native_placement(weights,int(model['layers']),overhead,0,hardware,backend,mode='auto' if forced else mode)
     # Ordinary full residency remains the fastest route when it fits. New
     # catalog models use the pinned engine for their architecture support.
     try:exe,record=runtime(root,hardware,backend)
     except (RuntimeError,OSError) as exc:
-        if model.get('requires_streaming_runtime'):
+        if model.get('requires_streaming_runtime') or forced:
             return {'allowed':False,'reason':str(exc)+'. This experimental model requires its matching validated runtime.'}
         normal.update(engine_note=str(exc)+'. Native RAM-backed inference remains available when it fits.')
         return normal
@@ -87,18 +88,19 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
         device=re.sub(r'^(?:Metal|MTL)',record['metal_device_prefix'],device)
     normal.update(streaming_executable=str(exe),streaming_cache_mib=0,streaming_device=device)
     def unavailable(reason):
-        if normal['allowed']:
+        if normal['allowed'] and not forced:
             normal['engine_note']=reason+' Using the admitted native GPU/RAM route.'
             return normal
         return {'allowed':False,'reason':reason}
     # A fitting unified-memory route does not benefit from another copy of
     # expert weights in a GPU bank carved from the same physical RAM.
-    if normal['allowed'] and (normal['gpu_layers']==int(model['layers'])+1 or
+    if not forced and normal['allowed'] and (normal['gpu_layers']==int(model['layers'])+1 or
                               bool(backend.get('gpu',{}).get('shared_memory') if backend.get('gpu') else False)):
         return normal
     if mode=='resident':return normal
     gpu=backend.get('gpu')
-    if not gpu or backend['backend']=='cpu':return normal
+    if not gpu or backend['backend']=='cpu':
+        return unavailable('Stream experts requires a supported GPU. CPU-only inference must fit the model in RAM.') if forced else normal
     try:details=metadata(Path(root)/model['path'])
     except (OSError,ValueError,RuntimeError) as exc:
         return {'allowed':False,'reason':'Cannot inspect the complete model for expert streaming: '+str(exc)}
@@ -111,6 +113,7 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     ram_budget=max(0,int(hardware['ram_available_bytes'])-4*GIB)
     shared=bool(gpu.get('shared_memory'))
     cache=min(experts,max(0,gpu_budget-dense-overhead-staging))
+    if forced:cache=min(cache,experts//2)
     if shared:cache=min(cache,max(0,ram_budget-dense-overhead-staging))
     prefix=details['architecture']
     count=int(details['metadata'].get(prefix+'.expert_count',0))
@@ -127,7 +130,7 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     spill=max(0,experts-cache-max(0,ram_budget-ram_base))
     warning=('Selected experts are transferred into a bounded GPU cache. ' +
              (f'About {spill/GIB:.1f} GiB is beyond the admitted GPU/RAM capacity; cold reads from this drive can make each output token take seconds or longer. ' if spill else '')+
-             'Speed depends on cache hits and host/drive bandwidth. This is an experimental manual choice; output and reasoning both consume time.')
+             'Speed depends on cache hits and host/drive bandwidth. Prompt processing also reads model data: even a short question includes system instructions and may take many minutes or exceed the response time budget. This is an experimental manual choice; output and reasoning both consume time.')
     return {'allowed':True,'gpu_layers':int(model['layers'])+1,'streaming_executable':str(exe),
         'streaming_device':device,
         'streaming_microbatch':1 if spill else 32,
@@ -144,5 +147,5 @@ def command_options(command,model):
     command+=['--fit','off','--load-mode','mmap','--no-warmup']
     if model.get('streaming_cache_mib'):
         command+=['--cpu-moe','--moe-cache-mib',str(model['streaming_cache_mib']),
-                  '--moe-cache-cpu-share','0','-b','128','-ub',str(model.get('streaming_microbatch',32)),'-fa','on']
+                  '--moe-cache-cpu-share','0','-b','4' if model.get('disk_streaming') else '128','-ub',str(model.get('streaming_microbatch',32)),'-fa','on']
     return command

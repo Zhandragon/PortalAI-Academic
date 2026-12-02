@@ -1,0 +1,71 @@
+{
+  "scope": "Three bounded synthetic 15-input-token / four-output-token tests on D, RTX 3090 24 GiB, 32 GiB system RAM; not full native-chat acceptance or a quality benchmark",
+  "rows": [
+    {
+      "cache_mib": 5055,
+      "ubatch": 1,
+      "ready_seconds": 28.85899999999674,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15,
+        "prompt_ms": 92737.983,
+        "prompt_per_token_ms": 6182.5322,
+        "prompt_per_second": 0.16174602374088728,
+        "predicted_n": 4,
+        "predicted_ms": 14117.626,
+        "predicted_per_token_ms": 4705.875333333333,
+        "predicted_per_second": 0.2125003169796395
+      },
+      "passed": true,
+      "owned_process_stopped": true,
+      "minimum_free_vram_mib": 10752,
+      "native_prefill_progress_events": 5
+    },
+    {
+      "cache_mib": 12288,
+      "ubatch": 1,
+      "ready_seconds": 39.515999999995984,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15,
+        "prompt_ms": 88219.96,
+        "prompt_per_token_ms": 5881.330666666667,
+        "prompt_per_second": 0.17002954886853267,
+        "predicted_n": 4,
+        "predicted_ms": 12988.678,
+        "predicted_per_token_ms": 4329.559333333334,
+        "predicted_per_second": 0.23097038821040908
+      },
+      "passed": true,
+      "owned_process_stopped": true,
+      "minimum_free_vram_mib": 3503,
+      "native_prefill_progress_events": 5
+    },
+    {
+      "cache_mib": 12288,
+      "ubatch": 4,
+      "ready_seconds": 48.48399999999674,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15,
+        "prompt_ms": 95981.638,
+        "prompt_per_token_ms": 6398.775866666667,
+        "prompt_per_second": 0.156279891785135,
+        "predicted_n": 4,
+        "predicted_ms": 12946.772,
+        "predicted_per_token_ms": 4315.590666666667,
+        "predicted_per_second": 0.2317179911718535
+      },
+      "passed": true,
+      "owned_process_stopped": true,
+      "minimum_free_vram_mib": 3458,
+      "native_prefill_progress_events": 0
+    }
+  ],
+  "host_file_cache_controlled": false,
+  "repeated_trials": false,
+  "saved_settings_changed": false,
+  "default_cache_policy_changed": false,
+  "finding": "A 12 GiB cache fits, but observed prompt/output speed remains below 0.24 tokens/s. Larger cache alone does not make this model practical for interactive PortalAI agent prompts on this host. Small differences between single runs are not a causal benchmark.",
+  "native_prefill_progress_verified": true
+}

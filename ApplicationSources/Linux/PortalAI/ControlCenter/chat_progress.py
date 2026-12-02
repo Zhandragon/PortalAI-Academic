@@ -149,7 +149,8 @@ def _label(value):
 class ResponseWatch:
     """One joined monitor for a single HTTP inference, with injectable time.
 
-    ``touch`` means a useful content/reasoning/tool-argument delta, not a socket
+    ``touch`` means a useful content/reasoning/tool-argument delta or validated
+    increasing prompt processing from ``prompt_progress``, not a socket
     keepalive.  Its optional total_timeout updates the deadline measured from
     the ORIGINAL start; it never resets the response's elapsed time.
 
@@ -183,6 +184,8 @@ class ResponseWatch:
         self._stop = threading.Event()
         self._active = True
         self._thread = None
+        self._prompt_processed = 0
+        self._prompt_total = None
 
     def __enter__(self):
         with self._lock:
@@ -214,6 +217,32 @@ class ResponseWatch:
         self.poll()
         return False
 
+    def prompt_progress(self, value):
+        """Count increasing server-reported prefill, never keepalive frames."""
+        if not isinstance(value, dict):
+            return False
+        processed, total = value.get('processed'), value.get('total')
+        if (type(processed) is not int or type(total) is not int
+                or not 0 < processed <= total <= 262144):
+            return False
+        with self._lock:
+            if processed <= self._prompt_processed or self._prompt_total not in (None, total):
+                return False
+            phase = f'processing the prompt ({processed:,}/{total:,} tokens)'
+            cache, milliseconds = value.get('cache', 0), value.get('time_ms')
+            if (type(cache) is int and 0 <= cache < processed
+                    and type(milliseconds) in (int, float) and math.isfinite(milliseconds) and milliseconds > 0):
+                rate = (processed-cache) / (milliseconds/1000)
+                phase += f' at {rate:.2f} tokens/s'
+                remaining = (total-processed) / rate
+                if remaining >= 60:
+                    phase += f'; about {remaining/60:.0f} min left if this rate holds'
+            if not self.touch(phase):
+                return False
+            self._prompt_processed = processed
+            self._prompt_total = total
+            return True
+
     def poll(self):
         """Evaluate time and emit at most one notice/abort; never runs a tool."""
         expired = False
@@ -238,7 +267,7 @@ class ResponseWatch:
             elif now - self.last_notice >= self.progress_interval:
                 self.last_notice = now
                 message = (f'Nice is {self.phase} ({elapsed:.0f}s elapsed; '
-                           f'{quiet:.0f}s since useful model output). Stop remains available.')
+                           f'{quiet:.0f}s since model progress). Stop remains available.')
                 # Keep notification inside the lock so stop() cannot return and
                 # then receive a stale update from this request.
                 try:

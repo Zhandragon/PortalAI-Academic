@@ -1,5 +1,7 @@
 # Release history and tracked changes
 
+- [r91: aligned model/loading controls, session consent and streaming progress](RELEASE-r91.md).
+
 - [r89: Full abliterated and Academic standard GLM variants](RELEASE-r89.md) · [Validation and scope](VALIDATION-r89.json)
 
 - [r88: independent native streaming and synchronized memory controls](RELEASE-r88.md) · [Measured validation](VALIDATION-r88.json)

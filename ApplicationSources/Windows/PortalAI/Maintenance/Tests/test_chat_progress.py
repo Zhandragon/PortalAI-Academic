@@ -162,4 +162,40 @@ class ResponseWatchTests(unittest.TestCase):
             left.close(); right.close()
 
 
+    def test_late_or_cancelled_prefill_cannot_revive_request(self):
+        watch=self.watch(idle_timeout=30);self.clock.advance(31)
+        self.assertFalse(watch.prompt_progress({'processed':4,'total':100}))
+        self.abort.assert_called_once()
+        watch=self.watch();self.cancel.set()
+        self.assertFalse(watch.prompt_progress({'processed':4,'total':100}))
+
+
+
+    def test_real_prefill_progress_resets_idle_and_reports_rate_without_extending_total(self):
+        watch=self.watch(idle_timeout=30,total_timeout=100)
+        for processed in (4,8,12,16):
+            self.clock.advance(20)
+            self.assertTrue(watch.prompt_progress({'processed':processed,'total':100,'cache':0,'time_ms':self.clock.now*1000}))
+            watch.poll()
+        self.assertIn('16/100 tokens',self.notify.call_args.args[0])
+        self.assertIn('0.20 tokens/s',self.notify.call_args.args[0])
+        self.assertIn('min left',self.notify.call_args.args[0])
+        self.clock.advance(20);watch.poll()
+        self.assertEqual(watch.error.reason,'total');self.abort.assert_called_once()
+
+
+
+    def test_repeated_regressing_or_invalid_prefill_cannot_keep_request_alive(self):
+        watch=self.watch(idle_timeout=30)
+        self.assertTrue(watch.prompt_progress({'processed':4,'total':100}))
+        self.clock.advance(20)
+        for progress in ({'processed':4,'total':100},{'processed':3,'total':100},
+                         {'processed':5,'total':101},{'processed':101,'total':100},
+                         {'processed':True,'total':100},{'processed':'5','total':100}):
+            self.assertFalse(watch.prompt_progress(progress))
+        self.clock.advance(10);watch.poll()
+        self.assertEqual(watch.error.reason,'idle');self.abort.assert_called_once()
+
+
+
 if __name__ == '__main__': unittest.main()

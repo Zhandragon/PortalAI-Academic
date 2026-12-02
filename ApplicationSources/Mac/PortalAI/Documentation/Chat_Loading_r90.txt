@@ -1,0 +1,42 @@
+PortalAI r90: model size and loading controls
+
+Chat effort now has five positions: Fast 1.7B, Balanced 4B, Deep 27B,
+Qwen MoE 35B-A3B, and GLM 5.3 Flash. The last two use Deep reasoning budgets.
+They select the installed edition variant; GLM remains manual and experimental.
+Selecting an admitted slow GLM/MoE route offers a session warning before selection.
+
+Model loading is visible in Chat and in Settings > Chat model and memory:
+Automatic chooses a fitting route. Fully loaded requires all weights on a dedicated
+GPU or in CPU/shared RAM. Stream experts forces a bounded native cache on supported
+MoE/GPU combinations, even when full loading fits. Allow RAM offload permits ordinary
+GPU + CPU layers. Forced streaming never silently becomes fully loaded inference.
+Unsupported routes and insufficient memory are explained and remain unavailable.
+
+Model, variant and loading choices save immediately in both main tabs. The most
+recent deliberate change wins and refreshes the other tab. Old Settings drafts
+for those choices are discarded; unrelated backend/context drafts are retained.
+Changes apply on the next request or Startup; an active response is not disrupted.
+Chat Preferences remains a staged Save/Cancel dialog. Existing optional weights,
+native engine binaries, account settings and edition boundaries are retained.
+
+Chat layout and slow-model confirmation
+Effort and model loading share the first compact row at the default width.
+Loading status sits below its selector on the right, alongside the aligned
+Hands-free, Mic, Hold, Stop and Send row. Captions use natural widths.
+The controls wrap at narrower window sizes without clipping their text.
+
+Selecting a slow model from either main tab offers Allow for this session.
+Send and Startup also check before starting: declining leaves the draft and
+attachments unchanged. An old confirmation cannot override a newer selection.
+The acknowledgement is temporary and never bypasses fresh memory admission.
+
+Disk-streamed models report actual prompt-processing counts and rate when the
+native engine supplies them. Increasing progress resets the idle timer; repeated
+frames do not. The total response deadline remains bounded. Smaller disk batches
+give the server more frequent opportunities to process cancellation.
+
+GLM on limited-memory machines remains experimental. A short greeting still
+includes PortalAI's system/tool instructions and conversation context. Prompt
+processing can take far longer than the visible question suggests. A larger
+expert cache does not make a 101 GiB model fully resident on a 24 GiB GPU.
+Use an admitted fully loaded model for responsive everyday chat on this host.

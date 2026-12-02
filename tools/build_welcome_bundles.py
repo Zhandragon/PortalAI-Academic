@@ -6,7 +6,7 @@ Inputs must name clean published archives and their independently verified SHA-2
 from pathlib import Path, PurePosixPath
 import argparse, hashlib, io, json, os, shutil, stat, tarfile, zipfile
 
-VERSION='2026.12.01-bundle10'
+VERSION='2026.12.01-bundle12'
 PLATFORMS=('Windows','Mac','Linux')
 BASELINE='4637cebf54e6f748f3fae8d54300a94834b1043220c417d1894b2c1d1f040bf9'
 WINDOWS_EXTRACTION_ROOT_BUDGET=120
@@ -285,7 +285,7 @@ def main():
             item=inputs[args.edition+'/'+platform]
             p=Path(item['path'])
             assets.append(dict(platform=platform,file=p.name,bytes=p.stat().st_size,sha256=item['sha256'],
-                version='2026.12.01-Desktop-r89',
+                version='2026.12.01-Desktop-r91',
                 url=item['asset']['browser_download_url']))
         win=inputs[args.edition+'/Windows']['path']
         with zipfile.ZipFile(win) as z:

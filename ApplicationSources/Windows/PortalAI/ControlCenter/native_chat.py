@@ -1897,11 +1897,12 @@ class NativeChat:
                 bg=self.COL['panel2'], fg=self.COL['text'], relief='flat', bd=0, padx=7, pady=4)
             self.followup_buttons.append(button)
             self.followup_row.add(button)
-        actions = ResponsiveFlow(composer, bg=self.COL["panel"], hgap=3, vgap=3)
+        models = tk.Frame(composer, bg=self.COL["panel"])
+        self._composer_model_controls = models
+        models.pack(fill="x", padx=4, pady=(2, 0))
+        self.effort = ChatEffortControls(self, models)
+        actions = ResponsiveFlow(models, bg=self.COL["panel"], hgap=5, vgap=4)
         self._composer_actions = actions
-        actions.pack(fill="x", padx=4, pady=(0, 4))
-        self.effort = ChatEffortControls(self, actions)
-        actions.add(self.effort.widget)
         self.conversation_btn = ElegantButton(
             actions, text="🎧 Hands-free", command=self.toggle_conversation_mode,
             bg=self.COL["panel2"], fg=self.COL["text"], relief="flat", bd=0, padx=6, pady=4,
@@ -1930,6 +1931,7 @@ class NativeChat:
             relief="flat", bd=0, padx=8, pady=4,
         )
         actions.add(self.send_btn)
+        self.effort.mount(actions)
 
         from chat_layout import ChatLayout
         self.chat_layout = ChatLayout(self)
@@ -4780,7 +4782,7 @@ class NativeChat:
         try:
             plan = json.loads((self.root/'Agent/.runtime/hardware_launch_plan.json').read_text(encoding='utf-8'))
             model = plan.get('model') or {}
-            if ((plan.get('backend') or {}).get('backend') == 'cpu'
+            if (model.get('slow_memory_route') or (plan.get('backend') or {}).get('backend') == 'cpu'
                     or int(model.get('gpu_layers', 999)) < int(model.get('layers', 0))):
                 slow = True
         except (AttributeError, OSError, ValueError, TypeError):
@@ -4842,6 +4844,8 @@ class NativeChat:
         effort = getattr(self, 'effort', None)
         if effort is not None:
             payload.update(effort.active_options)
+            if (getattr(effort, 'active_plan', None) or {}).get('model', {}).get('streaming_executable'):
+                payload['return_progress'] = True
         overrides = getattr(self, '_completion_overrides', None)
         if overrides:
             payload.update(overrides)
@@ -4893,6 +4897,8 @@ class NativeChat:
                     raise RuntimeError("Qwen returned an invalid stream frame; no partial tool call was executed") from exc
                 if obj.get("error"):
                     raise RuntimeError("Qwen stream error: " + str(obj["error"])[:1200])
+                if obj.get('prompt_progress'):
+                    watch.prompt_progress(obj['prompt_progress'])
                 choices = obj.get("choices") or []
                 if not choices:
                     continue
@@ -5708,7 +5714,7 @@ class NativeChat:
                 row.configure(bg=self.COL['panel'])
                 for item in getattr(self, 'followup_buttons', ()):
                     item.configure(bg=self.COL['panel2'], fg=self.COL['text'])
-                row.pack(fill='x', padx=4, pady=(0, 4), before=self._composer_actions)
+                row.pack(fill='x', padx=4, pady=(0, 4), before=self._composer_model_controls)
         button = getattr(self, 'send_btn', None)
         if button is not None:
             ready = (not getattr(self, '_closing', False) and bool(getattr(self, 'session', None))
@@ -5850,6 +5856,12 @@ class NativeChat:
             return 'break'
         if remote_text is None and _followup is None and (self.busy or state.editing or (state.peek() and not state.paused)):
             return self._queue_followup(text)
+        effort = getattr(self, 'effort', None)
+        if effort is not None and not effort.admit_request():
+            if _followup is not None:
+                state.pause()
+                self._refresh_followup_controls()
+            return 'break' if remote_text is None else False
         voice_turn = getattr(self, '_conversation_request', None)
         voice_active = getattr(self, 'conversation_active', None)
         if voice_active is not None and voice_active.is_set() and (voice_turn is None or voice_turn.done.is_set()):

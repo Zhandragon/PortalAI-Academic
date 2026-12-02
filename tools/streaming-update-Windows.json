@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.01-Desktop-r89",
+  "version": "2026.12.01-Desktop-r91",
   "status": "validated",
   "files": [
     {
@@ -9,18 +9,28 @@
     },
     {
       "path": "Agent/chat_model_switch.py",
-      "bytes": 22599,
-      "sha256": "0f0cfb67c3a3d63b38f9f441b7a2bfcad5a285b34fab908d8f07db5634601ccf"
+      "bytes": 22643,
+      "sha256": "28192efc8636442009753cf2d87f7bfe56d5358a059276a20482fe84789498ef"
     },
     {
       "path": "Agent/chat_selection.py",
-      "bytes": 2817,
-      "sha256": "02925acb2308bac6f1fc708b3b6896cb5780bf1e7f8c9fc774c035ba537b158d"
+      "bytes": 3937,
+      "sha256": "b1054a436060689bf3b9bf2333bb9d330523bc7f0e1e4cb19add3421a9c11d99"
     },
     {
       "path": "Agent/effort_policy.py",
-      "bytes": 20941,
-      "sha256": "e35bd7eab11d1190d98fb3ac9acc1819cc889d2de72d191431bb9165e70e5add"
+      "bytes": 21665,
+      "sha256": "6765f327ad9bfa86f164bf656c640353a63811c10d0e67673b322d36c2310e46"
+    },
+    {
+      "path": "Agent/linux_lifecycle.py",
+      "bytes": 2937,
+      "sha256": "3517e1c8098fe68acde0bbd3913a48851a66de8c3f79162d8605d464121a7d0f"
+    },
+    {
+      "path": "Agent/macos_lifecycle.py",
+      "bytes": 1251,
+      "sha256": "4c7f538f37342e2d2f20938c8cd7f248d8ac885c0a7dacfd44a5c90984cb7ba2"
     },
     {
       "path": "Agent/metal_hardware.py",
@@ -34,8 +44,8 @@
     },
     {
       "path": "Agent/native_streaming.py",
-      "bytes": 5808,
-      "sha256": "96340f24b237f5b39bc178861685d6a411429fe977fd637eac21b751ef492b24"
+      "bytes": 6560,
+      "sha256": "77e877001bdb10025625e4da0a0f42e98c550e1138e1f6e1a7e1ebba8a6b233f"
     },
     {
       "path": "Agent/runtime_policy.py",
@@ -49,8 +59,8 @@
     },
     {
       "path": "Agent/streaming_engine.py",
-      "bytes": 8773,
-      "sha256": "90f2a861bbcdc82bfd88f01ff52757809bd30da2b5e10104b1a577a86c478067"
+      "bytes": 9227,
+      "sha256": "5a4871f8d5b8edc1a90112447b657b5cfde6633560f6f0193f9a25055cd6c505"
     },
     {
       "path": "Agent/streaming_metadata.py",
@@ -73,24 +83,49 @@
       "sha256": "58e8942d12e7546be3adac9a0753d600f06565e26805039a6e434b203126666d"
     },
     {
+      "path": "ControlCenter/PortableAI_GUI.py",
+      "bytes": 238776,
+      "sha256": "1f0f49cc6c34bdffbe3c215df8e31bda940f7da87214b9fc2cd4e5de666816ae"
+    },
+    {
       "path": "ControlCenter/bundle_inventory.py",
       "bytes": 17695,
       "sha256": "09306b691d7c91a6e5b3c4ddca0b2ba47cf91e5978ef26db9689df2b2b28915a"
     },
     {
       "path": "ControlCenter/chat_effort_ui.py",
-      "bytes": 24606,
-      "sha256": "a1e88e64f9d70651aaea7b5ccde5221fc3bce06a4d4e323cea5da9c3dbcfbd8c"
+      "bytes": 35105,
+      "sha256": "834d724f759c2f8c7420edc1a6dac78e2fff9c0115fbd3df7a9896a04e793d9f"
+    },
+    {
+      "path": "ControlCenter/chat_progress.py",
+      "bytes": 12173,
+      "sha256": "f8761a0bbc80d38642a53ef289ab14e68cb358f5560c0be4981b54599c5266cd"
+    },
+    {
+      "path": "ControlCenter/model_loading_ui.py",
+      "bytes": 761,
+      "sha256": "54d978ce98d13793f31b29399e2c8f6c78674b0a9affb7e5d779d0411c0a0342"
+    },
+    {
+      "path": "ControlCenter/native_chat.py",
+      "bytes": 414525,
+      "sha256": "1a0da90c6897081da9c75bd6487b68fc317e48dfc36f706d3dbc44a5b37400c4"
     },
     {
       "path": "ControlCenter/release_version.py",
       "bytes": 91,
-      "sha256": "04e75e88cfb8b187d32d6c191d511c97f02fc9be59901e1a6b8f0ab4ccdd7b4b"
+      "sha256": "a9030925e0e140a4d6dd0250716ee1ebb8cc6b2640a9dd8b165cdbd666e752f3"
     },
     {
       "path": "ControlCenter/settings_page.py",
-      "bytes": 33971,
-      "sha256": "cc0c0d3146c9b59e43a4777c8a90357a3590bff02335889fa328198f87c9a757"
+      "bytes": 34351,
+      "sha256": "a25330de7abd1826373764e878fe56d5779cdf177d06ebadfc86a2417d6f91c4"
+    },
+    {
+      "path": "Documentation/Chat_Loading_r90.txt",
+      "bytes": 2709,
+      "sha256": "da586b4ac833430af50bb15c8ab88b0f6ec63904ad39241fea3d1396171c6880"
     },
     {
       "path": "Documentation/GLM-VARIANT-SELECTION-r89.json",
@@ -108,14 +143,39 @@
       "sha256": "2ab162ff3e98ce6b780e378fd1374580883ffb8bedfdc23afb8e024b1e324fd1"
     },
     {
+      "path": "Launchers/Start_PortableAI_Native_v15_133.py",
+      "bytes": 17653,
+      "sha256": "db7baf88827b1494a2eb5ec7a0e33370b1895e9a647d3e5c38974e31e12c86cb"
+    },
+    {
       "path": "Maintenance/Tests/test_academic_streaming_preferences.py",
       "bytes": 1421,
       "sha256": "46c5ca03bdd12f632b1b554cb472b1e8d13328ac64b2fed265967a92cbd26fc6"
     },
     {
+      "path": "Maintenance/Tests/test_chat_completion_recovery.py",
+      "bytes": 30616,
+      "sha256": "921de85310c6049a3cc7cf707b4d5171420067a3684d7aed680ff2a4931435f0"
+    },
+    {
       "path": "Maintenance/Tests/test_chat_effort_ui.py",
       "bytes": 13212,
       "sha256": "b980531b8ed8cd3338ee19142d2544c51ffb6c078fd5adae96b4fca65216f267"
+    },
+    {
+      "path": "Maintenance/Tests/test_chat_followups.py",
+      "bytes": 7881,
+      "sha256": "ce95f5fc3c2f1435c2dd1416d0221daa86953b0b4d3ba6a25a4adb083c518d27"
+    },
+    {
+      "path": "Maintenance/Tests/test_chat_model_loading.py",
+      "bytes": 12520,
+      "sha256": "57e0fdf0e02b081b83a6984765d1a6e583e01e509e7f57ffa739399e8cf5b288"
+    },
+    {
+      "path": "Maintenance/Tests/test_chat_progress.py",
+      "bytes": 10188,
+      "sha256": "5eabbc4df103108b02d4aecb0a275229d0130423a119c80d72452600e6c3428b"
     },
     {
       "path": "Maintenance/Tests/test_effort_policy.py",
@@ -134,8 +194,8 @@
     },
     {
       "path": "Maintenance/Tests/test_native_streaming.py",
-      "bytes": 3461,
-      "sha256": "4f052c99ef55e04a8f33e0735be53dc0ab4d55ad7851b7e60978c8a93a21b282"
+      "bytes": 4153,
+      "sha256": "3e2317a1e9a4b0103b01f8fba1cc903d14e82e5812bee53524e97e987b4c8125"
     },
     {
       "path": "Maintenance/Tests/test_personal_model_policy.py",
@@ -149,8 +209,8 @@
     },
     {
       "path": "Maintenance/Tests/test_startup_settings.py",
-      "bytes": 12096,
-      "sha256": "3e378e8b63f7ffdc221dbee9e0eb8b3e963cfe1bd1ea0c74e78f208cf995441a"
+      "bytes": 12580,
+      "sha256": "cb4058a106fea9a0b57ea75b1f453a6caca3eb7db2cb8eebf3d8794912b8d9ca"
     },
     {
       "path": "Maintenance/Tests/test_streaming_download.py",
@@ -159,8 +219,8 @@
     },
     {
       "path": "Maintenance/Tests/test_streaming_engine.py",
-      "bytes": 5187,
-      "sha256": "fc7d1739c9ced10588e30ade6b89b4b1f7edc5615a52949e2bb5f6da7dd519d7"
+      "bytes": 6253,
+      "sha256": "139dac95d3f8319a00aa16654ca5b087d5b1b46d8862e1c6a2e52e084fe97269"
     },
     {
       "path": "Maintenance/Tests/test_streaming_metadata.py",
@@ -184,13 +244,12 @@
     }
   ],
   "validation": {
-    "edition_catalog_and_gui_regression": true,
-    "tests": 136,
-    "skipped": 3,
-    "prior_runtime_unchanged": true,
-    "prior_standard_glm_acceptance_reused": true,
-    "abliterated_native_acceptance": false,
-    "physical_radeon_linux_mac_gpu_tested": false,
-    "academic_full_preference_tests": "Eight Full-only expectation failures reproduced on r88 baseline; Academic preference tests pass."
+    "native_engine_unchanged": true,
+    "five_position_slider": true,
+    "immediate_bidirectional_loading": true,
+    "default_and_narrow_layout": true,
+    "compact_two_row_controls": true,
+    "session_consent_before_submission": true,
+    "native_prefill_progress_verified": true
   }
 }

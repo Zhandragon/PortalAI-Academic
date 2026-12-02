@@ -32,6 +32,23 @@ class StreamingAdmission(unittest.TestCase):
         self.assertEqual(p['streaming_cache_mib'],0)
         self.assertEqual(p['memory_route'],'gpu')
 
+    def test_forced_stream_uses_bounded_cache_even_when_full_model_fits(self):
+        p=self.plan(vram=24,mode='stream')
+        self.assertTrue(p['allowed']);self.assertEqual(p['memory_route'],'expert-cache')
+        self.assertGreater(p['streaming_cache_mib'],0)
+        self.assertLess(p['streaming_cache_mib']*1024**2,14*G)
+        self.assertEqual(p['memory_mode'],'stream')
+
+    def test_forced_stream_never_silently_falls_back_when_cache_cannot_fit(self):
+        self.assertTrue(self.plan(vram=4,mode='offload')['allowed'])
+        self.assertFalse(self.plan(vram=4,mode='stream')['allowed'])
+
+    def test_forced_stream_does_not_silently_use_cpu_ram(self):
+        with patch.object(engine,'runtime',return_value=(ROOT/'engine',{'architectures':['test']})):
+            p=engine.placement(ROOT,{'layers':40},4*G,2*G,{'ram_available_bytes':28*G},
+                               {'backend':'cpu','gpu':None},'stream')
+        self.assertFalse(p['allowed']);self.assertIn('CPU-only',p['reason'])
+
     def test_shared_memory_and_reserved_ram_are_counted(self):
         a=self.plan(shared=False);b=self.plan(shared=True)
         self.assertGreater(b['estimated_ram_bytes'],a['estimated_ram_bytes'])
@@ -63,6 +80,8 @@ class StreamingAdmission(unittest.TestCase):
         self.assertEqual(p['streaming_microbatch'],1)
         command=engine.command_options(['old','-m','original.gguf'],p)
         self.assertEqual(command[command.index('-ub')+1],'1')
+        self.assertEqual(command[command.index('-b')+1],'4')
+
 
     def test_ram_backed_cache_preserves_batched_prefill(self):
         p=self.plan()

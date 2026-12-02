@@ -13,6 +13,7 @@ def main(argv=None):
     parser.add_argument("action", nargs="?", choices=("start", "stop"), default="stop")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--requested-at", type=float)
+    parser.add_argument("--allow-slow", action="store_true")
     parser.add_argument("--include-opengui", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
@@ -21,7 +22,7 @@ def main(argv=None):
     from macos_job import preflight
     preflight()
     from linux_lifecycle import start_all, stop_all
-    result = start_all(ROOT, args.requested_at) if args.action == "start" else stop_all(ROOT)
+    result = start_all(ROOT, args.requested_at, unlock_slow=args.allow_slow) if args.action == "start" else stop_all(ROOT)
     print(json.dumps(result))
     return 0 if result.get("success") else 1
 

@@ -237,31 +237,42 @@ def capabilities(root: Path = ROOT, *, hardware: dict | None = None,
     hw = hardware if hardware is not None else runtime.detect_hardware()
     cfg = policy if policy is not None else runtime.load_effective_policy(root)
     profiles = {}
+    from chat_selection import SIZE_LEVELS, effort_for_size
+    choices = SIZE_LEVELS if size_choices else LEVELS
     try:
         backend = runtime.choose_backend(root, hw, cfg.get("backend", "auto"), probe)
     except (OSError, ValueError, RuntimeError) as exc:
         return {"hardware": hw, "profiles": {
             level: {"level": level, "label": level.title(), "available": False,
                     "locked": False, "can_apply": False, "warning": "", "reason": str(exc),
-                    "requires_recheck": True, "preview_only": True} for level in LEVELS}}
+                    "requires_recheck": True, "preview_only": True} for level in choices}}
     capacity = copy.deepcopy(hw)
     capacity["ram_available_bytes"] = int(hw["ram_total_bytes"])
     capacity_backend = copy.deepcopy(backend)
     if capacity_backend.get("gpu"):
         gpu = capacity_backend["gpu"]
         gpu["free_bytes"] = int(gpu.get("total_bytes", gpu.get("free_bytes", 0)))
-    for level in LEVELS:
+    for level in choices:
         try:
             profile_cfg = cfg
             if size_choices:
                 from chat_selection import choice_changes
                 profile_cfg = {**cfg, **choice_changes(root, cfg, level=level)}
-            profiles[level] = _plan(level, root, capacity, profile_cfg, capacity_backend,
+            profiles[level] = _plan(effort_for_size(level), root, capacity, profile_cfg, capacity_backend,
                                     session_unlocked, preview=True, require_vision=require_vision)
         except (OSError, ValueError, RuntimeError) as exc:
-            profiles[level] = {**_base(level, backend, session_unlocked), "available": False,
+            profiles[level] = {**_base(effort_for_size(level), backend, session_unlocked), "available": False,
                                "can_apply": False, "reason": str(exc), "preview_only": True}
-    return {"hardware": hw, "profiles": profiles, "preview_only": True,
+    selected = None
+    if size_choices:
+        from chat_selection import tier_for_model
+        selected_level = tier_for_model(cfg.get('selection')) or load_preferences(root)['chat']
+        try:
+            selected = _plan(selected_level, root, capacity, cfg, capacity_backend,
+                             session_unlocked, preview=True, require_vision=require_vision)
+        except (OSError, ValueError, RuntimeError) as exc:
+            selected = {"available": False, "can_apply": False, "reason": str(exc), "preview_only": True}
+    return {"selected": selected, "hardware": hw, "profiles": profiles, "preview_only": True,
             "requires_recheck": True}
 
 
