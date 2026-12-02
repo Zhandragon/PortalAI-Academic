@@ -1,0 +1,76 @@
+name: Build independent PortalAI streaming
+on:
+  push:
+    branches: [portable-inference-r88, streaming-v2-r92]
+    paths: ['NativeStreamingSources/**', '.github/workflows/build-native-streaming.yml']
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: JSON array of native build hosts (retry one platform without rebuilding the others)
+        type: string
+        default: '["windows-2022", "ubuntu-24.04", "macos-15", "macos-15-intel"]'
+      repair_source_run:
+        description: Optional existing build run to relocate Mac packages without recompiling
+        type: string
+        default: ''
+      repair_runners:
+        description: JSON runner list for package relocation
+        type: string
+        default: '["macos-15", "macos-15-intel"]'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    if: ${{ !inputs.repair_source_run }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.runners || '["windows-2022", "ubuntu-24.04", "macos-15", "macos-15-intel"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and test independent cache
+        run: python NativeStreamingSources/build_portable.py --work "${{ runner.temp }}/portalai-native"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/portalai-native/PortalAI-NativeStreaming-*.zip
+            ${{ runner.temp }}/portalai-native/PortalAI-NativeStreaming-*.sha256
+          if-no-files-found: error
+  relocate:
+    if: ${{ inputs.repair_source_run != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.repair_runners || '["macos-15", "macos-15-intel"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-${{ matrix.os }}
+          path: native-input
+          run-id: ${{ inputs.repair_source_run }}
+          github-token: ${{ github.token }}
+      - name: Relocate and smoke-test outside the original build tree
+        shell: bash
+        run: |
+          mkdir native-output
+          for package in native-input/*.zip; do
+            python NativeStreamingSources/relocate_macos.py --package "$package" --output "native-output/$(basename "$package")"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.os }}
+          path: native-output/*
+          if-no-files-found: error

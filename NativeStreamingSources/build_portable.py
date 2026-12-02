@@ -25,13 +25,13 @@ def main():
     name=('Mac' if system=='Darwin' else system)+'-'+('arm64' if machine in ('arm64','aarch64') else 'x64')
     build=work/'build'
     options=['-DCMAKE_BUILD_TYPE=Release','-DGGML_NATIVE=OFF','-DGGML_BACKEND_DL=ON',
-        '-DGGML_CUDA=OFF','-DGGML_VULKAN=OFF','-DGGML_OPENMP=OFF','-DLLAMA_CURL=OFF',
+        '-DGGML_CUDA=OFF','-DGGML_VULKAN=OFF','-DGGML_OPENMP=OFF','-DLLAMA_CURL=OFF','-DLLAMA_OPENSSL=OFF',
         '-DLLAMA_BUILD_TESTS=OFF','-DLLAMA_BUILD_EXAMPLES=OFF','-DLLAMA_BUILD_SERVER=ON',
         '-DGGML_METAL='+('ON' if system=='Darwin' else 'OFF')]
     if machine in ('x86_64','amd64'):options+=['-DGGML_CPU_ALL_VARIANTS=ON']
     if system=='Darwin':options+=['-DCMAKE_OSX_DEPLOYMENT_TARGET=13.0','-DGGML_METAL_EMBED_LIBRARY=ON']
     run('cmake','-S',source,'-B',build,*options)
-    run('cmake','--build',build,'--config','Release','--target','llama-server','--parallel','3')
+    run('cmake','--build',build,'--config','Release','--target','llama-server','portalai-expert-contract','--parallel','3')
     output=work/name;output.mkdir(exist_ok=True)
     bins=build/'bin';bins=bins/'Release' if (bins/'Release').exists() else bins
     for path in bins.iterdir():
@@ -53,8 +53,26 @@ def main():
                     stream=tar.extractfile(member)
                     if stream:
                         with stream,(output/name_only).open('wb') as dest:shutil.copyfileobj(stream,dest)
+    if system=='Windows':
+        for asset in pin['assets']:
+            if '-bin-win-' not in asset['name']:continue
+            archive=work/asset['name']
+            if not archive.exists():urllib.request.urlretrieve(asset['url'],archive)
+            assert archive.stat().st_size==asset['bytes'] and digest(archive)==asset['sha256']
+            with zipfile.ZipFile(archive) as bundle:
+                for member in bundle.namelist():
+                    name_only=Path(member).name
+                    if not name_only.lower().startswith(('ggml-cuda.','ggml-vulkan.','cublas','cudart','vulkan-1.','concrt140','msvcp140','vcruntime140')):continue
+                    if not name_only.lower().endswith('.dll'):continue
+                    with bundle.open(member) as src,(output/name_only).open('wb') as dst:shutil.copyfileobj(src,dst)
     shutil.copyfile(source/'LICENSE',output/'llama-LICENSE.txt')
     shutil.copyfile(HERE.parent/'LICENSE',output/'PortalAI-LICENSE.txt')
+    contract_exe=output/('portalai-expert-contract.exe' if system=='Windows' else 'portalai-expert-contract')
+    shutil.copy2(bins/contract_exe.name,contract_exe)
+    if system=='Darwin':
+        # A successful run inside the build tree can conceal absolute rpaths.
+        # Make every packaged Mach-O resolve its peers beside itself.
+        run(os.sys.executable,HERE/'relocate_macos.py','--directory',output)
     # Record direct execution on the target OS; GPU availability is separate.
     exe=output/('llama-server.exe' if system=='Windows' else 'llama-server')
     if system!='Windows':exe.chmod(0o755)
@@ -62,9 +80,16 @@ def main():
     if system=='Linux':env['LD_LIBRARY_PATH']=str(output)
     version=subprocess.run([str(exe),'--version'],capture_output=True,text=True,env=env,check=True)
     devices=subprocess.run([str(exe),'--list-devices'],capture_output=True,text=True,env=env,check=True)
+    contract=subprocess.run([str(contract_exe)],capture_output=True,text=True,env=env)
+    print(contract.stdout,flush=True);print(contract.stderr,flush=True)
+    contract.check_returncode()
+    contract_exe.unlink()
     receipt={'system':system,'machine':machine,'upstream':pin['commit'],'cache_policy_tests':True,
         'version':version.stdout+version.stderr,'devices':devices.stdout+devices.stderr,
-        'physical_gpu_inference_tested':False,'files':[
+        'expert_arithmetic_contract':contract.stdout+contract.stderr,
+        'physical_gpu_inference_tested':False,'generation':2,'status':'experimental-opt-in',
+        'features':['adaptive-gpu-ram-cache','bounded-async-prefetch','separate-prefill','cpu-gpu-experts','verified-mtp'],
+        'files':[
             {'path':p.name,'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(output.iterdir()) if p.is_file()]}
     (output/'build-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     archive=work/('PortalAI-NativeStreaming-'+name+'.zip')
