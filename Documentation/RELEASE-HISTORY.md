@@ -1,5 +1,7 @@
 # Release history and tracked changes
 
+- r92: optional, disabled-by-default independent streaming acceleration; [controls, rollback and pending hardware acceptance](RELEASE-r92.txt).
+
 - [r91: aligned model/loading controls, session consent and streaming progress](RELEASE-r91.md).
 
 - [r89: Full abliterated and Academic standard GLM variants](RELEASE-r89.md) · [Validation and scope](VALIDATION-r89.json)

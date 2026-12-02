@@ -1606,5 +1606,1509 @@
         }
       ]
     }
-  ]
+  ],
+  "runtimes_v2": {
+    "windows-amd64": {
+      "id": "native-streaming-v2-windows-x64",
+      "directory": "Runtime/NativeStreamingV2/Windows-x64",
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Windows-x64-r92.zip",
+      "bytes": 781303137,
+      "sha256": "aa023c6ce8ad80bac5d6a1ec42845b4892324122f8f74d58d05012528cb0ad6e",
+      "members": [
+        {
+          "path": "build-receipt.json",
+          "bytes": 9685,
+          "sha256": "f0875d1a68e50621a4d83e06644a6f222371597893369b1fbbd7bd925d6bf17e"
+        },
+        {
+          "path": "concrt140.dll",
+          "bytes": 324208,
+          "sha256": "2405355f0a58067b258f8df33c327e3a3d716eaac5a3a5aebb757842d85bd376"
+        },
+        {
+          "path": "cublas64_12.dll",
+          "bytes": 100033536,
+          "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c"
+        },
+        {
+          "path": "cublasLt64_12.dll",
+          "bytes": 473551360,
+          "sha256": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f"
+        },
+        {
+          "path": "cudart64_12.dll",
+          "bytes": 553984,
+          "sha256": "d28e42265da7462162a54da6b7a99ea4fa2caf8139d862bb500db875d0b32dfc"
+        },
+        {
+          "path": "ggml-base.dll",
+          "bytes": 714240,
+          "sha256": "b728cdcf0d92b34154b2924e01f5638e6be4e8779191ec4489883d31d8426b7e"
+        },
+        {
+          "path": "ggml-cpu-alderlake.dll",
+          "bytes": 1114624,
+          "sha256": "3948071535c719723451b2ef113c61bbb854976863fec8129c2c7956660abde9"
+        },
+        {
+          "path": "ggml-cpu-cannonlake.dll",
+          "bytes": 1233920,
+          "sha256": "bd286742ae2506690b2fdaede51ec31d08295d9d6b4c87f7fc0d0db90f8af811"
+        },
+        {
+          "path": "ggml-cpu-cascadelake.dll",
+          "bytes": 1235456,
+          "sha256": "e5d240600557167c1873ae2caea347287a30e35929a86091f56d167645cac22e"
+        },
+        {
+          "path": "ggml-cpu-haswell.dll",
+          "bytes": 1116672,
+          "sha256": "a61597699906489702b26704db092c0c6166a9e0b3fd343a80770d1fa0f8236c"
+        },
+        {
+          "path": "ggml-cpu-icelake.dll",
+          "bytes": 1235968,
+          "sha256": "fe5950999bc15633df025c7c3ec8f2ed153492d6ff0b9c368a4086e51a107905"
+        },
+        {
+          "path": "ggml-cpu-sandybridge.dll",
+          "bytes": 1094144,
+          "sha256": "be2608e7d514463f85442ddf02be2bdc4eb5b61dff8ad9fb0f5fcb614d4364ee"
+        },
+        {
+          "path": "ggml-cpu-skylakex.dll",
+          "bytes": 1233408,
+          "sha256": "5fcffa4133acd2894883d2a19eb7d75fdd30f016551299fb6ba09d76f77489da"
+        },
+        {
+          "path": "ggml-cpu-sse42.dll",
+          "bytes": 794112,
+          "sha256": "ed21ba0f28f7bf96a7fe378b35fc566be107e0bd067e362a708973c5ffa1b06d"
+        },
+        {
+          "path": "ggml-cpu-x64.dll",
+          "bytes": 794624,
+          "sha256": "3b3df54733727a7a485f078f64e9bf31d845f314a40e072be8b0c4c210bbb085"
+        },
+        {
+          "path": "ggml-cuda.dll",
+          "bytes": 807860736,
+          "sha256": "f7aa4767bf8b78be730543da3d7bd0da11feace9be9babffb35d953cf76b66f1"
+        },
+        {
+          "path": "ggml-vulkan.dll",
+          "bytes": 47756800,
+          "sha256": "f75cf2cad5205a046b5033e209e82e3e3e4413628b4703e8c0e42fd41d3a2b36"
+        },
+        {
+          "path": "ggml.dll",
+          "bytes": 60416,
+          "sha256": "5712d51f48b233eed0ec13df599234dab6425879d8e6c98d89444eff743072fc"
+        },
+        {
+          "path": "libomp.dll",
+          "bytes": 856064,
+          "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+        },
+        {
+          "path": "LICENSE-LLVM-OpenMP",
+          "bytes": 19741,
+          "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+        },
+        {
+          "path": "llama-common.dll",
+          "bytes": 4105216,
+          "sha256": "2fb82d53b41f4ed7fef8ffaea28b208d64d199f51ec7478a259f150b27ef44cb"
+        },
+        {
+          "path": "llama-LICENSE.txt",
+          "bytes": 1099,
+          "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+        },
+        {
+          "path": "llama-server-impl.dll",
+          "bytes": 5669888,
+          "sha256": "a9f3574fdd58a8b48d2a588c32e216c4a72e8ad5d9730425f9edd8c5c4ccfd0d"
+        },
+        {
+          "path": "llama-server.exe",
+          "bytes": 11264,
+          "sha256": "3eb4164db4ad1933b848edf53c183b987034b8aba61b366f2a6631b75b6b8c82"
+        },
+        {
+          "path": "llama.dll",
+          "bytes": 3567104,
+          "sha256": "0430ba5f6bf69d6a1704e4f23d5d2322edbc6affebcc5b8aa7b0dd197b9a5432"
+        },
+        {
+          "path": "msvcp140.dll",
+          "bytes": 557728,
+          "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+        },
+        {
+          "path": "msvcp140_1.dll",
+          "bytes": 35952,
+          "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+        },
+        {
+          "path": "msvcp140_2.dll",
+          "bytes": 280200,
+          "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9"
+        },
+        {
+          "path": "msvcp140_atomic_wait.dll",
+          "bytes": 50304,
+          "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"
+        },
+        {
+          "path": "msvcp140_codecvt_ids.dll",
+          "bytes": 31872,
+          "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18"
+        },
+        {
+          "path": "mtmd.dll",
+          "bytes": 2280448,
+          "sha256": "805a7bf66b87ebecfef4ef45cae9f0ce605aa71e926a54691ada3c772aa63e93"
+        },
+        {
+          "path": "NVIDIA-CUDA-EULA.html",
+          "bytes": 85051,
+          "sha256": "c0e213c4c53fbc9b29dc3e8cea0fb06b0498a28eca01858d3611d975dd70f585"
+        },
+        {
+          "path": "PortalAI-LICENSE.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "ThirdParty-Notices.txt",
+          "bytes": 526,
+          "sha256": "9ce2a14d7001e6c7e8ac771289163a7ccd1097bcfba113dc6c79f66d11726d9f"
+        },
+        {
+          "path": "vcruntime140.dll",
+          "bytes": 124544,
+          "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+        },
+        {
+          "path": "vcruntime140_1.dll",
+          "bytes": 49792,
+          "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+        },
+        {
+          "path": "vcruntime140_threads.dll",
+          "bytes": 38528,
+          "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa"
+        }
+      ],
+      "generation": 2,
+      "status": "experimental-opt-in",
+      "default_enabled": false,
+      "physical_gpu_inference_tested": true,
+      "hardware_acceptance_passed": false
+    },
+    "windows-x86_64": {
+      "id": "native-streaming-v2-windows-x64",
+      "directory": "Runtime/NativeStreamingV2/Windows-x64",
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Windows-x64-r92.zip",
+      "bytes": 781303137,
+      "sha256": "aa023c6ce8ad80bac5d6a1ec42845b4892324122f8f74d58d05012528cb0ad6e",
+      "members": [
+        {
+          "path": "build-receipt.json",
+          "bytes": 9685,
+          "sha256": "f0875d1a68e50621a4d83e06644a6f222371597893369b1fbbd7bd925d6bf17e"
+        },
+        {
+          "path": "concrt140.dll",
+          "bytes": 324208,
+          "sha256": "2405355f0a58067b258f8df33c327e3a3d716eaac5a3a5aebb757842d85bd376"
+        },
+        {
+          "path": "cublas64_12.dll",
+          "bytes": 100033536,
+          "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c"
+        },
+        {
+          "path": "cublasLt64_12.dll",
+          "bytes": 473551360,
+          "sha256": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f"
+        },
+        {
+          "path": "cudart64_12.dll",
+          "bytes": 553984,
+          "sha256": "d28e42265da7462162a54da6b7a99ea4fa2caf8139d862bb500db875d0b32dfc"
+        },
+        {
+          "path": "ggml-base.dll",
+          "bytes": 714240,
+          "sha256": "b728cdcf0d92b34154b2924e01f5638e6be4e8779191ec4489883d31d8426b7e"
+        },
+        {
+          "path": "ggml-cpu-alderlake.dll",
+          "bytes": 1114624,
+          "sha256": "3948071535c719723451b2ef113c61bbb854976863fec8129c2c7956660abde9"
+        },
+        {
+          "path": "ggml-cpu-cannonlake.dll",
+          "bytes": 1233920,
+          "sha256": "bd286742ae2506690b2fdaede51ec31d08295d9d6b4c87f7fc0d0db90f8af811"
+        },
+        {
+          "path": "ggml-cpu-cascadelake.dll",
+          "bytes": 1235456,
+          "sha256": "e5d240600557167c1873ae2caea347287a30e35929a86091f56d167645cac22e"
+        },
+        {
+          "path": "ggml-cpu-haswell.dll",
+          "bytes": 1116672,
+          "sha256": "a61597699906489702b26704db092c0c6166a9e0b3fd343a80770d1fa0f8236c"
+        },
+        {
+          "path": "ggml-cpu-icelake.dll",
+          "bytes": 1235968,
+          "sha256": "fe5950999bc15633df025c7c3ec8f2ed153492d6ff0b9c368a4086e51a107905"
+        },
+        {
+          "path": "ggml-cpu-sandybridge.dll",
+          "bytes": 1094144,
+          "sha256": "be2608e7d514463f85442ddf02be2bdc4eb5b61dff8ad9fb0f5fcb614d4364ee"
+        },
+        {
+          "path": "ggml-cpu-skylakex.dll",
+          "bytes": 1233408,
+          "sha256": "5fcffa4133acd2894883d2a19eb7d75fdd30f016551299fb6ba09d76f77489da"
+        },
+        {
+          "path": "ggml-cpu-sse42.dll",
+          "bytes": 794112,
+          "sha256": "ed21ba0f28f7bf96a7fe378b35fc566be107e0bd067e362a708973c5ffa1b06d"
+        },
+        {
+          "path": "ggml-cpu-x64.dll",
+          "bytes": 794624,
+          "sha256": "3b3df54733727a7a485f078f64e9bf31d845f314a40e072be8b0c4c210bbb085"
+        },
+        {
+          "path": "ggml-cuda.dll",
+          "bytes": 807860736,
+          "sha256": "f7aa4767bf8b78be730543da3d7bd0da11feace9be9babffb35d953cf76b66f1"
+        },
+        {
+          "path": "ggml-vulkan.dll",
+          "bytes": 47756800,
+          "sha256": "f75cf2cad5205a046b5033e209e82e3e3e4413628b4703e8c0e42fd41d3a2b36"
+        },
+        {
+          "path": "ggml.dll",
+          "bytes": 60416,
+          "sha256": "5712d51f48b233eed0ec13df599234dab6425879d8e6c98d89444eff743072fc"
+        },
+        {
+          "path": "libomp.dll",
+          "bytes": 856064,
+          "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+        },
+        {
+          "path": "LICENSE-LLVM-OpenMP",
+          "bytes": 19741,
+          "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+        },
+        {
+          "path": "llama-common.dll",
+          "bytes": 4105216,
+          "sha256": "2fb82d53b41f4ed7fef8ffaea28b208d64d199f51ec7478a259f150b27ef44cb"
+        },
+        {
+          "path": "llama-LICENSE.txt",
+          "bytes": 1099,
+          "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+        },
+        {
+          "path": "llama-server-impl.dll",
+          "bytes": 5669888,
+          "sha256": "a9f3574fdd58a8b48d2a588c32e216c4a72e8ad5d9730425f9edd8c5c4ccfd0d"
+        },
+        {
+          "path": "llama-server.exe",
+          "bytes": 11264,
+          "sha256": "3eb4164db4ad1933b848edf53c183b987034b8aba61b366f2a6631b75b6b8c82"
+        },
+        {
+          "path": "llama.dll",
+          "bytes": 3567104,
+          "sha256": "0430ba5f6bf69d6a1704e4f23d5d2322edbc6affebcc5b8aa7b0dd197b9a5432"
+        },
+        {
+          "path": "msvcp140.dll",
+          "bytes": 557728,
+          "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+        },
+        {
+          "path": "msvcp140_1.dll",
+          "bytes": 35952,
+          "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+        },
+        {
+          "path": "msvcp140_2.dll",
+          "bytes": 280200,
+          "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9"
+        },
+        {
+          "path": "msvcp140_atomic_wait.dll",
+          "bytes": 50304,
+          "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"
+        },
+        {
+          "path": "msvcp140_codecvt_ids.dll",
+          "bytes": 31872,
+          "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18"
+        },
+        {
+          "path": "mtmd.dll",
+          "bytes": 2280448,
+          "sha256": "805a7bf66b87ebecfef4ef45cae9f0ce605aa71e926a54691ada3c772aa63e93"
+        },
+        {
+          "path": "NVIDIA-CUDA-EULA.html",
+          "bytes": 85051,
+          "sha256": "c0e213c4c53fbc9b29dc3e8cea0fb06b0498a28eca01858d3611d975dd70f585"
+        },
+        {
+          "path": "PortalAI-LICENSE.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "ThirdParty-Notices.txt",
+          "bytes": 526,
+          "sha256": "9ce2a14d7001e6c7e8ac771289163a7ccd1097bcfba113dc6c79f66d11726d9f"
+        },
+        {
+          "path": "vcruntime140.dll",
+          "bytes": 124544,
+          "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+        },
+        {
+          "path": "vcruntime140_1.dll",
+          "bytes": 49792,
+          "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+        },
+        {
+          "path": "vcruntime140_threads.dll",
+          "bytes": 38528,
+          "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa"
+        }
+      ],
+      "generation": 2,
+      "status": "experimental-opt-in",
+      "default_enabled": false,
+      "physical_gpu_inference_tested": true,
+      "hardware_acceptance_passed": false
+    },
+    "linux-amd64": {
+      "id": "native-streaming-v2-linux-x64",
+      "directory": "Runtime/NativeStreamingV2/Linux-x64",
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Linux-x64-r92.zip",
+      "bytes": 844866343,
+      "sha256": "72c97db731cfc33ed6bbed437116e5fe8af673f3060172454609e8250794ed23",
+      "members": [
+        {
+          "path": "build-receipt.json",
+          "bytes": 8184,
+          "sha256": "bc0ae0baba2ffa1cad711291707b51924389b9cc41a0365646768d7d08d906bb"
+        },
+        {
+          "path": "libcublas.so.12",
+          "bytes": 116388640,
+          "sha256": "18a5df540d156e9aff0363776fefab7884b614f122847b51c3eb1da772048e5c"
+        },
+        {
+          "path": "libcublasLt.so.12",
+          "bytes": 751775824,
+          "sha256": "974927b9af78cadc0412ea3ab296da791af02c2dd0de5a35b5f0fbb8dc5d0a4d"
+        },
+        {
+          "path": "libcudart.so.12",
+          "bytes": 728800,
+          "sha256": "c3a75b33af334a3486d197dbd1584a2985183ba4688d237a2be5f2f679329920"
+        },
+        {
+          "path": "libggml-base.so",
+          "bytes": 975104,
+          "sha256": "7016cfe9b05b455ec9b273c158d8817fce08dc974d21c8efa4cd8a2555120947"
+        },
+        {
+          "path": "libggml-base.so.1",
+          "bytes": 975104,
+          "sha256": "7016cfe9b05b455ec9b273c158d8817fce08dc974d21c8efa4cd8a2555120947"
+        },
+        {
+          "path": "libggml-base.so.1.1.1",
+          "bytes": 975104,
+          "sha256": "7016cfe9b05b455ec9b273c158d8817fce08dc974d21c8efa4cd8a2555120947"
+        },
+        {
+          "path": "libggml-cpu-alderlake.so",
+          "bytes": 1476176,
+          "sha256": "60fbdf080479f21082f67c16208368038593507f05ca23109763df82e833dea1"
+        },
+        {
+          "path": "libggml-cpu-cannonlake.so",
+          "bytes": 1663744,
+          "sha256": "8d6e48cbca5e5ff925b3563dac71cb7cc4bd9fbf677c231c549341de47762da3"
+        },
+        {
+          "path": "libggml-cpu-cascadelake.so",
+          "bytes": 1675736,
+          "sha256": "36776f1c69ea3b1267e861878c4154784270d74e2d8daedc175d17be3914b353"
+        },
+        {
+          "path": "libggml-cpu-cooperlake.so",
+          "bytes": 1675904,
+          "sha256": "0be5cf4c60b13a186af52bb13c0a401d2e11fe7af7f435b45387917432cbf7b5"
+        },
+        {
+          "path": "libggml-cpu-haswell.so",
+          "bytes": 1476176,
+          "sha256": "923137b3d29c018e6084808bc7bb1ac9af07f89c675e3da307e5cfeba2946393"
+        },
+        {
+          "path": "libggml-cpu-icelake.so",
+          "bytes": 1675736,
+          "sha256": "c9d38e24ef87812a09d1bfedd2f9717506f48c89ba61e18659510d9a195cf7c3"
+        },
+        {
+          "path": "libggml-cpu-ivybridge.so",
+          "bytes": 1399496,
+          "sha256": "59663f768a2b28ccb75f9ae20c32ede20af2a0de7ae4f6dd563f90ce110764f1"
+        },
+        {
+          "path": "libggml-cpu-piledriver.so",
+          "bytes": 1395416,
+          "sha256": "ba3c5a9759ad885aef407f92e2405ec38bd4683f7388e4dc97feb959301b02a8"
+        },
+        {
+          "path": "libggml-cpu-sandybridge.so",
+          "bytes": 1376960,
+          "sha256": "b60e8b45dae94246761a4d151d5d5458caa193dae66b59ea97c12fedef8657ce"
+        },
+        {
+          "path": "libggml-cpu-sapphirerapids.so",
+          "bytes": 1951688,
+          "sha256": "c210cc385ae614872872a8e3fd7cb52c87fdf0800fad4928d74ddb0f060bc5f1"
+        },
+        {
+          "path": "libggml-cpu-skylakex.so",
+          "bytes": 1663744,
+          "sha256": "258d2d79985da441c0e4839a3a53ab733e2b64eaebed5293c8cfdb3c2695ed55"
+        },
+        {
+          "path": "libggml-cpu-sse42.so",
+          "bytes": 1046040,
+          "sha256": "d8143c40eb565655a6c492e61c7d74b3cd51b74f4707fbc80b754eeac2a3c4f4"
+        },
+        {
+          "path": "libggml-cpu-x64.so",
+          "bytes": 1046160,
+          "sha256": "b0a54fc0c5813bcec5d8262800714673e72e9e3a9ecd396c12f46ec028d83143"
+        },
+        {
+          "path": "libggml-cpu-zen4.so",
+          "bytes": 1675904,
+          "sha256": "31ca87a4ea0ff4d40fb488aaa065f8d2927bb6ff7934ebdf4fbdd1ed2823e2f7"
+        },
+        {
+          "path": "libggml-cuda.so",
+          "bytes": 232038080,
+          "sha256": "29a836fca8aaec92e183480f2e001c7a25de9c9b287037e2cd5d22ade1eb873b"
+        },
+        {
+          "path": "libggml-vulkan.so",
+          "bytes": 46810752,
+          "sha256": "3b41e2767757ec57f144feb3dbe61e1cfaa19a63f6571ff43caab07e1e7a1e5d"
+        },
+        {
+          "path": "libggml.so",
+          "bytes": 55960,
+          "sha256": "07417574e474d97b6fef5d1547bd1b42d1b522e8211ead402cd04cc71782dbc7"
+        },
+        {
+          "path": "libggml.so.1",
+          "bytes": 55960,
+          "sha256": "07417574e474d97b6fef5d1547bd1b42d1b522e8211ead402cd04cc71782dbc7"
+        },
+        {
+          "path": "libggml.so.1.1.1",
+          "bytes": 55960,
+          "sha256": "07417574e474d97b6fef5d1547bd1b42d1b522e8211ead402cd04cc71782dbc7"
+        },
+        {
+          "path": "libllama-common.so",
+          "bytes": 6981016,
+          "sha256": "ae61b73d60fda6f762c8b2ff9f2bfdb6dc05ebc422b57d351cfd266eb5d50304"
+        },
+        {
+          "path": "libllama-common.so.1",
+          "bytes": 6981016,
+          "sha256": "ae61b73d60fda6f762c8b2ff9f2bfdb6dc05ebc422b57d351cfd266eb5d50304"
+        },
+        {
+          "path": "libllama-common.so.1.1.0",
+          "bytes": 6981016,
+          "sha256": "ae61b73d60fda6f762c8b2ff9f2bfdb6dc05ebc422b57d351cfd266eb5d50304"
+        },
+        {
+          "path": "libllama-server-impl.so",
+          "bytes": 7731600,
+          "sha256": "b69a7e9aeea40a0e11dc8bb798ecd68375669371fd51751342ba0eb66ee65ce4"
+        },
+        {
+          "path": "libllama.so",
+          "bytes": 6201144,
+          "sha256": "48ecb8f3e2ddd298c10c6e41c077d042521e5e8f079e7f320e9633d34a536431"
+        },
+        {
+          "path": "libllama.so.1",
+          "bytes": 6201144,
+          "sha256": "48ecb8f3e2ddd298c10c6e41c077d042521e5e8f079e7f320e9633d34a536431"
+        },
+        {
+          "path": "libllama.so.1.1.0",
+          "bytes": 6201144,
+          "sha256": "48ecb8f3e2ddd298c10c6e41c077d042521e5e8f079e7f320e9633d34a536431"
+        },
+        {
+          "path": "libmtmd.so",
+          "bytes": 3020304,
+          "sha256": "7d12f41e76a90beb4f20f2cb06b0e929bb730b889ebef69f9542a7435216fb6d"
+        },
+        {
+          "path": "libmtmd.so.1",
+          "bytes": 3020304,
+          "sha256": "7d12f41e76a90beb4f20f2cb06b0e929bb730b889ebef69f9542a7435216fb6d"
+        },
+        {
+          "path": "libmtmd.so.1.1.0",
+          "bytes": 3020304,
+          "sha256": "7d12f41e76a90beb4f20f2cb06b0e929bb730b889ebef69f9542a7435216fb6d"
+        },
+        {
+          "path": "llama-LICENSE.txt",
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "path": "llama-server",
+          "bytes": 30872,
+          "sha256": "ddbcd74b44e0dfbc6c7ee3ee42a78d10963d1c45cb40482dec072b065d1d3c54"
+        },
+        {
+          "path": "NVIDIA-CUDA-EULA.html",
+          "bytes": 103460,
+          "sha256": "6722d4c310a2ec9ad869ede3371a648fe2cfc2baaf8e1ece2c35e1dccc05752c"
+        },
+        {
+          "path": "PortalAI-LICENSE.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "ThirdParty-Notices.txt",
+          "bytes": 429,
+          "sha256": "97f3b5dde27c946e5b41a2126102d2a29dc41def4157d3acd15558de08bf94b0"
+        }
+      ],
+      "generation": 2,
+      "status": "experimental-opt-in",
+      "default_enabled": false,
+      "physical_gpu_inference_tested": false,
+      "hardware_acceptance_passed": false
+    },
+    "linux-x86_64": {
+      "id": "native-streaming-v2-linux-x64",
+      "directory": "Runtime/NativeStreamingV2/Linux-x64",
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Linux-x64-r92.zip",
+      "bytes": 844866343,
+      "sha256": "72c97db731cfc33ed6bbed437116e5fe8af673f3060172454609e8250794ed23",
+      "members": [
+        {
+          "path": "build-receipt.json",
+          "bytes": 8184,
+          "sha256": "bc0ae0baba2ffa1cad711291707b51924389b9cc41a0365646768d7d08d906bb"
+        },
+        {
+          "path": "libcublas.so.12",
+          "bytes": 116388640,
+          "sha256": "18a5df540d156e9aff0363776fefab7884b614f122847b51c3eb1da772048e5c"
+        },
+        {
+          "path": "libcublasLt.so.12",
+          "bytes": 751775824,
+          "sha256": "974927b9af78cadc0412ea3ab296da791af02c2dd0de5a35b5f0fbb8dc5d0a4d"
+        },
+        {
+          "path": "libcudart.so.12",
+          "bytes": 728800,
+          "sha256": "c3a75b33af334a3486d197dbd1584a2985183ba4688d237a2be5f2f679329920"
+        },
+        {
+          "path": "libggml-base.so",
+          "bytes": 975104,
+          "sha256": "7016cfe9b05b455ec9b273c158d8817fce08dc974d21c8efa4cd8a2555120947"
+        },
+        {
+          "path": "libggml-base.so.1",
+          "bytes": 975104,
+          "sha256": "7016cfe9b05b455ec9b273c158d8817fce08dc974d21c8efa4cd8a2555120947"
+        },
+        {
+          "path": "libggml-base.so.1.1.1",
+          "bytes": 975104,
+          "sha256": "7016cfe9b05b455ec9b273c158d8817fce08dc974d21c8efa4cd8a2555120947"
+        },
+        {
+          "path": "libggml-cpu-alderlake.so",
+          "bytes": 1476176,
+          "sha256": "60fbdf080479f21082f67c16208368038593507f05ca23109763df82e833dea1"
+        },
+        {
+          "path": "libggml-cpu-cannonlake.so",
+          "bytes": 1663744,
+          "sha256": "8d6e48cbca5e5ff925b3563dac71cb7cc4bd9fbf677c231c549341de47762da3"
+        },
+        {
+          "path": "libggml-cpu-cascadelake.so",
+          "bytes": 1675736,
+          "sha256": "36776f1c69ea3b1267e861878c4154784270d74e2d8daedc175d17be3914b353"
+        },
+        {
+          "path": "libggml-cpu-cooperlake.so",
+          "bytes": 1675904,
+          "sha256": "0be5cf4c60b13a186af52bb13c0a401d2e11fe7af7f435b45387917432cbf7b5"
+        },
+        {
+          "path": "libggml-cpu-haswell.so",
+          "bytes": 1476176,
+          "sha256": "923137b3d29c018e6084808bc7bb1ac9af07f89c675e3da307e5cfeba2946393"
+        },
+        {
+          "path": "libggml-cpu-icelake.so",
+          "bytes": 1675736,
+          "sha256": "c9d38e24ef87812a09d1bfedd2f9717506f48c89ba61e18659510d9a195cf7c3"
+        },
+        {
+          "path": "libggml-cpu-ivybridge.so",
+          "bytes": 1399496,
+          "sha256": "59663f768a2b28ccb75f9ae20c32ede20af2a0de7ae4f6dd563f90ce110764f1"
+        },
+        {
+          "path": "libggml-cpu-piledriver.so",
+          "bytes": 1395416,
+          "sha256": "ba3c5a9759ad885aef407f92e2405ec38bd4683f7388e4dc97feb959301b02a8"
+        },
+        {
+          "path": "libggml-cpu-sandybridge.so",
+          "bytes": 1376960,
+          "sha256": "b60e8b45dae94246761a4d151d5d5458caa193dae66b59ea97c12fedef8657ce"
+        },
+        {
+          "path": "libggml-cpu-sapphirerapids.so",
+          "bytes": 1951688,
+          "sha256": "c210cc385ae614872872a8e3fd7cb52c87fdf0800fad4928d74ddb0f060bc5f1"
+        },
+        {
+          "path": "libggml-cpu-skylakex.so",
+          "bytes": 1663744,
+          "sha256": "258d2d79985da441c0e4839a3a53ab733e2b64eaebed5293c8cfdb3c2695ed55"
+        },
+        {
+          "path": "libggml-cpu-sse42.so",
+          "bytes": 1046040,
+          "sha256": "d8143c40eb565655a6c492e61c7d74b3cd51b74f4707fbc80b754eeac2a3c4f4"
+        },
+        {
+          "path": "libggml-cpu-x64.so",
+          "bytes": 1046160,
+          "sha256": "b0a54fc0c5813bcec5d8262800714673e72e9e3a9ecd396c12f46ec028d83143"
+        },
+        {
+          "path": "libggml-cpu-zen4.so",
+          "bytes": 1675904,
+          "sha256": "31ca87a4ea0ff4d40fb488aaa065f8d2927bb6ff7934ebdf4fbdd1ed2823e2f7"
+        },
+        {
+          "path": "libggml-cuda.so",
+          "bytes": 232038080,
+          "sha256": "29a836fca8aaec92e183480f2e001c7a25de9c9b287037e2cd5d22ade1eb873b"
+        },
+        {
+          "path": "libggml-vulkan.so",
+          "bytes": 46810752,
+          "sha256": "3b41e2767757ec57f144feb3dbe61e1cfaa19a63f6571ff43caab07e1e7a1e5d"
+        },
+        {
+          "path": "libggml.so",
+          "bytes": 55960,
+          "sha256": "07417574e474d97b6fef5d1547bd1b42d1b522e8211ead402cd04cc71782dbc7"
+        },
+        {
+          "path": "libggml.so.1",
+          "bytes": 55960,
+          "sha256": "07417574e474d97b6fef5d1547bd1b42d1b522e8211ead402cd04cc71782dbc7"
+        },
+        {
+          "path": "libggml.so.1.1.1",
+          "bytes": 55960,
+          "sha256": "07417574e474d97b6fef5d1547bd1b42d1b522e8211ead402cd04cc71782dbc7"
+        },
+        {
+          "path": "libllama-common.so",
+          "bytes": 6981016,
+          "sha256": "ae61b73d60fda6f762c8b2ff9f2bfdb6dc05ebc422b57d351cfd266eb5d50304"
+        },
+        {
+          "path": "libllama-common.so.1",
+          "bytes": 6981016,
+          "sha256": "ae61b73d60fda6f762c8b2ff9f2bfdb6dc05ebc422b57d351cfd266eb5d50304"
+        },
+        {
+          "path": "libllama-common.so.1.1.0",
+          "bytes": 6981016,
+          "sha256": "ae61b73d60fda6f762c8b2ff9f2bfdb6dc05ebc422b57d351cfd266eb5d50304"
+        },
+        {
+          "path": "libllama-server-impl.so",
+          "bytes": 7731600,
+          "sha256": "b69a7e9aeea40a0e11dc8bb798ecd68375669371fd51751342ba0eb66ee65ce4"
+        },
+        {
+          "path": "libllama.so",
+          "bytes": 6201144,
+          "sha256": "48ecb8f3e2ddd298c10c6e41c077d042521e5e8f079e7f320e9633d34a536431"
+        },
+        {
+          "path": "libllama.so.1",
+          "bytes": 6201144,
+          "sha256": "48ecb8f3e2ddd298c10c6e41c077d042521e5e8f079e7f320e9633d34a536431"
+        },
+        {
+          "path": "libllama.so.1.1.0",
+          "bytes": 6201144,
+          "sha256": "48ecb8f3e2ddd298c10c6e41c077d042521e5e8f079e7f320e9633d34a536431"
+        },
+        {
+          "path": "libmtmd.so",
+          "bytes": 3020304,
+          "sha256": "7d12f41e76a90beb4f20f2cb06b0e929bb730b889ebef69f9542a7435216fb6d"
+        },
+        {
+          "path": "libmtmd.so.1",
+          "bytes": 3020304,
+          "sha256": "7d12f41e76a90beb4f20f2cb06b0e929bb730b889ebef69f9542a7435216fb6d"
+        },
+        {
+          "path": "libmtmd.so.1.1.0",
+          "bytes": 3020304,
+          "sha256": "7d12f41e76a90beb4f20f2cb06b0e929bb730b889ebef69f9542a7435216fb6d"
+        },
+        {
+          "path": "llama-LICENSE.txt",
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "path": "llama-server",
+          "bytes": 30872,
+          "sha256": "ddbcd74b44e0dfbc6c7ee3ee42a78d10963d1c45cb40482dec072b065d1d3c54"
+        },
+        {
+          "path": "NVIDIA-CUDA-EULA.html",
+          "bytes": 103460,
+          "sha256": "6722d4c310a2ec9ad869ede3371a648fe2cfc2baaf8e1ece2c35e1dccc05752c"
+        },
+        {
+          "path": "PortalAI-LICENSE.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "ThirdParty-Notices.txt",
+          "bytes": 429,
+          "sha256": "97f3b5dde27c946e5b41a2126102d2a29dc41def4157d3acd15558de08bf94b0"
+        }
+      ],
+      "generation": 2,
+      "status": "experimental-opt-in",
+      "default_enabled": false,
+      "physical_gpu_inference_tested": false,
+      "hardware_acceptance_passed": false
+    },
+    "darwin-arm64": {
+      "id": "native-streaming-v2-mac-arm64",
+      "directory": "Runtime/NativeStreamingV2/Mac-arm64",
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Mac-arm64-r92.zip",
+      "bytes": 19684331,
+      "sha256": "6c2d737091b01b2a26be08b061e5334d116b7c02163d239b52eb9d88ccaa5f14",
+      "members": [
+        {
+          "path": "build-receipt.json",
+          "bytes": 13632,
+          "sha256": "b9fecf0f339eeeeac87262b9219646ed93fb8da0b77b6915d6cf777f9b2cf2fb"
+        },
+        {
+          "path": "libggml-base.1.1.1.dylib",
+          "bytes": 828752,
+          "sha256": "ef4243e3f13cea66fbea60b6adbe9393924a8043721da3d4d975ea0a15c21f2b"
+        },
+        {
+          "path": "libggml-base.1.dylib",
+          "bytes": 828752,
+          "sha256": "ef4243e3f13cea66fbea60b6adbe9393924a8043721da3d4d975ea0a15c21f2b"
+        },
+        {
+          "path": "libggml-base.dylib",
+          "bytes": 828800,
+          "sha256": "77f3304eb4a2744889a39d0ef4a4c25f7a4f40d45a857168f34ca9f659570738"
+        },
+        {
+          "path": "libggml-blas.so",
+          "bytes": 76848,
+          "sha256": "aca5d02a4b4e9c8c15e735587cc7515823023564a3b6e4bd687949a64080b4e6"
+        },
+        {
+          "path": "libggml-cpu.so",
+          "bytes": 994768,
+          "sha256": "abb94230d8cd8d66a1b4792b2d9e792fd665037d0a6cd914a586b1d593deb2ce"
+        },
+        {
+          "path": "libggml-metal.so",
+          "bytes": 6152864,
+          "sha256": "b64fbc32835a30f8c9e5019545f6ff04ed77309ff8d9f396ce9b7c233d97ade6"
+        },
+        {
+          "path": "libggml.1.1.1.dylib",
+          "bytes": 78528,
+          "sha256": "bb0973f516758bd6237a1201517467be8786e9d454c35eeaf4df2f5fa2986e6f"
+        },
+        {
+          "path": "libggml.1.dylib",
+          "bytes": 78528,
+          "sha256": "bb0973f516758bd6237a1201517467be8786e9d454c35eeaf4df2f5fa2986e6f"
+        },
+        {
+          "path": "libggml.dylib",
+          "bytes": 78576,
+          "sha256": "55d0c38962441598410218f2e7e41c926ed3f872db2f4f4048b226afdde5fa71"
+        },
+        {
+          "path": "libllama-common.1.1.0.dylib",
+          "bytes": 5863328,
+          "sha256": "9534857183e736d72c28b1f1045fbe39115943f81a1a57b6282496ffd60dd01a"
+        },
+        {
+          "path": "libllama-common.1.dylib",
+          "bytes": 5863328,
+          "sha256": "9534857183e736d72c28b1f1045fbe39115943f81a1a57b6282496ffd60dd01a"
+        },
+        {
+          "path": "libllama-common.dylib",
+          "bytes": 5863360,
+          "sha256": "9d7b82bac4085f67d3163cf7c163be008e2cfb46500be9286a20649dd7bc8541"
+        },
+        {
+          "path": "libllama-server-impl.dylib",
+          "bytes": 6973680,
+          "sha256": "cb5df6c7a43811745ed4ab61ad025bcc686cda6710d7e0e08e7afc90d8b8db81"
+        },
+        {
+          "path": "libllama.1.1.0.dylib",
+          "bytes": 4222528,
+          "sha256": "b3696859ab0b54d709aa79781b936826e23f4c7b36ac52f4d18881678941b8ba"
+        },
+        {
+          "path": "libllama.1.dylib",
+          "bytes": 4222528,
+          "sha256": "b3696859ab0b54d709aa79781b936826e23f4c7b36ac52f4d18881678941b8ba"
+        },
+        {
+          "path": "libllama.dylib",
+          "bytes": 4222576,
+          "sha256": "7487030c924d8610f346fc537b944e42ef7527827408892f471ce8acfc3980c0"
+        },
+        {
+          "path": "libmtmd.1.1.0.dylib",
+          "bytes": 2212576,
+          "sha256": "871ad85eef964d5eab9283a2e0317f680f6c156a11db8eab56d0398af1e39fbc"
+        },
+        {
+          "path": "libmtmd.1.dylib",
+          "bytes": 2212576,
+          "sha256": "871ad85eef964d5eab9283a2e0317f680f6c156a11db8eab56d0398af1e39fbc"
+        },
+        {
+          "path": "libmtmd.dylib",
+          "bytes": 2212624,
+          "sha256": "ba303e54a4ecf3faf03350ab551fb131f692b035b11c9cca212a7c305c901770"
+        },
+        {
+          "path": "llama-LICENSE.txt",
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "path": "llama-server",
+          "bytes": 51616,
+          "sha256": "ed7d98fedbfd58500517b9c8db394901f87d046639da9c7aba06c377efcf0a6d"
+        },
+        {
+          "path": "PortalAI-LICENSE.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "ThirdParty-Notices.txt",
+          "bytes": 317,
+          "sha256": "6b4cfa4190d45e41c31f9ac7b8f991cfd02ea832b2bfe3032592f024d9933ca2"
+        }
+      ],
+      "generation": 2,
+      "status": "experimental-opt-in",
+      "default_enabled": false,
+      "physical_gpu_inference_tested": false,
+      "hardware_acceptance_passed": false
+    },
+    "darwin-aarch64": {
+      "id": "native-streaming-v2-mac-arm64",
+      "directory": "Runtime/NativeStreamingV2/Mac-arm64",
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Mac-arm64-r92.zip",
+      "bytes": 19684331,
+      "sha256": "6c2d737091b01b2a26be08b061e5334d116b7c02163d239b52eb9d88ccaa5f14",
+      "members": [
+        {
+          "path": "build-receipt.json",
+          "bytes": 13632,
+          "sha256": "b9fecf0f339eeeeac87262b9219646ed93fb8da0b77b6915d6cf777f9b2cf2fb"
+        },
+        {
+          "path": "libggml-base.1.1.1.dylib",
+          "bytes": 828752,
+          "sha256": "ef4243e3f13cea66fbea60b6adbe9393924a8043721da3d4d975ea0a15c21f2b"
+        },
+        {
+          "path": "libggml-base.1.dylib",
+          "bytes": 828752,
+          "sha256": "ef4243e3f13cea66fbea60b6adbe9393924a8043721da3d4d975ea0a15c21f2b"
+        },
+        {
+          "path": "libggml-base.dylib",
+          "bytes": 828800,
+          "sha256": "77f3304eb4a2744889a39d0ef4a4c25f7a4f40d45a857168f34ca9f659570738"
+        },
+        {
+          "path": "libggml-blas.so",
+          "bytes": 76848,
+          "sha256": "aca5d02a4b4e9c8c15e735587cc7515823023564a3b6e4bd687949a64080b4e6"
+        },
+        {
+          "path": "libggml-cpu.so",
+          "bytes": 994768,
+          "sha256": "abb94230d8cd8d66a1b4792b2d9e792fd665037d0a6cd914a586b1d593deb2ce"
+        },
+        {
+          "path": "libggml-metal.so",
+          "bytes": 6152864,
+          "sha256": "b64fbc32835a30f8c9e5019545f6ff04ed77309ff8d9f396ce9b7c233d97ade6"
+        },
+        {
+          "path": "libggml.1.1.1.dylib",
+          "bytes": 78528,
+          "sha256": "bb0973f516758bd6237a1201517467be8786e9d454c35eeaf4df2f5fa2986e6f"
+        },
+        {
+          "path": "libggml.1.dylib",
+          "bytes": 78528,
+          "sha256": "bb0973f516758bd6237a1201517467be8786e9d454c35eeaf4df2f5fa2986e6f"
+        },
+        {
+          "path": "libggml.dylib",
+          "bytes": 78576,
+          "sha256": "55d0c38962441598410218f2e7e41c926ed3f872db2f4f4048b226afdde5fa71"
+        },
+        {
+          "path": "libllama-common.1.1.0.dylib",
+          "bytes": 5863328,
+          "sha256": "9534857183e736d72c28b1f1045fbe39115943f81a1a57b6282496ffd60dd01a"
+        },
+        {
+          "path": "libllama-common.1.dylib",
+          "bytes": 5863328,
+          "sha256": "9534857183e736d72c28b1f1045fbe39115943f81a1a57b6282496ffd60dd01a"
+        },
+        {
+          "path": "libllama-common.dylib",
+          "bytes": 5863360,
+          "sha256": "9d7b82bac4085f67d3163cf7c163be008e2cfb46500be9286a20649dd7bc8541"
+        },
+        {
+          "path": "libllama-server-impl.dylib",
+          "bytes": 6973680,
+          "sha256": "cb5df6c7a43811745ed4ab61ad025bcc686cda6710d7e0e08e7afc90d8b8db81"
+        },
+        {
+          "path": "libllama.1.1.0.dylib",
+          "bytes": 4222528,
+          "sha256": "b3696859ab0b54d709aa79781b936826e23f4c7b36ac52f4d18881678941b8ba"
+        },
+        {
+          "path": "libllama.1.dylib",
+          "bytes": 4222528,
+          "sha256": "b3696859ab0b54d709aa79781b936826e23f4c7b36ac52f4d18881678941b8ba"
+        },
+        {
+          "path": "libllama.dylib",
+          "bytes": 4222576,
+          "sha256": "7487030c924d8610f346fc537b944e42ef7527827408892f471ce8acfc3980c0"
+        },
+        {
+          "path": "libmtmd.1.1.0.dylib",
+          "bytes": 2212576,
+          "sha256": "871ad85eef964d5eab9283a2e0317f680f6c156a11db8eab56d0398af1e39fbc"
+        },
+        {
+          "path": "libmtmd.1.dylib",
+          "bytes": 2212576,
+          "sha256": "871ad85eef964d5eab9283a2e0317f680f6c156a11db8eab56d0398af1e39fbc"
+        },
+        {
+          "path": "libmtmd.dylib",
+          "bytes": 2212624,
+          "sha256": "ba303e54a4ecf3faf03350ab551fb131f692b035b11c9cca212a7c305c901770"
+        },
+        {
+          "path": "llama-LICENSE.txt",
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "path": "llama-server",
+          "bytes": 51616,
+          "sha256": "ed7d98fedbfd58500517b9c8db394901f87d046639da9c7aba06c377efcf0a6d"
+        },
+        {
+          "path": "PortalAI-LICENSE.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "ThirdParty-Notices.txt",
+          "bytes": 317,
+          "sha256": "6b4cfa4190d45e41c31f9ac7b8f991cfd02ea832b2bfe3032592f024d9933ca2"
+        }
+      ],
+      "generation": 2,
+      "status": "experimental-opt-in",
+      "default_enabled": false,
+      "physical_gpu_inference_tested": false,
+      "hardware_acceptance_passed": false
+    },
+    "darwin-amd64": {
+      "id": "native-streaming-v2-mac-x64",
+      "directory": "Runtime/NativeStreamingV2/Mac-x64",
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Mac-x64-r92.zip",
+      "bytes": 29360739,
+      "sha256": "9c4af5b52b6a4fc129828b38d966d6751a35391cc0d3f02aae2729977b0ac74e",
+      "members": [
+        {
+          "path": "build-receipt.json",
+          "bytes": 15812,
+          "sha256": "f6fecdd373b96824496023b0ccfa55980218a1a603d55132f18e0b6eba97a4af"
+        },
+        {
+          "path": "libggml-base.1.1.1.dylib",
+          "bytes": 795808,
+          "sha256": "e77393b3e894657da1952ef58f7e23f9e11af52f795d136842de31909c156e93"
+        },
+        {
+          "path": "libggml-base.1.dylib",
+          "bytes": 795808,
+          "sha256": "e77393b3e894657da1952ef58f7e23f9e11af52f795d136842de31909c156e93"
+        },
+        {
+          "path": "libggml-base.dylib",
+          "bytes": 795856,
+          "sha256": "fc4aaa70ea5997c4949d4fb7eb88a6cf9e5ebec342f6b2e5788414901aabb11c"
+        },
+        {
+          "path": "libggml-blas.so",
+          "bytes": 52304,
+          "sha256": "27c2b07935930f728bfa4a59d407255b1733a8fb10491ef985e49d3797cdc19c"
+        },
+        {
+          "path": "libggml-cpu-alderlake.so",
+          "bytes": 1635728,
+          "sha256": "720799b52e88aaacae38ebb67d0e0275d7d094b29d79a07f0ea2088b159a5c0e"
+        },
+        {
+          "path": "libggml-cpu-cannonlake.so",
+          "bytes": 1950432,
+          "sha256": "d61341b7e9dc731655ef49b026ee43a707f820a5e45f5d8f3fac7730e949c834"
+        },
+        {
+          "path": "libggml-cpu-cascadelake.so",
+          "bytes": 1922928,
+          "sha256": "82af1f185c2fcc396a750ba94a936b1dff689e09579c3cb51aec10330876f7e5"
+        },
+        {
+          "path": "libggml-cpu-cooperlake.so",
+          "bytes": 1923040,
+          "sha256": "2c8b1c848e3a679b987c1086f9911d063866d3e827c29f381582832baa6b92a7"
+        },
+        {
+          "path": "libggml-cpu-haswell.so",
+          "bytes": 1643984,
+          "sha256": "f1133c151a3d8df237223977f014747b258e36cda1715e5684d1d7a5c6b45a8e"
+        },
+        {
+          "path": "libggml-cpu-icelake.so",
+          "bytes": 1931168,
+          "sha256": "ef26a19cde5c9f70a6fe4b6b390449c0744788acb83b4ec559c351e96a8f2c17"
+        },
+        {
+          "path": "libggml-cpu-ivybridge.so",
+          "bytes": 1492384,
+          "sha256": "e7cb145bd7f164b504c072433a2d76d7ebbf120b1d20d701c4384751f2fd1a5d"
+        },
+        {
+          "path": "libggml-cpu-piledriver.so",
+          "bytes": 1500544,
+          "sha256": "655cbe085d563029f631f199c59507bbb32e15b5299c82e7b7c90c267761c5b6"
+        },
+        {
+          "path": "libggml-cpu-sandybridge.so",
+          "bytes": 1503104,
+          "sha256": "ae7128ce287c940e2567825e2731985a1a56ddc15804891c8e166b97b8dc3e41"
+        },
+        {
+          "path": "libggml-cpu-sapphirerapids.so",
+          "bytes": 2157616,
+          "sha256": "c339afc125252bf141d487371c07d8c7fcbcf50e857722177435e69282f9169d"
+        },
+        {
+          "path": "libggml-cpu-skylakex.so",
+          "bytes": 1946304,
+          "sha256": "d8e2131b54b991bd7f181336580f1c6f2f1381a04b8e1a0aeb3ac77930fbe84e"
+        },
+        {
+          "path": "libggml-cpu-sse42.so",
+          "bytes": 1108752,
+          "sha256": "f1879663930c327cd66677acff74bb45b7eb60a5f38c2c746d43ad9d12321d89"
+        },
+        {
+          "path": "libggml-cpu-x64.so",
+          "bytes": 1112880,
+          "sha256": "5f24a8dd8de5a2511128448a30f17e66c3bc7b77aad0b507eff9028b0d6ea1f3"
+        },
+        {
+          "path": "libggml-cpu-zen4.so",
+          "bytes": 1927168,
+          "sha256": "56ad5c17c9814cced339f9f707f4031eecec828eae3b46413bb703e02b3def7c"
+        },
+        {
+          "path": "libggml-metal.so",
+          "bytes": 6142112,
+          "sha256": "dffb637f55c0ae370310c0633aef56c109467610d9e1d918077bf7679db87fe4"
+        },
+        {
+          "path": "libggml.1.1.1.dylib",
+          "bytes": 57776,
+          "sha256": "1d1ed6c2042bf3024181a34e79651878858f3e316004246ebb9481c3468d8873"
+        },
+        {
+          "path": "libggml.1.dylib",
+          "bytes": 57776,
+          "sha256": "1d1ed6c2042bf3024181a34e79651878858f3e316004246ebb9481c3468d8873"
+        },
+        {
+          "path": "libggml.dylib",
+          "bytes": 57824,
+          "sha256": "5bfe34a6ebb7d924103c9ce21096abdf1b54cf75ffde13609c21bfe0dae642cd"
+        },
+        {
+          "path": "libllama-common.1.1.0.dylib",
+          "bytes": 6212912,
+          "sha256": "f88517958f1cc58c9b951307ca2d3bd9b0e065e55f6df6af3f0241d1ff35db62"
+        },
+        {
+          "path": "libllama-common.1.dylib",
+          "bytes": 6212912,
+          "sha256": "f88517958f1cc58c9b951307ca2d3bd9b0e065e55f6df6af3f0241d1ff35db62"
+        },
+        {
+          "path": "libllama-common.dylib",
+          "bytes": 6212944,
+          "sha256": "df5d9e8eb456fae05d2318e86f34ec5a0b9a1b86e33df487d7e27fafaf4dfdbe"
+        },
+        {
+          "path": "libllama-server-impl.dylib",
+          "bytes": 7320832,
+          "sha256": "73bb7c8b3a909cc524ead6a752334df6c6d366b0c5e3f71ff31378df93f71fa5"
+        },
+        {
+          "path": "libllama.1.1.0.dylib",
+          "bytes": 4650560,
+          "sha256": "1224e9df00f436c1029e40309fe9e52a72dcbf10055a9c1ac828a3c2dee38e7c"
+        },
+        {
+          "path": "libllama.1.dylib",
+          "bytes": 4650560,
+          "sha256": "1224e9df00f436c1029e40309fe9e52a72dcbf10055a9c1ac828a3c2dee38e7c"
+        },
+        {
+          "path": "libllama.dylib",
+          "bytes": 4650608,
+          "sha256": "b13c9f14a107035d309e9cf97e983afbe5856b132ce80be1f68896c50986f046"
+        },
+        {
+          "path": "libmtmd.1.1.0.dylib",
+          "bytes": 2459728,
+          "sha256": "a3168ad0167a21c95c2869549b30a1c6b1d673920320dc09a5c0808207f2c20b"
+        },
+        {
+          "path": "libmtmd.1.dylib",
+          "bytes": 2459728,
+          "sha256": "a3168ad0167a21c95c2869549b30a1c6b1d673920320dc09a5c0808207f2c20b"
+        },
+        {
+          "path": "libmtmd.dylib",
+          "bytes": 2459776,
+          "sha256": "0d3063954d04be3ad2c09f162401df6f923e938a3b4088519ef6080f6a551a96"
+        },
+        {
+          "path": "llama-LICENSE.txt",
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "path": "llama-server",
+          "bytes": 35104,
+          "sha256": "1f7c526b291e4d1ba6badfe813c94ecb91c185c5afe625d6be47c481db6fd612"
+        },
+        {
+          "path": "PortalAI-LICENSE.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "ThirdParty-Notices.txt",
+          "bytes": 317,
+          "sha256": "6b4cfa4190d45e41c31f9ac7b8f991cfd02ea832b2bfe3032592f024d9933ca2"
+        }
+      ],
+      "generation": 2,
+      "status": "experimental-opt-in",
+      "default_enabled": false,
+      "physical_gpu_inference_tested": false,
+      "hardware_acceptance_passed": false
+    },
+    "darwin-x86_64": {
+      "id": "native-streaming-v2-mac-x64",
+      "directory": "Runtime/NativeStreamingV2/Mac-x64",
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Mac-x64-r92.zip",
+      "bytes": 29360739,
+      "sha256": "9c4af5b52b6a4fc129828b38d966d6751a35391cc0d3f02aae2729977b0ac74e",
+      "members": [
+        {
+          "path": "build-receipt.json",
+          "bytes": 15812,
+          "sha256": "f6fecdd373b96824496023b0ccfa55980218a1a603d55132f18e0b6eba97a4af"
+        },
+        {
+          "path": "libggml-base.1.1.1.dylib",
+          "bytes": 795808,
+          "sha256": "e77393b3e894657da1952ef58f7e23f9e11af52f795d136842de31909c156e93"
+        },
+        {
+          "path": "libggml-base.1.dylib",
+          "bytes": 795808,
+          "sha256": "e77393b3e894657da1952ef58f7e23f9e11af52f795d136842de31909c156e93"
+        },
+        {
+          "path": "libggml-base.dylib",
+          "bytes": 795856,
+          "sha256": "fc4aaa70ea5997c4949d4fb7eb88a6cf9e5ebec342f6b2e5788414901aabb11c"
+        },
+        {
+          "path": "libggml-blas.so",
+          "bytes": 52304,
+          "sha256": "27c2b07935930f728bfa4a59d407255b1733a8fb10491ef985e49d3797cdc19c"
+        },
+        {
+          "path": "libggml-cpu-alderlake.so",
+          "bytes": 1635728,
+          "sha256": "720799b52e88aaacae38ebb67d0e0275d7d094b29d79a07f0ea2088b159a5c0e"
+        },
+        {
+          "path": "libggml-cpu-cannonlake.so",
+          "bytes": 1950432,
+          "sha256": "d61341b7e9dc731655ef49b026ee43a707f820a5e45f5d8f3fac7730e949c834"
+        },
+        {
+          "path": "libggml-cpu-cascadelake.so",
+          "bytes": 1922928,
+          "sha256": "82af1f185c2fcc396a750ba94a936b1dff689e09579c3cb51aec10330876f7e5"
+        },
+        {
+          "path": "libggml-cpu-cooperlake.so",
+          "bytes": 1923040,
+          "sha256": "2c8b1c848e3a679b987c1086f9911d063866d3e827c29f381582832baa6b92a7"
+        },
+        {
+          "path": "libggml-cpu-haswell.so",
+          "bytes": 1643984,
+          "sha256": "f1133c151a3d8df237223977f014747b258e36cda1715e5684d1d7a5c6b45a8e"
+        },
+        {
+          "path": "libggml-cpu-icelake.so",
+          "bytes": 1931168,
+          "sha256": "ef26a19cde5c9f70a6fe4b6b390449c0744788acb83b4ec559c351e96a8f2c17"
+        },
+        {
+          "path": "libggml-cpu-ivybridge.so",
+          "bytes": 1492384,
+          "sha256": "e7cb145bd7f164b504c072433a2d76d7ebbf120b1d20d701c4384751f2fd1a5d"
+        },
+        {
+          "path": "libggml-cpu-piledriver.so",
+          "bytes": 1500544,
+          "sha256": "655cbe085d563029f631f199c59507bbb32e15b5299c82e7b7c90c267761c5b6"
+        },
+        {
+          "path": "libggml-cpu-sandybridge.so",
+          "bytes": 1503104,
+          "sha256": "ae7128ce287c940e2567825e2731985a1a56ddc15804891c8e166b97b8dc3e41"
+        },
+        {
+          "path": "libggml-cpu-sapphirerapids.so",
+          "bytes": 2157616,
+          "sha256": "c339afc125252bf141d487371c07d8c7fcbcf50e857722177435e69282f9169d"
+        },
+        {
+          "path": "libggml-cpu-skylakex.so",
+          "bytes": 1946304,
+          "sha256": "d8e2131b54b991bd7f181336580f1c6f2f1381a04b8e1a0aeb3ac77930fbe84e"
+        },
+        {
+          "path": "libggml-cpu-sse42.so",
+          "bytes": 1108752,
+          "sha256": "f1879663930c327cd66677acff74bb45b7eb60a5f38c2c746d43ad9d12321d89"
+        },
+        {
+          "path": "libggml-cpu-x64.so",
+          "bytes": 1112880,
+          "sha256": "5f24a8dd8de5a2511128448a30f17e66c3bc7b77aad0b507eff9028b0d6ea1f3"
+        },
+        {
+          "path": "libggml-cpu-zen4.so",
+          "bytes": 1927168,
+          "sha256": "56ad5c17c9814cced339f9f707f4031eecec828eae3b46413bb703e02b3def7c"
+        },
+        {
+          "path": "libggml-metal.so",
+          "bytes": 6142112,
+          "sha256": "dffb637f55c0ae370310c0633aef56c109467610d9e1d918077bf7679db87fe4"
+        },
+        {
+          "path": "libggml.1.1.1.dylib",
+          "bytes": 57776,
+          "sha256": "1d1ed6c2042bf3024181a34e79651878858f3e316004246ebb9481c3468d8873"
+        },
+        {
+          "path": "libggml.1.dylib",
+          "bytes": 57776,
+          "sha256": "1d1ed6c2042bf3024181a34e79651878858f3e316004246ebb9481c3468d8873"
+        },
+        {
+          "path": "libggml.dylib",
+          "bytes": 57824,
+          "sha256": "5bfe34a6ebb7d924103c9ce21096abdf1b54cf75ffde13609c21bfe0dae642cd"
+        },
+        {
+          "path": "libllama-common.1.1.0.dylib",
+          "bytes": 6212912,
+          "sha256": "f88517958f1cc58c9b951307ca2d3bd9b0e065e55f6df6af3f0241d1ff35db62"
+        },
+        {
+          "path": "libllama-common.1.dylib",
+          "bytes": 6212912,
+          "sha256": "f88517958f1cc58c9b951307ca2d3bd9b0e065e55f6df6af3f0241d1ff35db62"
+        },
+        {
+          "path": "libllama-common.dylib",
+          "bytes": 6212944,
+          "sha256": "df5d9e8eb456fae05d2318e86f34ec5a0b9a1b86e33df487d7e27fafaf4dfdbe"
+        },
+        {
+          "path": "libllama-server-impl.dylib",
+          "bytes": 7320832,
+          "sha256": "73bb7c8b3a909cc524ead6a752334df6c6d366b0c5e3f71ff31378df93f71fa5"
+        },
+        {
+          "path": "libllama.1.1.0.dylib",
+          "bytes": 4650560,
+          "sha256": "1224e9df00f436c1029e40309fe9e52a72dcbf10055a9c1ac828a3c2dee38e7c"
+        },
+        {
+          "path": "libllama.1.dylib",
+          "bytes": 4650560,
+          "sha256": "1224e9df00f436c1029e40309fe9e52a72dcbf10055a9c1ac828a3c2dee38e7c"
+        },
+        {
+          "path": "libllama.dylib",
+          "bytes": 4650608,
+          "sha256": "b13c9f14a107035d309e9cf97e983afbe5856b132ce80be1f68896c50986f046"
+        },
+        {
+          "path": "libmtmd.1.1.0.dylib",
+          "bytes": 2459728,
+          "sha256": "a3168ad0167a21c95c2869549b30a1c6b1d673920320dc09a5c0808207f2c20b"
+        },
+        {
+          "path": "libmtmd.1.dylib",
+          "bytes": 2459728,
+          "sha256": "a3168ad0167a21c95c2869549b30a1c6b1d673920320dc09a5c0808207f2c20b"
+        },
+        {
+          "path": "libmtmd.dylib",
+          "bytes": 2459776,
+          "sha256": "0d3063954d04be3ad2c09f162401df6f923e938a3b4088519ef6080f6a551a96"
+        },
+        {
+          "path": "llama-LICENSE.txt",
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "path": "llama-server",
+          "bytes": 35104,
+          "sha256": "1f7c526b291e4d1ba6badfe813c94ecb91c185c5afe625d6be47c481db6fd612"
+        },
+        {
+          "path": "PortalAI-LICENSE.txt",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "ThirdParty-Notices.txt",
+          "bytes": 317,
+          "sha256": "6b4cfa4190d45e41c31f9ac7b8f991cfd02ea832b2bfe3032592f024d9933ca2"
+        }
+      ],
+      "generation": 2,
+      "status": "experimental-opt-in",
+      "default_enabled": false,
+      "physical_gpu_inference_tested": false,
+      "hardware_acceptance_passed": false
+    }
+  }
 }

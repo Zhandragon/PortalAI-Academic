@@ -1,0 +1,126 @@
+PortalAI r92 live-test supplement â€” December 2, 2026
+
+Limited live checks of Full-edition installed weights on one Windows RTX 3090 / 32 GiB RAM host. Early runs used four CPU threads with other activity; later runs used twelve after the computer became available. Individual cases record diagnostic overrides and source provenance..
+
+glm-v2-bounded-pages: DID NOT PASS
+  Limitation: Test-only 9 GiB working set cap and one-token microbatch; owned engine terminated at the 360-second request deadline.
+  ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)
+
+glm-v2-corrected-mtp: DID NOT PASS
+  Limitation: Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.
+  ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)
+
+glm-v2-corrected-mtp-batch: PASS
+  Are you there? Answer in one short sentence. => "Yes, I'm here and ready to help!" (582.16 s)
+  What is 2 + 3? Answer only the number. => '5' (415.55 s)
+  Limitation: Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.
+
+glm-v2-hybrid-mtp: DID NOT PASS
+  Test stopped: Available RAM stayed below 4 GiB
+
+glm-v2-packaged-cpu-hybrid: DID NOT PASS
+  What is 2 + 3? Answer only the number. => '5' (666.78 s)
+  Limitation: The first answer passed, then the available-RAM watchdog stopped the follow-up. The production Windows residency reserve was raised from 5 to 7 GiB; the new headroom case uses that final reserve.
+  Test stopped: Available RAM stayed below 4 GiB
+
+glm-v2-packaged-cpu-hybrid-headroom: PASS
+  What is 2 + 3? Answer only the number. => '5' (679.36 s)
+  What is 2 + 3? Answer only the number. => '5' (381.39 s)
+
+glm-v2-packaged-cpu-share: DID NOT PASS
+  Limitation: Intentionally stopped: CPU share 1 with a single-token microbatch sent all cold experts to CPU and did not exercise mixed CPU/GPU experts. Replaced by the 25% hybrid check.
+  ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)
+
+glm-v2-packaged-mtp: PASS
+  Are you there? Answer in one short sentence. => "Yes, I'm here and ready to help!" (661.88 s)
+  What is 2 + 3? Answer only the number. => '5' (477.88 s)
+
+glm-v2-small-prefill: DID NOT PASS
+  Test stopped: Available RAM stayed below 4 GiB
+
+glm-v2-staged-mtp: DID NOT PASS
+  Limitation: Inference overlapped Linux archive packaging. The available-RAM guard stopped the owned process after partial visible output; final packaged tests run after archive packaging finishes. Background draft uploads may continue; timings are not controlled benchmarks.
+  Test stopped: Available RAM stayed below 4 GiB
+
+qwen-v1-resident: DID NOT PASS
+  Test stopped: Available RAM stayed below 4 GiB
+
+qwen-v1-stream: PASS
+  Are you there? Answer in one short sentence. => 'Yes, I am here.' (8.11 s)
+  What is 2 + 3? Answer only the number. => '5' (4.86 s)
+
+qwen-v2-final-cpu-proof: PASS
+  Are you there? Answer in one short sentence. => 'Yes, I am here.' (3.53 s)
+  What is 2 + 3? Answer only the number. => '5' (1.14 s)
+  Limitation: Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.
+
+qwen-v2-final-policy: DID NOT PASS
+  NativeChat worker: 'I could not finish this request. Blocker: RuntimeError: Nice used the bounded reasoning continuations without reaching a complete answer. Its working checkpoints and tool results are saved; send a follow-up to continue or narrow the unresolved step.\n\nNext: send a follow-up to continue. The saved working state and recent results are supplied automatically. Any action with an uncertain outcome needs review before retrying.'
+  Limitation: Mixed installed/candidate Python source due to the earlier harness path bug; excluded from final acceptance.
+  AssertionError('GUI worker did not finish a useful reply')
+
+qwen-v2-gui-budgeted: PASS
+  NativeChat worker: 'Yes, I am here.'
+
+qwen-v2-gui-worker: DID NOT PASS
+  Limitation: Test fixture lacked its public BootstrapPython dependency; inference was not attempted.
+  FileNotFoundError('PortableAI bundled Python runtime is missing: E:\\PortalAI-Streaming-Work\\live-r92\\qwen-v2-gui-worker\\empty-profile\\Runtime\\BootstrapPython\\python.exe. See the platform installer guide in Documentation/.')
+
+qwen-v2-gui-worker-fixed: DID NOT PASS
+  NativeChat worker: 'Are you there? Answer in one short sentence. Do not use tools.'
+  Test stopped: Available RAM stayed below 4 GiB
+
+qwen-v2-hybrid: PASS
+  Are you there? Answer in one short sentence. => 'Yes, I am here.' (5.38 s)
+  What is 2 + 3? Answer only the number. => '5' (2.11 s)
+
+qwen-v2-packaged-default-worker: PASS
+  NativeChat worker: 'Yes, I am here.'
+  Follow-up: '5'
+
+qwen-v2-packaged-small-cache: PASS
+  Are you there? Answer in one short sentence. => 'Yes, I am here.' (6.3 s)
+  What is 2 + 3? Answer only the number. => '5' (3.14 s)
+
+qwen-v2-source-cpu0: PASS
+  NativeChat worker: 'Yes, I am here.'
+  Follow-up: '5'
+
+qwen-v2-staged-control: PASS
+  Are you there? Answer in one short sentence. => 'Yes, I am here.' (43.86 s)
+  What is 2 + 3? Answer only the number. => '5' (13.2 s)
+
+qwen-v2-staged-debug: DID NOT PASS
+  RuntimeError('Owned engine exited: 3221226505')
+
+qwen-v2-staged-small-cache: DID NOT PASS
+  RuntimeError('Owned engine exited: 3221226505')
+
+qwen-v2-staged2-small-cache: PASS
+  Are you there? Answer in one short sentence. => 'Yes, I am here.' (6.34 s)
+  What is 2 + 3? Answer only the number. => '5' (3.23 s)
+
+qwen-v2-staged2-sync: PASS
+  Are you there? Answer in one short sentence. => 'Yes, I am here.' (5.44 s)
+  What is 2 + 3? Answer only the number. => '5' (3.52 s)
+
+qwen-v2-staged2-worker: PASS
+  NativeChat worker: 'Yes, I am here.'
+  Follow-up: '5'
+
+qwen-v2-zero-cpu100: PASS
+  Are you there? Answer in one short sentence. => 'Yes, I am here.' (4.08 s)
+  What is 2 + 3? Answer only the number. => '5' (1.45 s)
+  Limitation: Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.
+
+qwen-v2-zero-gui: PASS
+  NativeChat worker: 'Yes, I am here.'
+  Follow-up: '5'
+  Limitation: Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.
+
+The initial unpublished r92 native candidate is superseded: CPU-routed experts use a valid zero-weight GPU slot; MTP uses a sufficient recurrent-state microbatch; batched prompt/MTP transfers use bounded expert caches with strided router IDs.
+Short responses and cold/warm file-cache differences are not a throughput or model-quality benchmark.
+The 4 GiB headroom watchdog belongs to the isolated test harness. It is not represented as a production runtime feature.
+Earlier final-package Qwen/MTP checks used a 5 GiB Windows residency reserve; the final CPU hybrid check uses the increased 7 GiB production reserve. Native binaries and inference algorithms are identical.
+The extension remains experimental and disabled by default.
+After inference, only the public updater plan was corrected to use an existing edition receipt before consulting a legacy manual. Six updater test suites passed; inference code and the closed-account guard are unchanged. Recorded inference-time source hashes are retained.

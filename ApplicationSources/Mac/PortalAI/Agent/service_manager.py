@@ -438,6 +438,9 @@ def _launch_direct_hidden(command_line: str, cwd: Path | str) -> int:
         )
         mode = "standard"
 
+    from streaming_host_memory import apply_owned_budget
+    apply_owned_budget(proc,root_dir())
+
     _worker_launch_log(
         f"DIRECT_OK pid={proc.pid} mode={mode} cwd={cwd_resolved!r} command={command_line!r}"
     )

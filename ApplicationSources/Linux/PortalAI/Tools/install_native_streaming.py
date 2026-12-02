@@ -26,10 +26,14 @@ def progress():
     return update
 
 def install_runtime(root=ROOT):
+    record=catalog(root)['runtimes'].get(runtime_key())
+    if not record:raise RuntimeError('No portable streaming runtime is packaged for this OS and architecture')
+    return install_runtime_record(record,root)
+
+def install_runtime_record(record,root=ROOT):
     from installer_core import checked_path,fetch
     from runtime_policy import require_space
-    root=Path(root);record=catalog(root)['runtimes'].get(runtime_key())
-    if not record:raise RuntimeError('No portable streaming runtime is packaged for this OS and architecture')
+    root=Path(root)
     target=checked_path(root,record['directory'])
     expected={r['path']:r for r in record['members']}
     if target.exists():
@@ -37,9 +41,12 @@ def install_runtime(root=ROOT):
             return {'installed':str(target),'reused':True}
         raise RuntimeError('An existing native runtime differs; update it with the reviewed application installer')
     require_space(root,record['bytes']+sum(r['bytes'] for r in expected.values())+1024**3)
-    cache=checked_path(root,'Runtime/NativeStreaming/.downloads')
+    runtime_home=Path(record['directory']).parent.as_posix()
+    if runtime_home not in ('Runtime/NativeStreaming','Runtime/NativeStreamingV2'):
+        raise ValueError('Unexpected native runtime namespace')
+    cache=checked_path(root,runtime_home+'/.downloads')
     file=fetch(record,cache,threading.Event(),progress())
-    stage=checked_path(root,'Runtime/NativeStreaming/.stage-'+uuid.uuid4().hex)
+    stage=checked_path(root,runtime_home+'/.stage-'+uuid.uuid4().hex)
     stage.mkdir(parents=True)
     try:
         with zipfile.ZipFile(file) as archive:
@@ -95,18 +102,24 @@ def install_selection(selection,root=ROOT):
     if len(models)!=len(set(models)) or set(models)-known:raise ValueError('Unknown optional streaming model')
     if models and selection.get('accepted') is not True:raise ValueError('Review the selected model licenses first')
     if selection.get('runtime') or models:install_runtime(root)
+    if selection.get('runtime_v2'):
+        from manage_streaming_update import install
+        install(root)
     for model in models:install_model(model,accepted=True,root=root)
 
 def choose(root=ROOT,*,download=True):
     import tkinter as tk
     from tkinter import ttk,messagebox
     data=catalog(root);available=runtime_key() in data['runtimes']
-    app=tk.Tk();app.title('PortalAI optional native streaming');app.geometry('780x430')
+    app=tk.Tk();app.title('PortalAI optional native streaming');app.geometry('780x470')
     body=ttk.Frame(app,padding=20);body.pack(fill='both',expand=True)
     ttk.Label(body,text='Optional independent native streaming',font=('Segoe UI',16,'bold')).pack(anchor='w')
     ttk.Label(body,wraplength=730,text='Uses a bounded GPU expert cache with RAM/file backing. Driver support and available memory still matter. Large disk-backed models may take seconds or longer per output token. Nothing is selected automatically.').pack(fill='x',pady=10)
     runtime=tk.BooleanVar(value=False)
     ttk.Checkbutton(body,text='Install the native runtime for this OS and architecture',variable=runtime,state='normal' if available else 'disabled').pack(anchor='w')
+    runtime_v2=tk.BooleanVar(value=False)
+    ttk.Checkbutton(body,text='Also install streaming v2 beside it (experimental; disabled until enabled in Settings)',
+        variable=runtime_v2,state='normal' if runtime_key() in data.get('runtimes_v2',{}) else 'disabled').pack(anchor='w')
     selected={}
     for model in data['models']:
         value=tk.BooleanVar(value=False);selected[model['id']]=value
@@ -118,12 +131,12 @@ def choose(root=ROOT,*,download=True):
     def finish():
         models=[key for key,value in selected.items() if value.get()]
         if models and not accepted.get():messagebox.showerror('Model license review','Review the selected model licenses first.',parent=app);return
-        result.append((runtime.get() or bool(models),models,bool(accepted.get())));app.destroy()
+        result.append((runtime.get() or runtime_v2.get() or bool(models),models,bool(accepted.get()),runtime_v2.get()));app.destroy()
     ttk.Button(body,text='Continue',command=finish).pack(anchor='e')
     app.mainloop()
     if not result:raise RuntimeError('Optional streaming selection cancelled')
-    wanted,models,reviewed=result[0]
-    selection={'runtime':wanted,'models':models,'accepted':reviewed}
+    wanted,models,reviewed,wanted_v2=result[0]
+    selection={'runtime':wanted,'models':models,'accepted':reviewed,'runtime_v2':wanted_v2}
     if download:install_selection(selection,root)
     return selection
 

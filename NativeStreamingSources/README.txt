@@ -1,7 +1,7 @@
 PortalAI independent native expert streaming v2 (experimental opt-in)
 
 Generation 2 ships beside the previous runtime, disabled until explicitly
-enabled in PortalAI. Live model inference/quality/performance tests are pending.
+enabled in PortalAI. Limited Windows model checks are documented separately; broad quality and performance acceptance remains pending.
 Compilation and bounded-policy tests are not hardware inference acceptance.
 
 The bounded cache and its slot policy in this directory were written independently

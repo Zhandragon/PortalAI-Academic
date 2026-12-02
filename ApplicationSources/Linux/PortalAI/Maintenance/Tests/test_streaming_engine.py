@@ -39,6 +39,15 @@ class StreamingAdmission(unittest.TestCase):
         self.assertLess(p['streaming_cache_mib']*1024**2,14*G)
         self.assertEqual(p['memory_mode'],'stream')
 
+    def test_v2_forced_cache_uses_admitted_vram_instead_of_half_weights(self):
+        model={'layers':40,'path':'model.gguf'}
+        meta={'architecture':'test','expert_bytes':14*G,'non_expert_bytes':2*G,'largest_expert_tensor_bytes':G//2,'metadata':{'test.expert_count':256,'test.expert_used_count':8}}
+        hw={'system':'Windows','machine':'AMD64','ram_available_bytes':28*G}
+        backend={'backend':'cuda','gpu':{'free_bytes':24*G,'shared_memory':False}}
+        with patch.object(engine,'runtime',return_value=(ROOT/'v2',{'architectures':['test'],'generation':2})),patch.object(engine,'metadata',return_value=meta):
+            plan=engine.placement(ROOT,model,16*G,2*G,hw,backend,'stream')
+        self.assertEqual(plan['streaming_cache_mib']*1024**2,14*G)
+        self.assertLessEqual(plan['estimated_gpu_bytes'],22*G)
     def test_forced_stream_never_silently_falls_back_when_cache_cannot_fit(self):
         self.assertTrue(self.plan(vram=4,mode='offload')['allowed'])
         self.assertFalse(self.plan(vram=4,mode='stream')['allowed'])

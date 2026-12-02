@@ -6,7 +6,7 @@ Inputs must name clean published archives and their independently verified SHA-2
 from pathlib import Path, PurePosixPath
 import argparse, hashlib, io, json, os, shutil, stat, tarfile, zipfile
 
-VERSION='2026.12.01-bundle12'
+VERSION='2026.12.01-bundle13'
 PLATFORMS=('Windows','Mac','Linux')
 BASELINE='4637cebf54e6f748f3fae8d54300a94834b1043220c417d1894b2c1d1f040bf9'
 WINDOWS_EXTRACTION_ROOT_BUDGET=120
@@ -98,8 +98,8 @@ def start_here(edition,platforms):
     return f"""PortalAI {edition} — complete download bundle — {VERSION}
 
 INCLUDED
-Windows application: r89 (2026-12-01), when selected.
-Mac/Linux applications: experimental r89 (2026-12-01), when selected.
+Windows application: r92 (2026-12-01), when selected.
+Mac/Linux applications: experimental r92 (2026-12-01), when selected.
 Projection: platform companion with matching Home Assistant 0.5.13 host update.
 Home Assistant receiver/frontend: 0.5.13 + Recovery 0.1.0.
 Platforms in this bundle: {', '.join(platforms)}.
@@ -165,13 +165,20 @@ Successful setup removes completed temporary model/runtime downloads. Interrupte
 downloads are retained for retry. Full Windows with all components now includes optional Qwen MoE and GLM weights,
 adding about 110 GiB plus the native engine to the previous model collection.
 Use the native installer storage plan for exact totals and temporary reserves.
-GLM is an experimental manual choice and can take seconds per generated token.
-The runtime uses PortalAI's independent cache; no PolyStrata dependency is included.
+GLM is an experimental manual choice. Limited Windows tests on a 32 GiB host
+took several minutes per reply; a general speed improvement is not established.
+Optional streaming v2 installs disabled and can be enabled, disabled or removed
+from the shared Settings/Chat effort editor while retaining the previous engine.
+Its bounded GPU/RAM caches, asynchronous transfers, prompt batching, CPU/GPU
+sharing and target-verified GLM MTP remain model- and memory-dependent.
+CPU sharing runs on eligible single-token graphs; batched MTP uses GPU experts.
+The runtime is independent of Maya and PolyStrata; neither is a dependency.
 
 Native archives remain byte-for-byte intact. Verified setup overlays add the
-destination controls and model catalogs without changing the r89 app payloads.
-The Windows extraction-path fix is retained. Windows CUDA/Vulkan inference was tested. Linux and both Mac architectures
-passed native build/probe checks; physical AMD/Linux/Mac GPU acceptance is separate.
+destination controls and model catalogs without changing the r92 app payloads.
+The Windows extraction-path fix is retained. Limited Windows inference and
+CUDA/Vulkan arithmetic checks passed. Linux and both Mac architectures passed
+native build/probe checks; physical Radeon/Linux/Mac GPU acceptance is pending.
 
 VERIFICATION
 bundle.json records the native package versions, sizes and hashes.
@@ -285,7 +292,7 @@ def main():
             item=inputs[args.edition+'/'+platform]
             p=Path(item['path'])
             assets.append(dict(platform=platform,file=p.name,bytes=p.stat().st_size,sha256=item['sha256'],
-                version='2026.12.01-Desktop-r91',
+                version='2026.12.01-Desktop-r92',
                 url=item['asset']['browser_download_url']))
         win=inputs[args.edition+'/Windows']['path']
         with zipfile.ZipFile(win) as z:

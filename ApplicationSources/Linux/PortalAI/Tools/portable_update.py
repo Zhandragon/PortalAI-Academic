@@ -20,6 +20,7 @@ PROTECTED=('Private','Data','Outputs','User Folder','Cache','PortableCache','Log
  'OpenWebUI/data','OpenWebUI/.runtime','Music/ACE-Step-1.5/.cache',
  'Music/ACE-Step-1.5/gradio_outputs','Maintenance/Updates')
 PREFERENCES={'Agent/config.json','Agent/hardware_profiles.json','Agent/instance-settings.json',
+ 'Agent/streaming_acceleration.json',
  'Agent/model_policy.json','Agent/media_policy.json'}
 STAMP='ControlCenter/release_version.py'
 BOOT='ControlCenter/control_center_bootstrap.py'
@@ -150,10 +151,13 @@ def plan(source,target,manifest):
         if receipt.get('version') and receipt['version']!=old:raise UpdateError('Release stamp and installed receipt disagree')
         for key in ('edition','platform'):
             if receipt.get(key) and receipt[key]!=manifest.get(key):raise UpdateError('Edition/platform change refused: '+key)
-    # Pre-receipt Academic installs have an explicit marker in their public manual.
-    master=path(target,'PortableAI_Master_Instructions_v45.txt')
-    academic=master.exists() and 'PORTALAI ACADEMIC INSTRUCTIONS' in master.read_text(encoding='utf-8-sig')[:10000]
-    if academic!=(manifest.get('edition')=='Academic'):raise UpdateError('Edition change refused')
+    # A validated distribution receipt is authoritative. Only pre-receipt
+    # installations need the legacy public-manual marker. Do not inspect an
+    # unrelated linked manual when a matching edition is already recorded.
+    if not known.exists() or not receipt.get('edition'):
+        master=path(target,'PortableAI_Master_Instructions_v45.txt')
+        academic=master.exists() and 'PORTALAI ACADEMIC INSTRUCTIONS' in master.read_text(encoding='utf-8-sig')[:10000]
+        if academic!=(manifest.get('edition')=='Academic'):raise UpdateError('Edition change refused')
     rows=[];backup_bytes=0;install_bytes=0
     for item in manifest['files']:
         name=item['path'];s=path(source,name);t=path(target,name)
@@ -220,6 +224,10 @@ def restore(target,journal):
             if sha(p)!=row['before']:raise UpdateError('Recovery readback failed')
         else:p.unlink()
     journal['state']='rolled-back';write_json(recovery/'journal.json',journal)
+    if 'receipt_before' in journal:
+        receipt=path(target,RECEIPT)
+        if journal['receipt_before'] is None:receipt.unlink(missing_ok=True)
+        else:write_json(receipt,journal['receipt_before'])
     path(target,PENDING).unlink()
 
 def apply(source,target,manifest,stop=None,progress=None):
@@ -243,7 +251,9 @@ def apply(source,target,manifest,stop=None,progress=None):
                 s=path(target,row['path']);b=path(recovery,row['path']);b.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(s,b)
                 if sha(b)!=row['before']:raise UpdateError('Recovery backup failed')
-        journal={**prepared,'files':changes,'recovery':'Maintenance/Updates/'+token,'state':'prepared'}
+        prior_receipt=path(target,RECEIPT)
+        journal={**prepared,'files':changes,'recovery':'Maintenance/Updates/'+token,'state':'prepared',
+                 'receipt_before':read_json(prior_receipt) if prior_receipt.is_file() else None}
         write_json(recovery/'journal.json',journal);write_json(path(target,PENDING),journal)
         try:
             for i,row in enumerate(changes):

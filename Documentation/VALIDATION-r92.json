@@ -1,0 +1,3799 @@
+{
+  "version": "2026.12.01-Desktop-r92",
+  "default_enabled": false,
+  "hardware_inference_tested": true,
+  "performance_measured": false,
+  "five_features": [
+    "adaptive GPU/RAM caches",
+    "bounded asynchronous transfers/prefetch",
+    "memory-budgeted prefill",
+    "concurrent CPU/GPU expert graph",
+    "upstream target-verified GLM MTP"
+  ],
+  "independent_of": [
+    "Maya",
+    "PolyStrata"
+  ],
+  "models_changed": false,
+  "native_source_commit": "892c30d6593e71f69dbc733eafe98ccc595ae4ee",
+  "workflow_run": 46822817303,
+  "additional_native_builds": {
+    "Windows-x64": {
+      "run": 46822817303,
+      "source": "892c30d6593e71f69dbc733eafe98ccc595ae4ee",
+      "repository": "Zhandragon/PortalAI-Academic",
+      "matching_full_native_source": "b00849f9a7d4a1bba66b143fecc7a74a8ba839f2"
+    },
+    "Linux-x64": {
+      "run": 46822817303,
+      "source": "892c30d6593e71f69dbc733eafe98ccc595ae4ee",
+      "repository": "Zhandragon/PortalAI-Academic",
+      "matching_full_native_source": "b00849f9a7d4a1bba66b143fecc7a74a8ba839f2"
+    },
+    "Mac-arm64": {
+      "run": 46822817303,
+      "source": "892c30d6593e71f69dbc733eafe98ccc595ae4ee",
+      "repository": "Zhandragon/PortalAI-Academic",
+      "matching_full_native_source": "b00849f9a7d4a1bba66b143fecc7a74a8ba839f2"
+    },
+    "Mac-x64": {
+      "run": 46822817303,
+      "source": "892c30d6593e71f69dbc733eafe98ccc595ae4ee",
+      "repository": "Zhandragon/PortalAI-Academic",
+      "matching_full_native_source": "b00849f9a7d4a1bba66b143fecc7a74a8ba839f2"
+    }
+  },
+  "unit_checks": [
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Windows",
+      "test": "test_streaming_acceleration.py",
+      "passed": true,
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 1.767s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Windows",
+      "test": "test_streaming_host_memory.py",
+      "passed": true,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Windows",
+      "test": "test_streaming_engine.py",
+      "passed": true,
+      "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Windows",
+      "test": "test_streaming_metadata.py",
+      "passed": true,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.085s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Windows",
+      "test": "test_portable_update.py",
+      "passed": true,
+      "output": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 1.073s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Windows",
+      "test": "test_chat_model_switch.py",
+      "passed": true,
+      "output": "......................\n----------------------------------------------------------------------\nRan 22 tests in 0.673s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Linux",
+      "test": "test_streaming_acceleration.py",
+      "passed": true,
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 1.870s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Linux",
+      "test": "test_streaming_host_memory.py",
+      "passed": true,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Linux",
+      "test": "test_streaming_engine.py",
+      "passed": true,
+      "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Linux",
+      "test": "test_streaming_metadata.py",
+      "passed": true,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.090s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Linux",
+      "test": "test_portable_update.py",
+      "passed": true,
+      "output": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 1.017s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Linux",
+      "test": "test_chat_model_switch.py",
+      "passed": true,
+      "output": "......................\n----------------------------------------------------------------------\nRan 22 tests in 0.483s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Mac",
+      "test": "test_streaming_acceleration.py",
+      "passed": true,
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 1.737s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Mac",
+      "test": "test_streaming_host_memory.py",
+      "passed": true,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Mac",
+      "test": "test_streaming_engine.py",
+      "passed": true,
+      "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Mac",
+      "test": "test_streaming_metadata.py",
+      "passed": true,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.073s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Mac",
+      "test": "test_portable_update.py",
+      "passed": true,
+      "output": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 1.009s\n\nOK\n"
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Mac",
+      "test": "test_chat_model_switch.py",
+      "passed": true,
+      "output": "......................\n----------------------------------------------------------------------\nRan 22 tests in 0.495s\n\nOK\n"
+    }
+  ],
+  "native_packages": {
+    "Windows-x64": {
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Windows-x64-r92.zip",
+      "sha256": "aa023c6ce8ad80bac5d6a1ec42845b4892324122f8f74d58d05012528cb0ad6e",
+      "bytes": 781303137
+    },
+    "Linux-x64": {
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Linux-x64-r92.zip",
+      "sha256": "72c97db731cfc33ed6bbed437116e5fe8af673f3060172454609e8250794ed23",
+      "bytes": 844866343
+    },
+    "Mac-arm64": {
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Mac-arm64-r92.zip",
+      "sha256": "6c2d737091b01b2a26be08b061e5334d116b7c02163d239b52eb9d88ccaa5f14",
+      "bytes": 19684331
+    },
+    "Mac-x64": {
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-NativeStreamingV2-Mac-x64-r92.zip",
+      "sha256": "9c4af5b52b6a4fc129828b38d966d6751a35391cc0d3f02aae2729977b0ac74e",
+      "bytes": 29360739
+    }
+  },
+  "hardware_acceptance_passed": false,
+  "live_test_supplement": "LIVE-VALIDATION-r92.json",
+  "installer_regression": [
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_bundle_archive_layout",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_download_bundles",
+      "tests": 17,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_install_destination",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_complete_models",
+      "tests": 13,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_bundled_companions",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_suite_installer",
+      "tests": 26,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_storage_preflight",
+      "tests": 18,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_model_choices",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_custom_models",
+      "tests": 4,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_archive_allowlist",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_installer_progress",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "module": "test_glm_variant_catalog",
+      "tests": 1,
+      "passed": true
+    }
+  ],
+  "storefront_reconstruction": [
+    {
+      "kind": "full",
+      "platform": "Linux",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r92",
+      "packaging_revision": "2026.12.01-PayHip-online22",
+      "verified_payload_members": 4691,
+      "full_baseline_sha256": "424c9314494b0e40860f957125e0081dd9a817e8c6cd443eab5c09769c4cb175",
+      "shared_runtime_sha256": "b44f0ee4a47d7f451ec9fd3ede5675e6d50e3936c6e6f699ac34a4028de14165",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "full",
+      "platform": "Mac",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r92",
+      "packaging_revision": "2026.12.01-PayHip-online22",
+      "verified_payload_members": 2344,
+      "full_baseline_sha256": "45dca8309e760c3ff9f421290a9969869abf0df21bff832c2794afc229f361d8",
+      "shared_runtime_sha256": "fecd75384ace248d2fbbbb24f088bcc687b80ffbf1426ae7ce4c640dbedcafe6",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "full",
+      "platform": "Windows",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r92",
+      "packaging_revision": "2026.12.01-PayHip-online22",
+      "verified_payload_members": 14773,
+      "full_baseline_sha256": "a94134dd4cc48733b1e1eb4a614c28f68cb616f578d52b9928871f45eb751398",
+      "shared_runtime_sha256": "e35134788539593f189535b0fe59476dd28db0a22ab029c06bbccbc53c671332",
+      "application_files_identical": true,
+      "application_files_match_full_baseline": true,
+      "matches_declared_inventory": true
+    },
+    {
+      "kind": "trial",
+      "platform": "Linux",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r92",
+      "packaging_revision": "2026.12.01-Trial-online19",
+      "verified_payload_members": 4694,
+      "full_baseline_sha256": "424c9314494b0e40860f957125e0081dd9a817e8c6cd443eab5c09769c4cb175",
+      "shared_runtime_sha256": "b44f0ee4a47d7f451ec9fd3ede5675e6d50e3936c6e6f699ac34a4028de14165",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    },
+    {
+      "kind": "trial",
+      "platform": "Mac",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r92",
+      "packaging_revision": "2026.12.01-Trial-online19",
+      "verified_payload_members": 2347,
+      "full_baseline_sha256": "45dca8309e760c3ff9f421290a9969869abf0df21bff832c2794afc229f361d8",
+      "shared_runtime_sha256": "fecd75384ace248d2fbbbb24f088bcc687b80ffbf1426ae7ce4c640dbedcafe6",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    },
+    {
+      "kind": "trial",
+      "platform": "Windows",
+      "edition": "Full",
+      "application_version": "2026.12.01-Desktop-r92",
+      "packaging_revision": "2026.12.01-Trial-online19",
+      "verified_payload_members": 14776,
+      "full_baseline_sha256": "a94134dd4cc48733b1e1eb4a614c28f68cb616f578d52b9928871f45eb751398",
+      "shared_runtime_sha256": "e35134788539593f189535b0fe59476dd28db0a22ab029c06bbccbc53c671332",
+      "application_files_identical": false,
+      "application_files_match_full_baseline": false,
+      "matches_declared_inventory": true,
+      "matches_trial_inventory": true,
+      "trial_duration_hours": 72
+    }
+  ],
+  "installer_builds": [
+    {
+      "version": "2026.12.01-Desktop-r92",
+      "edition": "Academic",
+      "trial": false,
+      "sha256": "e35134788539593f189535b0fe59476dd28db0a22ab029c06bbccbc53c671332",
+      "payload_files": 14760,
+      "existing_component_pins_unchanged": true,
+      "optional_streaming_added": true,
+      "bundled_new_model_bytes": 0,
+      "native_installer_unchanged": true,
+      "archive_and_payload_verified": true,
+      "minimum_and_full_install_plans_passed": true,
+      "recipient_install_tested": false
+    },
+    {
+      "version": "2026.12.01-Desktop-r92",
+      "edition": "Academic",
+      "platform": "Linux",
+      "sha256": "b44f0ee4a47d7f451ec9fd3ede5675e6d50e3936c6e6f699ac34a4028de14165",
+      "bytes": 532358299,
+      "previous_sha256": "fcfc9f3a3deaf1f89d5f71ff4387b1984d3872782f7c71f3858c86abb45795a4",
+      "payload_members": 4681,
+      "dependency_pins_unchanged": true,
+      "unmodified_payload_members_verified": true,
+      "native_recipient_execution": false
+    },
+    {
+      "version": "2026.12.01-Desktop-r92",
+      "edition": "Academic",
+      "platform": "Mac",
+      "sha256": "fecd75384ace248d2fbbbb24f088bcc687b80ffbf1426ae7ce4c640dbedcafe6",
+      "bytes": 589115757,
+      "previous_sha256": "1ab145d3c038a5b411a731a421978fbe7fd7e755af9b14cc5c1245a6322f4065",
+      "payload_members": 2334,
+      "dependency_pins_unchanged": true,
+      "unmodified_payload_members_verified": true,
+      "native_recipient_execution": false
+    }
+  ],
+  "current_installer_copy_tests_passed": true,
+  "module_lifecycle": {
+    "passed": true,
+    "scope": "Final pinned Windows archive, production extension management, disposable fixture",
+    "archive_sha256": "aa023c6ce8ad80bac5d6a1ec42845b4892324122f8f74d58d05012528cb0ad6e",
+    "enable_disable": true,
+    "uninstall": {
+      "uninstalled": true,
+      "previous_engine_preserved": true,
+      "models_preserved": true,
+      "settings_preserved": true
+    },
+    "install_and_reinstall": [
+      {
+        "installed": "\\\\?\\E:\\PortalAI-Streaming-Work\\module-lifecycle-r92-staged-fixture\\Runtime\\NativeStreamingV2\\Windows-x64",
+        "reused": false
+      },
+      {
+        "installed": "\\\\?\\E:\\PortalAI-Streaming-Work\\module-lifecycle-r92-staged-fixture\\Runtime\\NativeStreamingV2\\Windows-x64",
+        "reused": false
+      }
+    ],
+    "reinstalled_disabled": true,
+    "settings_models_old_engine_preserved": true,
+    "verified_download_cache_removed": true
+  },
+  "live_checks": {
+    "scope": "Limited live checks of Full-edition installed weights on one Windows RTX 3090 / 32 GiB RAM host. Early runs used four CPU threads with other activity; later runs used twelve after the computer became available. Individual cases record diagnostic overrides and source provenance.",
+    "hardware_inference_tested": true,
+    "full_acceptance_passed": false,
+    "general_speedup_established": false,
+    "academic_standard_glm_tested": false,
+    "radeon_metal_physical_inference_tested": false,
+    "cases": [
+      {
+        "case": "glm-v2-bounded-pages",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 64.85899999999674,
+        "responses": [],
+        "error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "test_only_windows_working_set_mib": 9216,
+        "cpu_threads": 4,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 1,
+          "streaming_cache_mib": 5941,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20720910336,
+          "estimated_ram_bytes": 7986741248,
+          "disk_streaming": true,
+          "streaming_batch": 4,
+          "streaming_ram_cache_mib": 512,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 15877222400,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22868393984
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "test_limitation": "Test-only 9 GiB working set cap and one-token microbatch; owned engine terminated at the 360-second request deadline.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": false,
+          "cpu_share": 0.0,
+          "mtp": false,
+          "ram_cache_mib": 512
+        },
+        "minimum_available_ram_gib": 7.526618957519531,
+        "native_timing_and_verification": [],
+        "cache_counters": []
+      },
+      {
+        "case": "glm-v2-corrected-mtp",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 29.281000000002678,
+        "responses": [],
+        "error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "5539bca5eeec06a763c7fea85c3436b5e485209d649fa93784bc3c81bab9bb60"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "6f4aa9044a0add1b7c1b235720380912832672542ad86db8a87a9ee8d25b55b6",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "8af82e10e68c84171e29dd73d24fccb147e4835cb83dae6ae715690c780e7993"
+        },
+        "production_working_set_bytes": 15727947776,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 1,
+          "streaming_cache_mib": 4460,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20778582016,
+          "estimated_ram_bytes": 12971503744,
+          "disk_streaming": true,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 2011,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": true,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 21089583104,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "test_limitation": "Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": true,
+          "ram_cache_mib": 0
+        },
+        "minimum_available_ram_gib": 12.743431091308594,
+        "native_timing_and_verification": []
+      },
+      {
+        "case": "glm-v2-corrected-mtp-batch",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 29.780999999988126,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I'm here and ready to help!",
+            "reasoning": "The user asks \"Are you there? Answer in one short sentence.\" Simple request. Answer briefly, one sentence.",
+            "first_content_seconds": 507.39100000000326,
+            "elapsed_seconds": 582.1570000000065,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 35,
+              "prompt_tokens": 33,
+              "total_tokens": 68,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "The user asks: What is 2 + 3? Answer only the number. So I should respond with just \"5\".",
+            "first_content_seconds": 415.51600000000326,
+            "elapsed_seconds": 415.54700000000594,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 36,
+              "total_tokens": 65,
+              "prompt_tokens_details": {
+                "cached_tokens": 20
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "6f4aa9044a0add1b7c1b235720380912832672542ad86db8a87a9ee8d25b55b6",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "8af82e10e68c84171e29dd73d24fccb147e4835cb83dae6ae715690c780e7993"
+        },
+        "production_working_set_bytes": 15324000256,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 4,
+          "streaming_cache_mib": 4461,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20779630592,
+          "estimated_ram_bytes": 12929560704,
+          "disk_streaming": true,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1971,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": true,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20677435392,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22927114240
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "test_limitation": "Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": true,
+          "ram_cache_mib": 0
+        },
+        "minimum_available_ram_gib": 3.9935874938964844,
+        "native_timing_and_verification": [
+          "10.11.884.064 I slot print_timing: id  0 | task 0 | prompt eval time =  256746.11 ms /    33 tokens ( 7780.19 ms per token,     0.13 tokens per second)",
+          "10.11.884.081 I slot print_timing: id  0 | task 0 |        eval time =  325357.48 ms /    35 tokens ( 9569.34 ms per token,     0.10 tokens per second)",
+          "10.11.884.091 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean len =  2.33",
+          "17.07.452.263 I slot print_timing: id  0 | task 20 | prompt eval time =  125043.07 ms /    16 tokens ( 7815.19 ms per token,     0.13 tokens per second)",
+          "17.07.452.277 I slot print_timing: id  0 | task 20 |        eval time =  290302.74 ms /    29 tokens (10367.95 ms per token,     0.10 tokens per second)",
+          "17.07.452.289 I slot print_timing: id  0 | task 20 | draft acceptance = 0.77273 (   17 accepted /    22 generated), mean len =  2.55"
+        ]
+      },
+      {
+        "case": "glm-v2-hybrid-mtp",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 32.703000000008615,
+        "responses": [],
+        "error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",
+        "safety_abort": [
+          "Available RAM stayed below 4 GiB"
+        ],
+        "owned_process_stopped": true,
+        "cpu_threads": 4,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 4463,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20781727744,
+          "estimated_ram_bytes": 11399688320,
+          "disk_streaming": true,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 512,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": true,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 17099948032,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22929211392
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": true,
+          "ram_cache_mib": 512
+        },
+        "minimum_available_ram_gib": 3.4859466552734375,
+        "native_timing_and_verification": []
+      },
+      {
+        "case": "glm-v2-packaged-cpu-hybrid",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 72.03099999998813,
+        "responses": [
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "The user asks: What is 2 + 3? Answer only the number. So answer: 5",
+            "first_content_seconds": 657.9530000000086,
+            "elapsed_seconds": 666.7820000000065,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 25,
+              "prompt_tokens": 36,
+              "total_tokens": 61,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",
+        "safety_abort": [
+          "Available RAM stayed below 4 GiB"
+        ],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "2fb82d53b41f4ed7fef8ffaea28b208d64d199f51ec7478a259f150b27ef44cb",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "a9f3574fdd58a8b48d2a588c32e216c4a72e8ad5d9730425f9edd8c5c4ccfd0d",
+          "llama-server.exe": "3eb4164db4ad1933b848edf53c183b987034b8aba61b366f2a6631b75b6b8c82",
+          "llama.dll": "0430ba5f6bf69d6a1704e4f23d5d2322edbc6affebcc5b8aa7b0dd197b9a5432"
+        },
+        "production_working_set_bytes": 15112454144,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-packaged-fixture",
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 1,
+          "streaming_cache_mib": 5447,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20739784704,
+          "estimated_ram_bytes": 9581625344,
+          "disk_streaming": true,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1949,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20443537408,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22887268352
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": false,
+        "test_limitation": "The first answer passed, then the available-RAM watchdog stopped the follow-up. The production Windows residency reserve was raised from 5 to 7 GiB; the new headroom case uses that final reserve.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 0
+        },
+        "minimum_available_ram_gib": 3.9150543212890625,
+        "native_timing_and_verification": [
+          "12.18.739.895 I slot print_timing: id  0 | task 0 | prompt eval time =  385343.69 ms /    36 tokens (10703.99 ms per token,     0.09 tokens per second)",
+          "12.18.739.909 I slot print_timing: id  0 | task 0 |        eval time =  281389.52 ms /    25 tokens (11724.56 ms per token,     0.09 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=2683 gpu_cache_hits=9077 gpu_cache_fills=12816 uploaded_bytes=105239609344 staged_device_copies=0 staged_host_copies=0"
+        ]
+      },
+      {
+        "case": "glm-v2-packaged-cpu-hybrid-headroom",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 73.70299999999406,
+        "responses": [
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "The user asks: What is 2 + 3? Answer only the number. So answer: 5",
+            "first_content_seconds": 670.625,
+            "elapsed_seconds": 679.3600000000006,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 25,
+              "prompt_tokens": 36,
+              "total_tokens": 61,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "The user asks: What is 2 + 3? Answer only the number. So I should respond with just \"5\".",
+            "first_content_seconds": 371.4850000000006,
+            "elapsed_seconds": 381.39100000000326,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 36,
+              "total_tokens": 65,
+              "prompt_tokens_details": {
+                "cached_tokens": 32
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_host_memory": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_host_memory.py",
+            "sha256": "6e00b2acf50ea99cd4b02a436e9391cd37f5fcd5cbc5743d09965e29575d4f18"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "2fb82d53b41f4ed7fef8ffaea28b208d64d199f51ec7478a259f150b27ef44cb",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "a9f3574fdd58a8b48d2a588c32e216c4a72e8ad5d9730425f9edd8c5c4ccfd0d",
+          "llama-server.exe": "3eb4164db4ad1933b848edf53c183b987034b8aba61b366f2a6631b75b6b8c82",
+          "llama.dll": "0430ba5f6bf69d6a1704e4f23d5d2322edbc6affebcc5b8aa7b0dd197b9a5432"
+        },
+        "production_working_set_bytes": 12633755648,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-packaged-fixture",
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 1,
+          "streaming_cache_mib": 5484,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20778582016,
+          "estimated_ram_bytes": 9579528192,
+          "disk_streaming": true,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1947,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20425805824,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": true,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 0
+        },
+        "minimum_available_ram_gib": 5.969196319580078,
+        "native_timing_and_verification": [
+          "12.32.977.756 I slot print_timing: id  0 | task 0 | prompt eval time =  391628.27 ms /    36 tokens (10878.56 ms per token,     0.09 tokens per second)",
+          "12.32.977.768 I slot print_timing: id  0 | task 0 |        eval time =  287691.83 ms /    25 tokens (11987.16 ms per token,     0.08 tokens per second)",
+          "18.54.380.806 I slot print_timing: id  0 | task 29 | prompt eval time =   35280.82 ms /     4 tokens ( 8820.21 ms per token,     0.11 tokens per second)",
+          "18.54.380.821 I slot print_timing: id  0 | task 29 |        eval time =  346020.57 ms /    29 tokens (12357.88 ms per token,     0.08 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=3142 gpu_cache_hits=10534 gpu_cache_fills=14996 uploaded_bytes=123179433984 staged_device_copies=0 staged_host_copies=0"
+        ]
+      },
+      {
+        "case": "glm-v2-packaged-cpu-share",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 71.42200000000594,
+        "responses": [],
+        "error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 4294967295,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "2fb82d53b41f4ed7fef8ffaea28b208d64d199f51ec7478a259f150b27ef44cb",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "a9f3574fdd58a8b48d2a588c32e216c4a72e8ad5d9730425f9edd8c5c4ccfd0d",
+          "llama-server.exe": "3eb4164db4ad1933b848edf53c183b987034b8aba61b366f2a6631b75b6b8c82",
+          "llama.dll": "0430ba5f6bf69d6a1704e4f23d5d2322edbc6affebcc5b8aa7b0dd197b9a5432"
+        },
+        "production_working_set_bytes": 15071334400,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-packaged-fixture",
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 1,
+          "streaming_cache_mib": 5482,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20776484864,
+          "estimated_ram_bytes": 9580576768,
+          "disk_streaming": true,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1948,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 1.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20430028800,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22923968512
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": false,
+        "test_limitation": "Intentionally stopped: CPU share 1 with a single-token microbatch sent all cold experts to CPU and did not exercise mixed CPU/GPU experts. Replaced by the 25% hybrid check.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 1.0,
+          "mtp": false,
+          "ram_cache_mib": 0
+        },
+        "minimum_available_ram_gib": 4.534950256347656,
+        "native_timing_and_verification": [],
+        "cache_counters": [
+          "# cpu_experts=8192 gpu_cache_hits=0 gpu_cache_fills=0 uploaded_bytes=0 staged_device_copies=0 staged_host_copies=0"
+        ]
+      },
+      {
+        "case": "glm-v2-packaged-mtp",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 31.297000000005937,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I'm here and ready to help!",
+            "reasoning": "The user asks \"Are you there? Answer in one short sentence.\" Simple request. Answer briefly, one sentence.",
+            "first_content_seconds": 574.1409999999887,
+            "elapsed_seconds": 661.875,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 35,
+              "prompt_tokens": 33,
+              "total_tokens": 68,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "The user asks: What is 2 + 3? Answer only the number. So I should respond with just \"5\".",
+            "first_content_seconds": 477.84300000000803,
+            "elapsed_seconds": 477.875,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 36,
+              "total_tokens": 65,
+              "prompt_tokens_details": {
+                "cached_tokens": 20
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "2fb82d53b41f4ed7fef8ffaea28b208d64d199f51ec7478a259f150b27ef44cb",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "a9f3574fdd58a8b48d2a588c32e216c4a72e8ad5d9730425f9edd8c5c4ccfd0d",
+          "llama-server.exe": "3eb4164db4ad1933b848edf53c183b987034b8aba61b366f2a6631b75b6b8c82",
+          "llama.dll": "0430ba5f6bf69d6a1704e4f23d5d2322edbc6affebcc5b8aa7b0dd197b9a5432"
+        },
+        "production_working_set_bytes": 14794096640,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-packaged-fixture",
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 4,
+          "streaming_cache_mib": 4455,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20773339136,
+          "estimated_ram_bytes": 12878180480,
+          "disk_streaming": true,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1922,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": true,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20158361600,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22920822784
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": true,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": true,
+          "ram_cache_mib": 0
+        },
+        "minimum_available_ram_gib": 4.072257995605469,
+        "native_timing_and_verification": [
+          "11.33.115.881 I slot print_timing: id  0 | task 0 | prompt eval time =  294498.09 ms /    33 tokens ( 8924.18 ms per token,     0.11 tokens per second)",
+          "11.33.115.893 I slot print_timing: id  0 | task 0 |        eval time =  367340.05 ms /    35 tokens (10804.12 ms per token,     0.09 tokens per second)",
+          "11.33.115.907 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean len =  2.33",
+          "19.31.008.053 I slot print_timing: id  0 | task 20 | prompt eval time =  136264.70 ms /    16 tokens ( 8516.54 ms per token,     0.12 tokens per second)",
+          "19.31.008.066 I slot print_timing: id  0 | task 20 |        eval time =  341351.68 ms /    29 tokens (12191.13 ms per token,     0.08 tokens per second)",
+          "19.31.008.073 I slot print_timing: id  0 | task 20 | draft acceptance = 0.77273 (   17 accepted /    22 generated), mean len =  2.55"
+        ],
+        "cache_counters": [
+          "# cpu_experts=0 gpu_cache_hits=46375 gpu_cache_fills=11666 uploaded_bytes=186688405504 staged_device_copies=58041 staged_host_copies=33201"
+        ]
+      },
+      {
+        "case": "glm-v2-small-prefill",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 85.0789999999979,
+        "responses": [],
+        "error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",
+        "safety_abort": [
+          "Available RAM stayed below 4 GiB"
+        ],
+        "owned_process_stopped": true,
+        "cpu_threads": 4,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 1,
+          "streaming_cache_mib": 6063,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20848836608,
+          "estimated_ram_bytes": 7986741248,
+          "disk_streaming": true,
+          "streaming_batch": 4,
+          "streaming_ram_cache_mib": 512,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 15928659968,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22996320256
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": false,
+          "cpu_share": 0.0,
+          "mtp": false,
+          "ram_cache_mib": 512
+        },
+        "minimum_available_ram_gib": 3.575164794921875,
+        "native_timing_and_verification": []
+      },
+      {
+        "case": "glm-v2-staged-mtp",
+        "model": "glm53-flash-abliterated-q2xl",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 29.23399999999674,
+        "responses": [],
+        "error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",
+        "safety_abort": [
+          "Available RAM stayed below 4 GiB"
+        ],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "fe8cb45d550a9c351a0c74f778f800c94ff5e234073326a1c8579e8c56455429",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "93a33bd9ceb5dac530212bb31e5032e9adc6c8e7785c68193a00e83df7461c06"
+        },
+        "production_working_set_bytes": 15077416960,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 4,
+          "streaming_cache_mib": 4460,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20778582016,
+          "estimated_ram_bytes": 12900200576,
+          "disk_streaming": true,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1943,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": true,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20383330304,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": false,
+        "test_limitation": "Inference overlapped Linux archive packaging. The available-RAM guard stopped the owned process after partial visible output; final packaged tests run after archive packaging finishes. Background draft uploads may continue; timings are not controlled benchmarks.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": true,
+          "ram_cache_mib": 0
+        },
+        "minimum_available_ram_gib": 3.9336395263671875,
+        "native_timing_and_verification": [],
+        "cache_counters": [
+          "# cpu_experts=0 gpu_cache_hits=25601 gpu_cache_fills=6626 uploaded_bytes=105397092352 staged_device_copies=32227 staged_host_copies=18617"
+        ]
+      },
+      {
+        "case": "qwen-v1-resident",
+        "model": "qwen36-moe-q3",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "resident",
+        "error": "RuntimeError('Owned engine exited: 1')",
+        "safety_abort": [
+          "Available RAM stayed below 4 GiB"
+        ],
+        "owned_process_stopped": true,
+        "cpu_threads": 4,
+        "effective_settings": {
+          "estimated_ram_bytes": 3221225472,
+          "estimated_gpu_bytes": 19821935584,
+          "memory_route": "gpu",
+          "streaming_revision": "2026-12-01-native-memory-v2",
+          "disk_streaming": false,
+          "streaming_cache_mib": 0,
+          "streaming_device": "CUDA0",
+          "streaming_v2": false,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 15367692288,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22725787648
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": false,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.0,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 3.1681900024414062,
+        "native_timing_and_verification": []
+      },
+      {
+        "case": "qwen-v1-stream",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 4.125,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I am here.",
+            "reasoning": "",
+            "first_content_seconds": 5.89100000000326,
+            "elapsed_seconds": 8.110000000000582,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 37,
+              "total_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "",
+            "first_content_seconds": 4.6560000000026776,
+            "elapsed_seconds": 4.860000000000582,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 2,
+              "prompt_tokens": 40,
+              "total_tokens": 42,
+              "prompt_tokens_details": {
+                "cached_tokens": 15
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "cpu_threads": 4,
+        "effective_settings": {
+          "streaming_v2": false,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 32,
+          "streaming_cache_mib": 6751,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 13168720864,
+          "estimated_ram_bytes": 3646947328,
+          "disk_streaming": false,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 16161148928,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22697476096
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": false,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.0,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 8.588489532470703,
+        "native_timing_and_verification": [
+          "0.12.200.861 I slot print_timing: id  0 | task 0 | prompt eval time =    5878.37 ms /    37 tokens (  158.87 ms per token,     6.29 tokens per second)",
+          "0.12.200.866 I slot print_timing: id  0 | task 0 |        eval time =    2221.71 ms /     7 tokens (  370.29 ms per token,     2.70 tokens per second)",
+          "0.17.080.890 I slot print_timing: id  0 | task 11 | prompt eval time =    4597.09 ms /    25 tokens (  183.88 ms per token,     5.44 tokens per second)",
+          "0.17.080.897 I slot print_timing: id  0 | task 11 |        eval time =     205.64 ms /     2 tokens (  205.64 ms per token,     4.86 tokens per second)"
+        ]
+      },
+      {
+        "case": "qwen-v2-final-cpu-proof",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 2.1089999999967404,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I am here.",
+            "reasoning": "",
+            "first_content_seconds": 2.9690000000118744,
+            "elapsed_seconds": 3.5320000000065193,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 37,
+              "total_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "",
+            "first_content_seconds": 0.9679999999934807,
+            "elapsed_seconds": 1.139999999999418,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 2,
+              "prompt_tokens": 40,
+              "total_tokens": 42,
+              "prompt_tokens_details": {
+                "cached_tokens": 15
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "cancellation": {
+          "prompt": "Write a long numbered list of 100 common animals.",
+          "content": "1. Dog\n2. Cat",
+          "reasoning": "",
+          "first_content_seconds": 0.8119999999908032,
+          "elapsed_seconds": 1.6089999999967404,
+          "finish_reason": null,
+          "usage": null,
+          "cancelled": true
+        },
+        "after_cancel": {
+          "prompt": "What is 3 + 4? Answer only the number.",
+          "content": "7",
+          "reasoning": "",
+          "first_content_seconds": 0.6100000000005821,
+          "elapsed_seconds": 0.7029999999940628,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 40,
+            "total_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 15
+            }
+          },
+          "cancelled": false
+        },
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "5539bca5eeec06a763c7fea85c3436b5e485209d649fa93784bc3c81bab9bb60"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "6f4aa9044a0add1b7c1b235720380912832672542ad86db8a87a9ee8d25b55b6",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "8af82e10e68c84171e29dd73d24fccb147e4835cb83dae6ae715690c780e7993"
+        },
+        "production_working_set_bytes": 15534325760,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 6239,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12990,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20247657440,
+          "estimated_ram_bytes": 4738367488,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 1.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20902313984,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22889365504
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "test_limitation": "Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 1.0,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 8.74295425415039,
+        "native_timing_and_verification": [
+          "0.05.604.268 I slot print_timing: id  0 | task 0 | prompt eval time =    2949.22 ms /    37 tokens (   79.71 ms per token,    12.55 tokens per second)",
+          "0.05.604.272 I slot print_timing: id  0 | task 0 |        eval time =     561.45 ms /     7 tokens (   93.57 ms per token,    10.69 tokens per second)",
+          "0.06.754.497 I slot print_timing: id  0 | task 11 | prompt eval time =     945.85 ms /    25 tokens (   37.83 ms per token,    26.43 tokens per second)",
+          "0.06.754.501 I slot print_timing: id  0 | task 11 |        eval time =     169.72 ms /     2 tokens (  169.72 ms per token,     5.89 tokens per second)",
+          "0.09.079.170 I slot print_timing: id  0 | task 27 | prompt eval time =     346.85 ms /    25 tokens (   13.87 ms per token,    72.08 tokens per second)",
+          "0.09.079.174 I slot print_timing: id  0 | task 27 |        eval time =      93.70 ms /     2 tokens (   93.70 ms per token,    10.67 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=682 gpu_hits=13507 gpu_misses=4640 uploaded_bytes=6396190720"
+        ]
+      },
+      {
+        "case": "qwen-v2-final-policy",
+        "model": "qwen36-moe-q3",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 2.0789999999979045,
+        "responses": [],
+        "error": "AssertionError('GUI worker did not finish a useful reply')",
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "production_working_set_bytes": 15545995264,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 6239,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 14242462688,
+          "estimated_ram_bytes": 6830276608,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1995,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 8192
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20923359232,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22925017088
+            }
+          ]
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "test_limitation": "Mixed installed/candidate Python source due to the earlier harness path bug; excluded from final acceptance.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": true,
+          "ram_cache_mib": 0
+        },
+        "gui_worker": {
+          "scope": "Actual NativeChat worker, unmodified system/context/tool-menu preparation and streaming client; empty isolated profile, no GUI widgets or user history",
+          "passed": false,
+          "seconds": 180.67200000000594,
+          "final": {
+            "role": "assistant",
+            "content": "I could not finish this request. Blocker: RuntimeError: Nice used the bounded reasoning continuations without reaching a complete answer. Its working checkpoints and tool results are saved; send a follow-up to continue or narrow the unresolved step.\n\nNext: send a follow-up to continue. The saved working state and recent results are supplied automatically. Any action with an uncertain outcome needs review before retrying.",
+            "incomplete": true
+          },
+          "cancelled": false,
+          "followup": null,
+          "first_content_seconds": 60.516,
+          "errors": [
+            {
+              "seconds": 180.657,
+              "kind": "error",
+              "value": "RuntimeError: Nice used the bounded reasoning continuations without reaching a complete answer. Its working checkpoints and tool results are saved; send a follow-up to continue or narrow the unresolved step."
+            }
+          ]
+        },
+        "minimum_available_ram_gib": 4.518863677978516,
+        "native_timing_and_verification": [
+          "1.14.430.964 I slot print_timing: id  0 | task 0 | prompt eval time =   60374.07 ms /  2090 tokens (   28.89 ms per token,    34.62 tokens per second)",
+          "1.14.430.969 I slot print_timing: id  0 | task 0 |        eval time =    4019.72 ms /   256 tokens (   15.76 ms per token,    63.44 tokens per second)",
+          "2.09.755.177 I slot print_timing: id  0 | task 324 | prompt eval time =   51930.36 ms /  2522 tokens (   20.59 ms per token,    48.57 tokens per second)",
+          "2.09.755.182 I slot print_timing: id  0 | task 324 |        eval time =    3294.79 ms /   256 tokens (   12.92 ms per token,    77.39 tokens per second)",
+          "3.10.525.003 I slot print_timing: id  0 | task 662 | prompt eval time =   57343.42 ms /  2802 tokens (   20.47 ms per token,    48.86 tokens per second)",
+          "3.10.525.008 I slot print_timing: id  0 | task 662 |        eval time =    3315.20 ms /   256 tokens (   13.00 ms per token,    76.92 tokens per second)"
+        ],
+        "cache_counters": []
+      },
+      {
+        "case": "qwen-v2-gui-budgeted",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 15.968999999997322,
+        "responses": [],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "test_only_ubatch": 8,
+        "test_only_expanded_gpu_cache_mib": 12472,
+        "test_only_windows_working_set_mib": 9216,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 32,
+          "streaming_cache_mib": 6239,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 14242462688,
+          "estimated_ram_bytes": 5812109312,
+          "disk_streaming": false,
+          "streaming_batch": 128,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 8192
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 21033123840,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "gui_worker": {
+          "scope": "Actual NativeChat worker, unmodified system/context/tool-menu preparation and streaming client; empty isolated profile, no GUI widgets or user history",
+          "passed": true,
+          "seconds": 144.81200000000536,
+          "final": {
+            "role": "assistant",
+            "content": "Yes, I am here.",
+            "reasoning": ""
+          },
+          "cancelled": false,
+          "followup": null,
+          "first_content_seconds": 144.015,
+          "errors": []
+        },
+        "minimum_available_ram_gib": 10.331096649169922,
+        "native_timing_and_verification": [
+          "2.47.718.553 I slot print_timing: id  0 | task 0 | prompt eval time =  143888.92 ms /  2094 tokens (   68.71 ms per token,    14.55 tokens per second)",
+          "2.47.718.558 I slot print_timing: id  0 | task 0 |        eval time =     776.39 ms /     7 tokens (  129.40 ms per token,     7.73 tokens per second)"
+        ],
+        "cache_counters": []
+      },
+      {
+        "case": "qwen-v2-gui-worker",
+        "model": "qwen36-moe-q3",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 25.60899999999674,
+        "responses": [],
+        "error": "FileNotFoundError('PortableAI bundled Python runtime is missing: E:\\\\PortalAI-Streaming-Work\\\\live-r92\\\\qwen-v2-gui-worker\\\\empty-profile\\\\Runtime\\\\BootstrapPython\\\\python.exe. See the platform installer guide in Documentation/.')",
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "cpu_threads": 4,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 32,
+          "streaming_cache_mib": 6239,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 14242462688,
+          "estimated_ram_bytes": 5812109312,
+          "disk_streaming": false,
+          "streaming_batch": 128,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 8192
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 16131739648,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22642950144
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "test_limitation": "Test fixture lacked its public BootstrapPython dependency; inference was not attempted.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 13.250633239746094,
+        "native_timing_and_verification": []
+      },
+      {
+        "case": "qwen-v2-gui-worker-fixed",
+        "model": "qwen36-moe-q3",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 18.39100000000326,
+        "responses": [],
+        "error": "AssertionError('GUI worker did not finish a useful reply')",
+        "safety_abort": [
+          "Available RAM stayed below 4 GiB"
+        ],
+        "owned_process_stopped": true,
+        "cpu_threads": 4,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 32,
+          "streaming_cache_mib": 6239,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 14242462688,
+          "estimated_ram_bytes": 5812109312,
+          "disk_streaming": false,
+          "streaming_batch": 128,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 8192
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 16300097536,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22603104256
+            }
+          ]
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "gui_worker": {
+          "scope": "Actual NativeChat worker, unmodified system/context/tool-menu preparation and streaming client; empty isolated profile, no GUI widgets or user history",
+          "passed": false,
+          "seconds": 300.0,
+          "final": {
+            "role": "user",
+            "content": "Are you there? Answer in one short sentence. Do not use tools.",
+            "attachments": []
+          },
+          "cancelled": true,
+          "followup": null,
+          "first_content_seconds": null,
+          "errors": []
+        },
+        "minimum_available_ram_gib": 3.5878334045410156,
+        "native_timing_and_verification": []
+      },
+      {
+        "case": "qwen-v2-hybrid",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 3.125,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I am here.",
+            "reasoning": "",
+            "first_content_seconds": 4.25,
+            "elapsed_seconds": 5.375,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 37,
+              "total_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "",
+            "first_content_seconds": 1.9060000000026776,
+            "elapsed_seconds": 2.1089999999967404,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 2,
+              "prompt_tokens": 40,
+              "total_tokens": 42,
+              "prompt_tokens_details": {
+                "cached_tokens": 15
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "cancellation": {
+          "prompt": "Write a long numbered list of 100 common animals.",
+          "content": "1. Dog\n2. Cat",
+          "reasoning": "",
+          "first_content_seconds": 18.781000000002678,
+          "elapsed_seconds": 27.125,
+          "finish_reason": null,
+          "usage": null,
+          "cancelled": true
+        },
+        "after_cancel": {
+          "prompt": "What is 3 + 4? Answer only the number.",
+          "content": "7",
+          "reasoning": "",
+          "first_content_seconds": 2.7810000000026776,
+          "elapsed_seconds": 3.0,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 40,
+            "total_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 15
+            }
+          },
+          "cancelled": false
+        },
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "cpu_threads": 4,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 32,
+          "streaming_cache_mib": 6239,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 13168720864,
+          "estimated_ram_bytes": 4738367488,
+          "disk_streaming": false,
+          "streaming_batch": 128,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 15894249472,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22724739072
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 6.82244873046875,
+        "native_timing_and_verification": [
+          "0.08.475.931 I slot print_timing: id  0 | task 0 | prompt eval time =    4231.30 ms /    37 tokens (  114.36 ms per token,     8.74 tokens per second)",
+          "0.08.475.936 I slot print_timing: id  0 | task 0 |        eval time =    1123.37 ms /     7 tokens (  187.23 ms per token,     5.34 tokens per second)",
+          "0.10.606.554 I slot print_timing: id  0 | task 11 | prompt eval time =    1867.20 ms /    25 tokens (   74.69 ms per token,    13.39 tokens per second)",
+          "0.10.606.559 I slot print_timing: id  0 | task 11 |        eval time =     199.46 ms /     2 tokens (  199.46 ms per token,     5.01 tokens per second)",
+          "0.40.740.018 I slot print_timing: id  0 | task 25 | prompt eval time =    1365.25 ms /    25 tokens (   54.61 ms per token,    18.31 tokens per second)",
+          "0.40.740.023 I slot print_timing: id  0 | task 25 |        eval time =     215.53 ms /     2 tokens (  215.53 ms per token,     4.64 tokens per second)"
+        ],
+        "cache_counters": []
+      },
+      {
+        "case": "qwen-v2-packaged-default-worker",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 15.937000000005355,
+        "responses": [],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "2fb82d53b41f4ed7fef8ffaea28b208d64d199f51ec7478a259f150b27ef44cb",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "a9f3574fdd58a8b48d2a588c32e216c4a72e8ad5d9730425f9edd8c5c4ccfd0d",
+          "llama-server.exe": "3eb4164db4ad1933b848edf53c183b987034b8aba61b366f2a6631b75b6b8c82",
+          "llama.dll": "0430ba5f6bf69d6a1704e4f23d5d2322edbc6affebcc5b8aa7b0dd197b9a5432"
+        },
+        "production_working_set_bytes": 15056535552,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-packaged-fixture",
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12467,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20773339136,
+          "estimated_ram_bytes": 5812109312,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 8192
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20398903296,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22920822784
+            }
+          ]
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": true,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "gui_worker": {
+          "scope": "Actual NativeChat worker, unmodified system/context/tool-menu preparation and streaming client; empty isolated profile, no GUI widgets or user history",
+          "passed": true,
+          "seconds": 145.65599999998813,
+          "final": {
+            "role": "assistant",
+            "content": "Yes, I am here.",
+            "reasoning": ""
+          },
+          "cancelled": false,
+          "followup": {
+            "passed": true,
+            "seconds": 6.578000000008615,
+            "final": {
+              "role": "assistant",
+              "content": "5",
+              "reasoning": ""
+            }
+          },
+          "first_content_seconds": 144.891,
+          "errors": []
+        },
+        "minimum_available_ram_gib": 4.442192077636719,
+        "native_timing_and_verification": [
+          "2.52.215.991 I slot print_timing: id  0 | task 0 | prompt eval time =  144781.17 ms /  2090 tokens (   69.27 ms per token,    14.44 tokens per second)",
+          "2.52.215.995 I slot print_timing: id  0 | task 0 |        eval time =     750.19 ms /     7 tokens (  125.03 ms per token,     8.00 tokens per second)",
+          "2.58.804.199 I slot print_timing: id  0 | task 75 | prompt eval time =    6260.47 ms /  2128 tokens (    2.94 ms per token,   339.91 tokens per second)",
+          "2.58.804.204 I slot print_timing: id  0 | task 75 |        eval time =     187.71 ms /     2 tokens (  187.71 ms per token,     5.33 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=11 gpu_cache_hits=752647 gpu_cache_fills=13087 uploaded_bytes=18151579648 staged_device_copies=0 staged_host_copies=0"
+        ]
+      },
+      {
+        "case": "qwen-v2-packaged-small-cache",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 2.0780000000086147,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I am here.",
+            "reasoning": "",
+            "first_content_seconds": 4.437999999994645,
+            "elapsed_seconds": 6.296999999991385,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 37,
+              "total_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "",
+            "first_content_seconds": 2.7810000000026776,
+            "elapsed_seconds": 3.139999999999418,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 2,
+              "prompt_tokens": 40,
+              "total_tokens": 42,
+              "prompt_tokens_details": {
+                "cached_tokens": 15
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "cancellation": {
+          "prompt": "Write a long numbered list of 100 common animals.",
+          "content": "1. Dog\n2. Cat",
+          "reasoning": "",
+          "first_content_seconds": 2.8910000000032596,
+          "elapsed_seconds": 4.375,
+          "finish_reason": null,
+          "usage": null,
+          "cancelled": true
+        },
+        "after_cancel": {
+          "prompt": "What is 3 + 4? Answer only the number.",
+          "content": "7",
+          "reasoning": "",
+          "first_content_seconds": 2.9689999999973224,
+          "elapsed_seconds": 3.311999999990803,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 40,
+            "total_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 15
+            }
+          },
+          "cancelled": false
+        },
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "2fb82d53b41f4ed7fef8ffaea28b208d64d199f51ec7478a259f150b27ef44cb",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "a9f3574fdd58a8b48d2a588c32e216c4a72e8ad5d9730425f9edd8c5c4ccfd0d",
+          "llama-server.exe": "3eb4164db4ad1933b848edf53c183b987034b8aba61b366f2a6631b75b6b8c82",
+          "llama.dll": "0430ba5f6bf69d6a1704e4f23d5d2322edbc6affebcc5b8aa7b0dd197b9a5432"
+        },
+        "production_working_set_bytes": 14912929792,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-packaged-fixture",
+        "test_only_gpu_cache_mib": 1024,
+        "test_only_ubatch": 8,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12990,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20247657440,
+          "estimated_ram_bytes": 4738367488,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 1.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20293120000,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22920822784
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": true,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 1.0,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 7.813835144042969,
+        "native_timing_and_verification": [
+          "0.08.353.238 I slot print_timing: id  0 | task 0 | prompt eval time =    4424.47 ms /    37 tokens (  119.58 ms per token,     8.36 tokens per second)",
+          "0.08.353.242 I slot print_timing: id  0 | task 0 |        eval time =    1859.56 ms /     7 tokens (  309.93 ms per token,     3.23 tokens per second)",
+          "0.11.494.905 I slot print_timing: id  0 | task 11 | prompt eval time =    2743.24 ms /    25 tokens (  109.73 ms per token,     9.11 tokens per second)",
+          "0.11.494.909 I slot print_timing: id  0 | task 11 |        eval time =     342.53 ms /     2 tokens (  342.53 ms per token,     2.92 tokens per second)",
+          "0.19.204.989 I slot print_timing: id  0 | task 27 | prompt eval time =    2312.02 ms /    25 tokens (   92.48 ms per token,    10.81 tokens per second)",
+          "0.19.204.994 I slot print_timing: id  0 | task 27 |        eval time =     333.79 ms /     2 tokens (  333.79 ms per token,     3.00 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=3287 gpu_cache_hits=30067 gpu_cache_fills=6089 uploaded_bytes=17572225024 staged_device_copies=33645 staged_host_copies=19974"
+        ]
+      },
+      {
+        "case": "qwen-v2-source-cpu0",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 9.264999999999418,
+        "responses": [],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "5539bca5eeec06a763c7fea85c3436b5e485209d649fa93784bc3c81bab9bb60"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "36a1293ba0794e1611db4ba159909f74e018cba05ff7e96393f6713ebb63124e"
+          }
+        },
+        "production_working_set_bytes": 15717040128,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12472,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20778582016,
+          "estimated_ram_bytes": 6832701440,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 2011,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 8192
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 21087711232,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.0,
+          "mtp": false,
+          "ram_cache_mib": 0
+        },
+        "gui_worker": {
+          "scope": "Actual NativeChat worker, unmodified system/context/tool-menu preparation and streaming client; empty isolated profile, no GUI widgets or user history",
+          "passed": true,
+          "seconds": 130.56299999999464,
+          "final": {
+            "role": "assistant",
+            "content": "Yes, I am here.",
+            "reasoning": ""
+          },
+          "cancelled": false,
+          "followup": {
+            "passed": true,
+            "seconds": 6.062000000005355,
+            "final": {
+              "role": "assistant",
+              "content": "5",
+              "reasoning": ""
+            }
+          },
+          "first_content_seconds": 129.922,
+          "errors": []
+        },
+        "minimum_available_ram_gib": 4.7329559326171875,
+        "native_timing_and_verification": [
+          "2.27.299.282 I slot print_timing: id  0 | task 0 | prompt eval time =  129798.20 ms /  2094 tokens (   61.99 ms per token,    16.13 tokens per second)",
+          "2.27.299.287 I slot print_timing: id  0 | task 0 |        eval time =     615.36 ms /     7 tokens (  102.56 ms per token,     9.75 tokens per second)",
+          "2.33.359.460 I slot print_timing: id  0 | task 75 | prompt eval time =    5766.34 ms /  2132 tokens (    2.70 ms per token,   369.73 tokens per second)",
+          "2.33.359.467 I slot print_timing: id  0 | task 75 |        eval time =     146.07 ms /     2 tokens (  146.07 ms per token,     6.85 tokens per second)"
+        ],
+        "cache_counters": []
+      },
+      {
+        "case": "qwen-v2-staged-control",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 3.139999999999418,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I am here.",
+            "reasoning": "",
+            "first_content_seconds": 37.86000000000058,
+            "elapsed_seconds": 43.86000000000058,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 37,
+              "total_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "",
+            "first_content_seconds": 12.0,
+            "elapsed_seconds": 13.202999999994063,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 2,
+              "prompt_tokens": 40,
+              "total_tokens": 42,
+              "prompt_tokens_details": {
+                "cached_tokens": 15
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "75a390a8239bb013ce46423a8f6ac0883b7781fc9d8f46d88a75c3ce0009c402",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "3c43bb0fb9605e080c42c2e8e3f29d8eca9f5fe0049b2f971aedc8f421ea3823"
+        },
+        "production_working_set_bytes": 15244857344,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 6239,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12990,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20247657440,
+          "estimated_ram_bytes": 4738367488,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20684382208,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 9.1512451171875,
+        "native_timing_and_verification": [
+          "0.46.958.601 I slot print_timing: id  0 | task 0 | prompt eval time =   37818.06 ms /    37 tokens ( 1022.11 ms per token,     0.98 tokens per second)",
+          "0.46.958.602 I slot print_timing: id  0 | task 0 |        eval time =    6004.00 ms /     7 tokens ( 1000.67 ms per token,     1.00 tokens per second)",
+          "1.00.157.279 I slot print_timing: id  0 | task 11 | prompt eval time =   11935.40 ms /    25 tokens (  477.42 ms per token,     2.09 tokens per second)",
+          "1.00.157.282 I slot print_timing: id  0 | task 11 |        eval time =    1190.40 ms /     2 tokens ( 1190.40 ms per token,     0.84 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=13 gpu_hits=5342 gpu_misses=3567 uploaded_bytes=4922802176 staged_hits=0 staged_misses=0"
+        ]
+      },
+      {
+        "case": "qwen-v2-staged-debug",
+        "model": "qwen36-moe-q3",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "error": "RuntimeError('Owned engine exited: 3221226505')",
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 3221226505,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "75a390a8239bb013ce46423a8f6ac0883b7781fc9d8f46d88a75c3ce0009c402",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "3c43bb0fb9605e080c42c2e8e3f29d8eca9f5fe0049b2f971aedc8f421ea3823"
+        },
+        "production_working_set_bytes": 15506309120,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 1024,
+        "test_only_ubatch": 8,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12990,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20247657440,
+          "estimated_ram_bytes": 4724015104,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20738400256,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.0,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 15.767498016357422,
+        "native_timing_and_verification": []
+      },
+      {
+        "case": "qwen-v2-staged-small-cache",
+        "model": "qwen36-moe-q3",
+        "passed": false,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "error": "RuntimeError('Owned engine exited: 3221226505')",
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 3221226505,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "75a390a8239bb013ce46423a8f6ac0883b7781fc9d8f46d88a75c3ce0009c402",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "3c43bb0fb9605e080c42c2e8e3f29d8eca9f5fe0049b2f971aedc8f421ea3823"
+        },
+        "production_working_set_bytes": 15536148480,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 1024,
+        "test_only_ubatch": 8,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12990,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20247657440,
+          "estimated_ram_bytes": 4738367488,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 1.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20901228544,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 1.0,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 15.759971618652344,
+        "native_timing_and_verification": []
+      },
+      {
+        "case": "qwen-v2-staged2-small-cache",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 2.0939999999973224,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I am here.",
+            "reasoning": "",
+            "first_content_seconds": 4.875,
+            "elapsed_seconds": 6.3439999999973224,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 37,
+              "total_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "",
+            "first_content_seconds": 2.889999999999418,
+            "elapsed_seconds": 3.2340000000112923,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 2,
+              "prompt_tokens": 40,
+              "total_tokens": 42,
+              "prompt_tokens_details": {
+                "cached_tokens": 15
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "cancellation": {
+          "prompt": "Write a long numbered list of 100 common animals.",
+          "content": "1. Dog\n2. Cat",
+          "reasoning": "",
+          "first_content_seconds": 9.062999999994645,
+          "elapsed_seconds": 13.640999999988708,
+          "finish_reason": null,
+          "usage": null,
+          "cancelled": true
+        },
+        "after_cancel": {
+          "prompt": "What is 3 + 4? Answer only the number.",
+          "content": "7",
+          "reasoning": "",
+          "first_content_seconds": 4.782000000006519,
+          "elapsed_seconds": 5.235000000000582,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 40,
+            "total_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 15
+            }
+          },
+          "cancelled": false
+        },
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "8a1713147f39e4e08e529ba9d34392852c451cadd6fc4df112cec380c092d819",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "1d05584d2a7b210879789ae8076812b1ee4f0e40b6de8013255b4aba045815bb"
+        },
+        "production_working_set_bytes": 14806679552,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 1024,
+        "test_only_ubatch": 8,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12990,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20247657440,
+          "estimated_ram_bytes": 4738367488,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 1.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20135899136,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22889365504
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 1.0,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 7.6613616943359375,
+        "native_timing_and_verification": [
+          "0.08.406.460 I slot print_timing: id  0 | task 0 | prompt eval time =    4858.08 ms /    37 tokens (  131.30 ms per token,     7.62 tokens per second)",
+          "0.08.406.465 I slot print_timing: id  0 | task 0 |        eval time =    1465.86 ms /     7 tokens (  244.31 ms per token,     4.09 tokens per second)",
+          "0.11.629.867 I slot print_timing: id  0 | task 11 | prompt eval time =    2837.09 ms /    25 tokens (  113.48 ms per token,     8.81 tokens per second)",
+          "0.11.629.872 I slot print_timing: id  0 | task 11 |        eval time =     336.54 ms /     2 tokens (  336.54 ms per token,     2.97 tokens per second)",
+          "0.30.533.187 I slot print_timing: id  0 | task 27 | prompt eval time =    3034.85 ms /    25 tokens (  121.39 ms per token,     8.24 tokens per second)",
+          "0.30.533.192 I slot print_timing: id  0 | task 27 |        eval time =     453.17 ms /     2 tokens (  453.17 ms per token,     2.21 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=3287 gpu_hits=1718 gpu_misses=6089 uploaded_bytes=17572225024 staged_hits=33645 staged_misses=19974"
+        ]
+      },
+      {
+        "case": "qwen-v2-staged2-sync",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 2.0939999999973224,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I am here.",
+            "reasoning": "",
+            "first_content_seconds": 4.092999999993481,
+            "elapsed_seconds": 5.437000000005355,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 37,
+              "total_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "",
+            "first_content_seconds": 3.1089999999967404,
+            "elapsed_seconds": 3.5159999999887077,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 2,
+              "prompt_tokens": 40,
+              "total_tokens": 42,
+              "prompt_tokens_details": {
+                "cached_tokens": 15
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "8a1713147f39e4e08e529ba9d34392852c451cadd6fc4df112cec380c092d819",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "1d05584d2a7b210879789ae8076812b1ee4f0e40b6de8013255b4aba045815bb"
+        },
+        "production_working_set_bytes": 14733078528,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 1024,
+        "test_only_ubatch": 8,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12990,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20247657440,
+          "estimated_ram_bytes": 4735041536,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": false,
+          "streaming_prefetch": 0,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20071620608,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": false,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 8.710773468017578,
+        "native_timing_and_verification": [
+          "0.07.503.367 I slot print_timing: id  0 | task 0 | prompt eval time =    4076.74 ms /    37 tokens (  110.18 ms per token,     9.08 tokens per second)",
+          "0.07.503.371 I slot print_timing: id  0 | task 0 |        eval time =    1344.40 ms /     7 tokens (  224.07 ms per token,     4.46 tokens per second)",
+          "0.11.025.089 I slot print_timing: id  0 | task 11 | prompt eval time =    3085.02 ms /    25 tokens (  123.40 ms per token,     8.10 tokens per second)",
+          "0.11.025.093 I slot print_timing: id  0 | task 11 |        eval time =     411.81 ms /     2 tokens (  411.81 ms per token,     2.43 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=139 gpu_hits=1154 gpu_misses=3819 uploaded_bytes=9399353344 staged_hits=12765 staged_misses=8988"
+        ]
+      },
+      {
+        "case": "qwen-v2-staged2-worker",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 2.5789999999979045,
+        "responses": [],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "process_exit_code": 1,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "8a1713147f39e4e08e529ba9d34392852c451cadd6fc4df112cec380c092d819",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "1d05584d2a7b210879789ae8076812b1ee4f0e40b6de8013255b4aba045815bb"
+        },
+        "production_working_set_bytes": 14898245632,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 6239,
+        "test_only_ubatch": 32,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12472,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20778582016,
+          "estimated_ram_bytes": 5812109312,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 8192
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20267147264,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "corrected_native_candidate": true,
+        "final_packaged_runtime": false,
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "gui_worker": {
+          "scope": "Actual NativeChat worker, unmodified system/context/tool-menu preparation and streaming client; empty isolated profile, no GUI widgets or user history",
+          "passed": true,
+          "seconds": 120.15599999998813,
+          "final": {
+            "role": "assistant",
+            "content": "Yes, I am here.",
+            "reasoning": ""
+          },
+          "cancelled": false,
+          "followup": {
+            "passed": true,
+            "seconds": 45.92200000000594,
+            "final": {
+              "role": "assistant",
+              "content": "5",
+              "reasoning": ""
+            }
+          },
+          "first_content_seconds": 119.563,
+          "errors": []
+        },
+        "minimum_available_ram_gib": 4.784488677978516,
+        "native_timing_and_verification": [
+          "2.11.121.143 I slot print_timing: id  0 | task 0 | prompt eval time =  119416.62 ms /  2095 tokens (   57.00 ms per token,    17.54 tokens per second)",
+          "2.11.121.148 I slot print_timing: id  0 | task 0 |        eval time =     564.50 ms /     7 tokens (   94.08 ms per token,    10.63 tokens per second)",
+          "2.57.052.378 I slot print_timing: id  0 | task 27 | prompt eval time =   45644.98 ms /  2133 tokens (   21.40 ms per token,    46.73 tokens per second)",
+          "2.57.052.382 I slot print_timing: id  0 | task 27 |        eval time =     141.22 ms /     2 tokens (  141.22 ms per token,     7.08 tokens per second)"
+        ],
+        "cache_counters": [
+          "# cpu_experts=12 gpu_hits=5704 gpu_misses=103689 uploaded_bytes=145871380480 staged_hits=1232478 staged_misses=6834"
+        ]
+      },
+      {
+        "case": "qwen-v2-zero-cpu100",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 2.5929999999934807,
+        "responses": [
+          {
+            "prompt": "Are you there? Answer in one short sentence.",
+            "content": "Yes, I am here.",
+            "reasoning": "",
+            "first_content_seconds": 3.2030000000086147,
+            "elapsed_seconds": 4.078000000008615,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 37,
+              "total_tokens": 44,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "cancelled": false
+          },
+          {
+            "prompt": "What is 2 + 3? Answer only the number.",
+            "content": "5",
+            "reasoning": "",
+            "first_content_seconds": 1.187999999994645,
+            "elapsed_seconds": 1.4539999999979045,
+            "finish_reason": "stop",
+            "usage": {
+              "completion_tokens": 2,
+              "prompt_tokens": 40,
+              "total_tokens": 42,
+              "prompt_tokens_details": {
+                "cached_tokens": 15
+              }
+            },
+            "cancelled": false
+          }
+        ],
+        "cancellation": {
+          "prompt": "Write a long numbered list of 100 common animals.",
+          "content": "1. Dog\n2. Cat",
+          "reasoning": "",
+          "first_content_seconds": 1.3429999999934807,
+          "elapsed_seconds": 2.3429999999934807,
+          "finish_reason": null,
+          "usage": null,
+          "cancelled": true
+        },
+        "after_cancel": {
+          "prompt": "What is 3 + 4? Answer only the number.",
+          "content": "7",
+          "reasoning": "",
+          "first_content_seconds": 0.7820000000065193,
+          "elapsed_seconds": 0.875,
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 40,
+            "total_tokens": 42,
+            "prompt_tokens_details": {
+              "cached_tokens": 15
+            }
+          },
+          "cancelled": false
+        },
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "5539bca5eeec06a763c7fea85c3436b5e485209d649fa93784bc3c81bab9bb60"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "36a1293ba0794e1611db4ba159909f74e018cba05ff7e96393f6713ebb63124e"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "8e5d819c43ba6eead76d14d8e26a678cbdeaa29b2cca690e6ae110377997a3c8",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "f7bbad84c96cf98078c591ad8600b54890d6a8e2f2be5137acad8e362ece5e78"
+        },
+        "production_working_set_bytes": 15734706176,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 6239,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12990,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20247657440,
+          "estimated_ram_bytes": 4738367488,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 1.0,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 4096
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 21104791552,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "sampling": {
+          "temperature": 0,
+          "seed": 42,
+          "max_tokens": 96,
+          "enable_thinking_requested": false,
+          "note": "The GLM template still emitted reasoning, included in elapsed time and completion tokens."
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "test_limitation": "Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 1.0,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "minimum_available_ram_gib": 8.750289916992188,
+        "native_timing_and_verification": [
+          "0.06.634.386 I slot print_timing: id  0 | task 0 | prompt eval time =    3174.07 ms /    37 tokens (   85.79 ms per token,    11.66 tokens per second)",
+          "0.06.634.391 I slot print_timing: id  0 | task 0 |        eval time =     879.51 ms /     7 tokens (  146.59 ms per token,     6.82 tokens per second)",
+          "0.08.085.561 I slot print_timing: id  0 | task 11 | prompt eval time =    1131.61 ms /    25 tokens (   45.26 ms per token,    22.09 tokens per second)",
+          "0.08.085.566 I slot print_timing: id  0 | task 11 |        eval time =     263.31 ms /     2 tokens (  263.31 ms per token,     3.80 tokens per second)",
+          "0.11.307.518 I slot print_timing: id  0 | task 27 | prompt eval time =     353.38 ms /    25 tokens (   14.14 ms per token,    70.75 tokens per second)",
+          "0.11.307.523 I slot print_timing: id  0 | task 27 |        eval time =      94.67 ms /     2 tokens (   94.67 ms per token,    10.56 tokens per second)"
+        ],
+        "cache_counters": []
+      },
+      {
+        "case": "qwen-v2-zero-gui",
+        "model": "qwen36-moe-q3",
+        "passed": true,
+        "scope": "Real pinned engine and installed weights, isolated HTTP transcript; GUI worker is a separate check",
+        "mode": "stream",
+        "ready_seconds": 2.063000000009197,
+        "responses": [],
+        "safety_abort": [],
+        "owned_process_stopped": true,
+        "code_provenance": {
+          "runtime_policy": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\runtime_policy.py",
+            "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
+          },
+          "streaming_acceleration": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_acceleration.py",
+            "sha256": "5539bca5eeec06a763c7fea85c3436b5e485209d649fa93784bc3c81bab9bb60"
+          },
+          "service_manager": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\service_manager.py",
+            "sha256": "24b8c552131aef1b4a724cb931d81f5bf8f12fe2b59f65a3a536e7f29155fc0b"
+          },
+          "portable_update": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Tools\\portable_update.py",
+            "sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d"
+          },
+          "streaming_engine": {
+            "path": "E:\\PortalAI-Streaming-Work\\PortalAI\\ApplicationSources\\Windows\\PortalAI\\Agent\\streaming_engine.py",
+            "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+          }
+        },
+        "test_native_files": {
+          "llama-common.dll": "8e5d819c43ba6eead76d14d8e26a678cbdeaa29b2cca690e6ae110377997a3c8",
+          "llama-LICENSE.txt": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+          "llama-server-impl.dll": "dc5e9614a091e9c36527231aee0a9799c8d47926296253261e1f6d89ec04a0f8",
+          "llama-server.exe": "f7852a63087db66981963548bfbf3a2d9680b669c927f02c2684a188cde0e1c8",
+          "llama.dll": "f7bbad84c96cf98078c591ad8600b54890d6a8e2f2be5137acad8e362ece5e78"
+        },
+        "production_working_set_bytes": 15562592256,
+        "test_only_runtime_root": "E:\\PortalAI-Streaming-Work\\native-zero-fixture",
+        "test_only_gpu_cache_mib": 6239,
+        "cpu_threads": 12,
+        "effective_settings": {
+          "streaming_v2": true,
+          "streaming_device": "CUDA0",
+          "streaming_microbatch": 8,
+          "streaming_cache_mib": 12472,
+          "memory_route": "expert-cache",
+          "estimated_gpu_bytes": 20778582016,
+          "estimated_ram_bytes": 5812109312,
+          "disk_streaming": false,
+          "streaming_batch": 32,
+          "streaming_ram_cache_mib": 1024,
+          "streaming_async": true,
+          "streaming_prefetch": 2,
+          "streaming_cpu_share": 0.25,
+          "streaming_mtp": false,
+          "streaming_generation": 2,
+          "context_tokens": 8192
+        },
+        "hardware": {
+          "system": "Windows",
+          "machine": "AMD64",
+          "cpu_count": 24,
+          "ram_total_bytes": 34142826496,
+          "ram_available_bytes": 20939874304,
+          "gpus": [
+            {
+              "index": 0,
+              "name": "NVIDIA GeForce RTX 3090",
+              "backend": "cuda",
+              "total_bytes": 25769803776,
+              "free_bytes": 22926065664
+            }
+          ]
+        },
+        "corrected_native_candidate": false,
+        "final_packaged_runtime": false,
+        "test_limitation": "Earlier zero-slot correction; superseded by the batched prompt/MTP cache integration.",
+        "settings": {
+          "enabled": true,
+          "adaptive_cache": true,
+          "async_transfers": true,
+          "prefetch": 2,
+          "separate_prefill": true,
+          "cpu_share": 0.25,
+          "mtp": false,
+          "ram_cache_mib": 1024
+        },
+        "gui_worker": {
+          "scope": "Actual NativeChat worker, unmodified system/context/tool-menu preparation and streaming client; empty isolated profile, no GUI widgets or user history",
+          "passed": true,
+          "seconds": 56.546999999991385,
+          "final": {
+            "role": "assistant",
+            "content": "Yes, I am here.",
+            "reasoning": ""
+          },
+          "cancelled": false,
+          "followup": {
+            "passed": true,
+            "seconds": 48.937000000005355,
+            "final": {
+              "role": "assistant",
+              "content": "5",
+              "reasoning": ""
+            }
+          },
+          "first_content_seconds": 56.078,
+          "errors": []
+        },
+        "minimum_available_ram_gib": 4.4947052001953125,
+        "native_timing_and_verification": [
+          "1.06.349.436 I slot print_timing: id  0 | task 0 | prompt eval time =   55947.13 ms /  2092 tokens (   26.74 ms per token,    37.39 tokens per second)",
+          "1.06.349.440 I slot print_timing: id  0 | task 0 |        eval time =     461.74 ms /     7 tokens (   76.96 ms per token,    12.99 tokens per second)",
+          "1.55.276.841 I slot print_timing: id  0 | task 75 | prompt eval time =   48653.23 ms /  2130 tokens (   22.84 ms per token,    43.78 tokens per second)",
+          "1.55.276.845 I slot print_timing: id  0 | task 75 |        eval time =     141.74 ms /     2 tokens (  141.74 ms per token,     7.06 tokens per second)"
+        ],
+        "cache_counters": []
+      }
+    ],
+    "notes": [
+      "The initial unpublished r92 native candidate is superseded: CPU-routed experts use a valid zero-weight GPU slot; MTP uses a sufficient recurrent-state microbatch; batched prompt/MTP transfers use bounded expert caches with strided router IDs.",
+      "Short responses and cold/warm file-cache differences are not a throughput or model-quality benchmark.",
+      "The 4 GiB headroom watchdog belongs to the isolated test harness. It is not represented as a production runtime feature.",
+      "Earlier final-package Qwen/MTP checks used a 5 GiB Windows residency reserve; the final CPU hybrid check uses the increased 7 GiB production reserve. Native binaries and inference algorithms are identical.",
+      "The extension remains experimental and disabled by default.",
+      "After inference, only the public updater plan was corrected to use an existing edition receipt before consulting a legacy manual. Six updater test suites passed; inference code and the closed-account guard are unchanged. Recorded inference-time source hashes are retained."
+    ],
+    "post_inference_updater_fix": {
+      "before_sha256": "114988759b1cef7210b8a6bbc7a9c25fa11bac77afe58ba2f24dc41b4ce7547d",
+      "after_sha256": "1b5bcbcb7abc70771e0479e6f93a0aa80495669e7f1f93ef535aa3affd94be65",
+      "all_other_module_code_unchanged": true,
+      "updated_function": "plan",
+      "six_update_test_suites_passed": true,
+      "scope": "Only installation edition identification changed after inference tests. Inference paths and the closed-account guard are unchanged. Linked update destinations remain refused."
+    }
+  }
+}

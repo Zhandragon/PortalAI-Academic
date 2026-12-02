@@ -1,0 +1,107 @@
+PortalAI independent streaming v2 (r92) - experimental, optional, reversible
+
+This extension is installed beside the previous engine and is OFF by default.
+No model weights are downloaded, converted, replaced or deleted. Full keeps the
+existing abliterated GLM; Academic keeps its existing standard GLM.
+
+Open Settings > Chat model and memory > Streaming acceleration (experimental),
+or Chat > ... > Effort > Streaming acceleration (experimental). Both open the
+same immediate-save controls. The latest saved choice wins. Changes take effect
+on the next model launch; they never interrupt an active request.
+
+Five implemented paths
+1. Byte-limited RAM expert caching across layers; GPU LRU slots and per-layer
+   capacity based on a model/device demand profile from earlier inference.
+   GPU bank sizes change on the next launch, not underneath an active graph.
+2. Two bounded host transfer buffers per selected GPU, event-fenced reuse,
+   asynchronous uploads where the backend supports them, and one bounded
+   worker reading predicted next-layer experts into RAM. Backends without
+   asynchronous facilities safely synchronize. Predictions never drop experts.
+3. Separate memory-budgeted prompt batches: up to 32 microbatch tokens when
+   the full source mapping fits RAM, otherwise 1-8 based on routing/cache
+   capacity. Larger prompt/MTP batches retain a bounded subset of selected
+   experts in GPU banks and stage every overflow expert through host memory.
+   No selected expert is dropped. V2 uses available VRAM without the previous forced half-cache cap.
+   The managed RAM cache leaves room for mapped weights instead of duplicating
+   most of the model. Existing progress and cancellation remain.
+4. A selectable fraction of uncached decode experts can execute on the CPU
+   while GPU experts execute. The CPU and GPU masks are disjoint and their
+   results are joined before routing weights are applied. A bounded shared CPU
+   staging arena is reused only across graph-dependent layers. Weighted-input
+   architectures and multi-token batches use the GPU route instead. During
+   batched MTP verification CPU sharing is inactive; disable MTP to compare
+   CPU/GPU single-token decode on the same GLM weights.
+   CPU-routed work uses a valid immutable zero-weight GPU slot; that slot's
+   storage is included in the cache budget.
+5. GLM NextN/MTP uses the prediction layer already included in our installed
+   GGUF files. The existing pinned llama.cpp verifier checks candidate tokens;
+   no synthetic acceptance or expert dropping is enabled. It drafts at most
+   two tokens and is disabled if its additional memory reserve cannot fit.
+   Its target microbatch has at least four tokens to preserve the verifier's
+   recurrent-state rollback tail, including when larger prefill is disabled.
+
+The scheduler/cache implementation is PortalAI-owned. It does not copy, translate,
+link or launch Maya, PolyStrata or their runtimes. The existing pinned llama.cpp/
+ggml dependency still supplies model graphs, MTP verification and math backends.
+
+Memory and portability
+Admission uses freshly available RAM/VRAM and preserves OS/application reserves.
+A RAM cap can reduce the allocation; it cannot override those reserves. A 32 GB
+host cannot keep this 101 GiB GLM in RAM/VRAM. Cold storage reads may still be
+extremely slow. CPU sharing and MTP may reduce throughput on some machines.
+There is no claimed tokens/second improvement without a measured comparison.
+Windows NVIDIA/Vulkan, Linux NVIDIA/Vulkan, and Mac Metal packages are built for
+their target platforms. Host drivers remain required. Broad physical GPU acceptance
+is pending; successful compilation does not certify every GPU or model.
+
+Revert or uninstall
+- Use previous engine in either editor: immediate saved rollback of the engine
+  selection, applied at the next launch. Both engines and all models remain.
+- Stop any running v2 model, then choose Uninstall v2. Only checksum-matching
+  extension files are removed. Modified or unexpected files are preserved and
+  reported. Settings, model files, chats and the previous engine are preserved.
+- To restore the entire application update, exit PortalAI normally and run
+  Tools/Roll Back Streaming Update.cmd on Windows, or the bundled Python with
+  Tools/manage_streaming_update.py --rollback. This requires the update backup
+  and refuses conflicting later edits. Fresh installations have no earlier
+  application backup: use Disable/Uninstall instead.
+- Reinstall the optional v2 component with the installer, or use the bundled
+  Python with Tools/manage_streaming_update.py --install. Activation is separate.
+  --status, --enable, --disable and --uninstall are also available.
+
+Validation status and later acceptance
+Limited Windows RTX 3090 / 32 GiB checks include Qwen greetings, arithmetic,
+cancellation/recovery and full isolated requests through the actual PortalAI
+chat worker. The batched-cache GLM/MTP build completed its short raw
+greeting in 662 seconds, with first visible content after
+574 seconds. The final packaged GLM engine also returned the correct
+arithmetic result with MTP (478 seconds) and with CPU expert sharing
+(679 seconds); the CPU path passed a second reply too.
+These are short raw requests, not full PortalAI GLM conversations. GLM remains
+impractically slow for ordinary chat on this 32 GiB host. No controlled speedup
+or broad model-quality acceptance is established. Exact settings, reasoning
+time, failures and native counters are recorded in LIVE-TESTS-r92.txt and
+LIVE-VALIDATION-r92.json. Other physical GPU platforms remain unvalidated.
+Small deterministic cache/budget/update tests and target-platform compilation
+are recorded separately from hardware inference. The engine remains
+opt-in and the speed claims remain unmeasured until the following tests pass:
+
+On an idle machine, compare the previous engine and v2 using the same model,
+context, reasoning and sampling settings. Use complete PortalAI chat requests
+with the real system/tool prompt, not a four-token raw completion. Record model
+load time, prompt tokens/second, time to first useful output, output tokens/second,
+peak RAM/VRAM, drive reads and cache statistics. Repeat cold and warm runs.
+Verify a complete greeting, a 128-256-token answer, arithmetic, code, a tool call,
+Stop during prefill and decode, model switching, disabling, uninstalling and
+reinstalling. Compare CPU sharing/MTP enabled versus disabled. Keep target
+verification enabled and check output quality against the same original weights.
+Repeat on physical NVIDIA, Radeon/Vulkan and Metal hardware before removing the
+experimental label. Smaller installed MoE models need their own acceptance too.
+
+Windows mapped-file residency
+V2 launches limit the owned native process working set using current available
+RAM, leaving 7 GiB for the desktop, drivers and allocations outside that working
+set. This limits resident pages, not model size or virtual address space, and
+can trade speed for headroom. It is not a system-wide RAM guarantee. Other
+platforms retain native paging and existing memory admission. The previous
+engine and unrelated processes are not changed.

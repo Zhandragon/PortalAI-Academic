@@ -137,6 +137,8 @@ class SettingsPage(tk.Frame):
         from instance_settings import add_tab
         add_tab(self)
         model_section = skin.section(chat_page, 'Chat model and memory')
+        from streaming_acceleration_ui import open_settings as acceleration_settings
+        skin.button(model_section,'Streaming acceleration (experimental)',lambda:acceleration_settings(self,root)).pack(anchor='w',pady=4)
         def label(parent, text, *, muted=False):
             widget = skin.label(parent, text, muted=muted)
             widget.pack(fill='x', pady=(3, 7))

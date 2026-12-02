@@ -90,7 +90,10 @@ def _matches(identity, model, context, command=None, expected_pid=None):
                 executable = Path(command[0]).resolve()
                 if not any(Path(value).resolve() == executable for value in args[:5]):
                     return False
-                for flag in ('--device', '-ngl', '--mmproj', '--image-min-tokens', '--image-max-tokens', '--moe-cache-mib', '--moe-cache-cpu-share', '--fit', '--load-mode', '-b', '-ub', '-fa'):
+                for flag in ('--device', '-ngl', '--mmproj', '--image-min-tokens', '--image-max-tokens',
+                             '--moe-cache-mib', '--moe-cache-cpu-share', '--fit', '--load-mode', '-b', '-ub', '-fa',
+                             '--portalai-ram-cache-mib', '--portalai-async', '--portalai-prefetch', '--portalai-profile',
+                             '--spec-type', '--spec-draft-n-max', '--spec-draft-n-ubatch'):
                     wanted = command[command.index(flag) + 1] if flag in command else None
                     actual = args[args.index(flag) + 1] if flag in args else None
                     if flag == '--mmproj' and wanted is not None and actual is not None:
@@ -98,7 +101,7 @@ def _matches(identity, model, context, command=None, expected_pid=None):
                             return False
                     elif wanted != actual:
                         return False
-                for flag in ('--no-mmproj-offload', '--cpu-moe', '--no-warmup'):
+                for flag in ('--no-mmproj-offload', '--cpu-moe', '--no-warmup', '--spec-draft-cpu-moe'):
                     if (flag in command) != (flag in args):
                         return False
         except (ValueError, IndexError, RuntimeError):
@@ -128,9 +131,18 @@ def _require_idle():
 
 
 def _spawn(root, command):
+    from streaming_host_memory import apply_owned_budget
+    def admitted_process(process):
+        apply_owned_budget(process,root)
+        return process
     argv = list(command)
     cwd = root
     env = portable_env(root)
+    # Acceleration decisions are pinned in this launch's arguments, never
+    # inherited from an unrelated shell or a previous model process.
+    for key in list(env):
+        if key.startswith('PORTALAI_STREAM_') or key.startswith('LLAMA_ARG_SPEC_SYNTH_'):
+            env.pop(key,None)
     flags = 0
     if os.name == 'nt':
         flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
@@ -151,10 +163,10 @@ def _spawn(root, command):
                       stderr=output, close_fds=True, start_new_session=os.name != 'nt')
         if os.name == 'nt':
             try:
-                return subprocess.Popen(argv, creationflags=flags | subprocess.CREATE_BREAKAWAY_FROM_JOB, **kwargs)
+                return admitted_process(subprocess.Popen(argv, creationflags=flags | subprocess.CREATE_BREAKAWAY_FROM_JOB, **kwargs))
             except OSError:
                 pass
-        return subprocess.Popen(argv, creationflags=flags, **kwargs)
+        return admitted_process(subprocess.Popen(argv, creationflags=flags, **kwargs))
 
 
 def _result(profile, plan, changed):
@@ -178,6 +190,8 @@ def _saved_admitted_plan(root, profile, permission):
             not isinstance(saved.get('completion_options'), dict)):
             return None
         before, current = saved.get('backend') or {}, permission.get('backend') or {}
+        if saved['model'].get('acceleration_signature') != (permission.get('model') or {}).get('acceleration_signature'):
+            return None
         if ('policy_signature' in permission and
                 saved.get('policy_signature') != permission['policy_signature']):
             return None
@@ -209,12 +223,16 @@ def prepare_chat(root, profile, unlock_slow=False, cancel_event=None, requested_
     if root != ROOT.resolve():
         raise ValueError('Chat switching requires this portable root')
     requested_at = time.time() if requested_at is None else requested_at
+    from streaming_acceleration import signature as acceleration_signature
+    wanted_acceleration=acceleration_signature(root)
     notify = on_status or (lambda message: None)
     policy_args = {} if _policy is None else {'policy': _policy}
     if require_vision:
         policy_args['require_vision'] = True
     def guard(state=None):
         _guard(root, requested_at, cancel_event, state)
+        if acceleration_signature(root)!=wanted_acceleration:
+            raise PreparationCancelled('Streaming acceleration changed during preparation; retry with the latest settings')
         if _policy is not None:
             from runtime_policy import load_effective_policy
             from effort_policy import chat_policy_signature

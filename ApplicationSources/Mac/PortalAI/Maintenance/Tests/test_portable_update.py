@@ -40,6 +40,15 @@ class PortableUpdate(unittest.TestCase):
         self.assertFalse((self.target/u.PENDING).exists())
     def test_repeat_is_idempotent(self):
         self.apply();self.assertEqual(self.apply()['changed'],0)
+    def test_completed_update_rollback_restores_distribution_receipt(self):
+        original={'version':'2026.10.24-r17','edition':'Full','platform':'Windows'}
+        self.put(self.target,u.RECEIPT,json.dumps(original))
+        result=self.apply();journal=u.read_json(Path(result['recovery'])/'journal.json')
+        self.put(self.target,u.RECEIPT,json.dumps({**original,'version':self.manifest['version']}))
+        u.write_json(self.target/u.PENDING,journal);u.restore(self.target,journal)
+        self.assertEqual(u.read_json(self.target/u.RECEIPT),original)
+        self.assertEqual(u.version(self.target),'2026.10.24-r17')
+        self.assertFalse((self.target/'Agent/new.py').exists())
     def test_downgrade_refused(self):
         self.put(self.target,u.STAMP,"RELEASE_VERSION='2026.11.01-Portable-r45'")
         with self.assertRaisesRegex(u.UpdateError,'Downgrade'):self.apply()
@@ -105,6 +114,22 @@ class PortableUpdate(unittest.TestCase):
         self.assertTrue((self.target/u.PENDING).exists())
     def test_wrong_edition_refused(self):
         self.put(self.target,'PortableAI_Master_Instructions_v45.txt','PORTALAI ACADEMIC INSTRUCTIONS')
+        with self.assertRaisesRegex(u.UpdateError,'Edition'):self.apply()
+    def test_matching_receipt_does_not_read_or_modify_linked_legacy_manual(self):
+        manual=self.put(self.target,'PortableAI_Master_Instructions_v45.txt','Full legacy manual')
+        linked=self.base/'manual-copy.txt';os.link(manual,linked)
+        self.put(self.target,u.RECEIPT,json.dumps({'version':'2026.10.24-r17','edition':'Full','platform':'Windows'}))
+        self.assertTrue(self.apply()['verified'])
+        self.assertEqual(manual.read_text(),'Full legacy manual')
+        self.assertEqual(manual.stat().st_nlink,2)
+        self.assertEqual(linked.read_text(),'Full legacy manual')
+    def test_legacy_linked_manual_still_refused_without_edition_receipt(self):
+        manual=self.put(self.target,'PortableAI_Master_Instructions_v45.txt','Full legacy manual')
+        os.link(manual,self.base/'manual-copy.txt')
+        self.put(self.target,u.RECEIPT,json.dumps({'version':'2026.10.24-r17','platform':'Windows'}))
+        with self.assertRaisesRegex(u.UpdateError,'Linked'):self.apply()
+    def test_conflicting_receipt_edition_still_refused(self):
+        self.put(self.target,u.RECEIPT,json.dumps({'version':'2026.10.24-r17','edition':'Academic','platform':'Windows'}))
         with self.assertRaisesRegex(u.UpdateError,'Edition'):self.apply()
     def test_platform_receipt_mismatch_refused(self):
         self.put(self.target,u.RECEIPT,json.dumps({'platform':'Mac','edition':'Full'}))

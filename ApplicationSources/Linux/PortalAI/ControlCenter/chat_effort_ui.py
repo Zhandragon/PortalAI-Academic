@@ -481,6 +481,8 @@ class ChatEffortControls:
             skin.row(parent, title, lambda row, key=key: skin.combo(row, draft[key], list(LEVELS)))
         from model_loading_ui import memory_selector
         skin.row(parent, 'Model loading', lambda row: memory_selector(skin, row, draft['memory_mode']))
+        from streaming_acceleration_ui import open_settings as acceleration_settings
+        skin.button(parent,'Streaming acceleration (experimental)',lambda:acceleration_settings(parent,self.panel.root)).pack(anchor='w',pady=4)
         skin.label(parent, MODE_HELP + ' This choice also updates main Settings.', muted=True).pack(fill='x', pady=5)
         skin.check(parent, 'Unlock slower profiles for this session', draft['unlock'])
         skin.label(parent, 'Save applies chat size and synchronizes Settings; the Uncensored checkbox selects the variant. Changes take effect on the next request. Unlock never bypasses RAM, VRAM, backend or storage admission. Stop still cancels continuation.', muted=True).pack(fill='x', pady=5)

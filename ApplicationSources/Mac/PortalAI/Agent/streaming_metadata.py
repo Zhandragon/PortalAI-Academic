@@ -41,7 +41,7 @@ def inspect(path):
         metadata={}
         for _ in range(fields):
             key=string();kind=number('I')
-            keep=key in ('general.architecture','general.alignment','split.count','split.no') or key.endswith(('.block_count','.expert_count','.expert_used_count','.context_length'))
+            keep=key in ('general.architecture','general.alignment','split.count','split.no') or key.endswith(('.block_count','.expert_count','.expert_used_count','.context_length','.nextn_predict_layers'))
             result=value(kind,keep)
             if keep:metadata[key]=result
         rows=[]
@@ -81,7 +81,14 @@ def summarize(path):
         for row in value['tensors']:
             match=re.match(r'(blk\.\d+)\.ffn_(?:up|down|gate|gate_up)_exps(?:\.|$)',row['name'])
             if match:layers[match[1]]=layers.get(match[1],0)+row['bytes']
+    all_rows=[row for value in values for row in value['tensors']]
+    nextn=int(values[0]['metadata'].get(architecture+'.nextn_predict_layers',0))
+    blocks=int(values[0]['metadata'].get(architecture+'.block_count',0))
+    if not 0<=blocks<=4096 or not 0<=nextn<=min(blocks,64):raise ValueError('Invalid prediction-layer metadata')
+    mtp_rows=[row for row in all_rows if any(row['name'].startswith('blk.'+str(i)+'.') for i in range(max(0,blocks-nextn),blocks))] if nextn else []
     return {'architecture':architecture,'metadata':values[0]['metadata'],
+            'mtp_present':bool(nextn and any('.nextn.eh_proj.' in row['name'] for row in mtp_rows)),
+            'mtp_bytes':sum(row['bytes'] for row in mtp_rows),
             **{key:sum(v[key] for v in values) for key in ('file_bytes','expert_bytes','non_expert_bytes')},
             'largest_expert_layer_bytes':max(layers.values(),default=0),
             'largest_expert_tensor_bytes':max(v['largest_expert_tensor_bytes'] for v in values)}

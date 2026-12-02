@@ -13,8 +13,8 @@ import shutil
 import sys
 import zipfile
 
-VERSION = '2026.12.01-Desktop-r91'
-GUIDE = 'Documentation/Chat_Loading_r90.txt'
+VERSION = '2026.12.01-Desktop-r92'
+GUIDE = 'Documentation/Streaming_v2_r92.txt'
 
 def sha(path):
     with Path(path).open('rb') as stream:
@@ -45,7 +45,11 @@ def build(repo, previous, stage, runtime_root, trial=False):
     assert sha(package/'payload.zip') == release['payload']['sha256']
     app = repo/'ApplicationSources/Windows/PortalAI'
     manifest=json.loads((repo/'tools/streaming-update-Windows.json').read_text())
-    assert manifest.get('status')=='validated', 'Complete real inference acceptance before packaging'
+    assert manifest.get('status') in ('validated','experimental-opt-in')
+    if manifest['status']=='experimental-opt-in':
+        assert manifest['validation']['default_enabled'] is False
+        assert manifest['validation']['performance_claims'] is False
+        assert manifest['validation']['unit_policy_checks'] is True
     overlay={row['path']:(app/row['path']).read_bytes() for row in manifest['files']}
     for row in manifest['files']:
         assert hashlib.sha256(overlay[row['path']]).hexdigest()==row['sha256'],row['path']
@@ -96,7 +100,7 @@ def build(repo, previous, stage, runtime_root, trial=False):
     release.update(distribution_version=VERSION, release='PortalAI-'+VERSION+'-suite-'+edition+('-Trial' if trial else '')+'-Windows', supersedes_release=old)
     upgrade = {**release['upgrade'], **json.loads((package/'upgrade.json').read_text())}
     upgrade['version'] = VERSION
-    upgrade['compatible_versions'] = list(dict.fromkeys(upgrade.get('compatible_versions', [])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89']))
+    upgrade['compatible_versions'] = list(dict.fromkeys(upgrade.get('compatible_versions', [])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91']))
     release['upgrade'] = upgrade
     release['streaming_memory_workflow'] = {'guide':'PortalAI Windows/'+GUIDE,'automatic_action_replay':False,'native_other_platforms_tested':False}
     assert json.dumps(release['components'], sort_keys=True) == original_components

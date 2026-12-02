@@ -162,7 +162,9 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Agent/sfx_amd_bridge.py](../ApplicationSources/Windows/PortalAI/Agent/sfx_amd_bridge.py) | Small MMAudio on isolated ROCm; CPU path is an explicit validation facility. |
 | [Agent/sfx_bridge.py](../ApplicationSources/Windows/PortalAI/Agent/sfx_bridge.py) | No module overview; see source and symbol inventory. |
 | [Agent/skill_packs.py](../ApplicationSources/Windows/PortalAI/Agent/skill_packs.py) | Reviewed portable skill bundles with immutable files and isolated dependencies. |
+| [Agent/streaming_acceleration.py](../ApplicationSources/Windows/PortalAI/Agent/streaming_acceleration.py) | Reversible, opt-in policy for PortalAI's independent streaming v2 runtime. |
 | [Agent/streaming_engine.py](../ApplicationSources/Windows/PortalAI/Agent/streaming_engine.py) | PortalAI-owned policy for its independent native expert-cache implementation. |
+| [Agent/streaming_host_memory.py](../ApplicationSources/Windows/PortalAI/Agent/streaming_host_memory.py) | Bound file-backed Windows residency for the owned optional v2 process. |
 | [Agent/streaming_metadata.py](../ApplicationSources/Windows/PortalAI/Agent/streaming_metadata.py) | Bounded GGUF metadata inspection for PortalAI's independent streaming planner. |
 | [Agent/structured_generation.py](../ApplicationSources/Windows/PortalAI/Agent/structured_generation.py) | Bounded JSON-Schema generation: backend constraint plus independent validation. |
 | [Agent/stt_bridge.py](../ApplicationSources/Windows/PortalAI/Agent/stt_bridge.py) | No module overview; see source and symbol inventory. |
@@ -339,6 +341,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [ControlCenter/source_map.py](../ApplicationSources/Windows/PortalAI/ControlCenter/source_map.py) | Bounded source discovery and Python outlines; never imports inspected code. |
 | [ControlCenter/source_navigation.py](../ApplicationSources/Windows/PortalAI/ControlCenter/source_navigation.py) | Bounded, read-only public-source navigation. Never imports inspected code. |
 | [ControlCenter/source_routes.py](../ApplicationSources/Windows/PortalAI/ControlCenter/source_routes.py) | Static locations behind an already loaded runtime's named tool dispatch. |
+| [ControlCenter/streaming_acceleration_ui.py](../ApplicationSources/Windows/PortalAI/ControlCenter/streaming_acceleration_ui.py) | One immediate-save acceleration editor shared by Settings and Chat. |
 | [ControlCenter/task_notebook.py](../ApplicationSources/Windows/PortalAI/ControlCenter/task_notebook.py) | Small, evidence-linked task plans saved inside the existing chat checkpoint. |
 | [ControlCenter/task_progress.py](../ApplicationSources/Windows/PortalAI/ControlCenter/task_progress.py) | Request-local progress aid. Tool scheduling and evidence, never permission or replay. |
 | [ControlCenter/themed_popup_menu.py](../ApplicationSources/Windows/PortalAI/ControlCenter/themed_popup_menu.py) | No module overview; see source and symbol inventory. |
@@ -745,8 +748,10 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Maintenance/Tests/test_startup_settings.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_startup_settings.py) | Settings/Startup integration with disposable files and owned lifecycle fixtures. |
 | [Maintenance/Tests/test_status_storage_feedback.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_status_storage_feedback.py) | Sleeping model semantics and live storage summaries without real accounts. |
 | [Maintenance/Tests/test_stop_ownership.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_stop_ownership.py) | A stale PID marker must not turn Stop-all into an unrelated process killer. |
+| [Maintenance/Tests/test_streaming_acceleration.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_acceleration.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_streaming_download.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_download.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_streaming_engine.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_engine.py) | No module overview; see source and symbol inventory. |
+| [Maintenance/Tests/test_streaming_host_memory.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_host_memory.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_streaming_metadata.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_streaming_metadata.py) | No module overview; see source and symbol inventory. |
 | [Maintenance/Tests/test_suite_installer.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_suite_installer.py) | Offline suite boundary, download, archive and publication regression tests. |
 | [Maintenance/Tests/test_suite_ui_tk.py](../ApplicationSources/Windows/PortalAI/Maintenance/Tests/test_suite_ui_tk.py) | Real Tk controls; maintenance actions use mocks or disposable roots. |
@@ -883,6 +888,8 @@ An overview below is taken verbatim from the module docstring. “No module over
 | --- | --- |
 | [Tools/AccessibilitySnapshot.cs](../ApplicationSources/Windows/PortalAI/Tools/AccessibilitySnapshot.cs) | Source script; inspect its comments and entry points. |
 | [Tools/ExecutableRecovery.cs](../ApplicationSources/Windows/PortalAI/Tools/ExecutableRecovery.cs) | Source script; inspect its comments and entry points. |
+| [Tools/Manage Streaming v2.cmd](../ApplicationSources/Windows/PortalAI/Tools/Manage%20Streaming%20v2.cmd) | Source script; inspect its comments and entry points. |
+| [Tools/Roll Back Streaming Update.cmd](../ApplicationSources/Windows/PortalAI/Tools/Roll%20Back%20Streaming%20Update.cmd) | Source script; inspect its comments and entry points. |
 | [Tools/VoiceEchoCapture.cpp](../ApplicationSources/Windows/PortalAI/Tools/VoiceEchoCapture.cpp) | Source script; inspect its comments and entry points. |
 | [Tools/WeightSpace/README.html](../ApplicationSources/Windows/PortalAI/Tools/WeightSpace/README.html) | Source script; inspect its comments and entry points. |
 | [Tools/WeightSpace/code_check.py](../ApplicationSources/Windows/PortalAI/Tools/WeightSpace/code_check.py) | Restricted pure-function check in a parent-owned, memory/time-limited process. |
@@ -982,6 +989,7 @@ An overview below is taken verbatim from the module docstring. “No module over
 | [Tools/macos_installer_smoke.py](../ApplicationSources/Windows/PortalAI/Tools/macos_installer_smoke.py) | Focused post-install checks that must run on the recipient Mac. |
 | [Tools/maintenance_reports.py](../ApplicationSources/Windows/PortalAI/Tools/maintenance_reports.py) | Bounded reports shared by GUI actions, including failed/timeout runs. |
 | [Tools/maintenance_storage.py](../ApplicationSources/Windows/PortalAI/Tools/maintenance_storage.py) | Compatibility entry for the current maintenance engine. |
+| [Tools/manage_streaming_update.py](../ApplicationSources/Windows/PortalAI/Tools/manage_streaming_update.py) | Install, enable, disable or uninstall the optional streaming v2 extension. |
 | [Tools/media_stack_verify.py](../ApplicationSources/Windows/PortalAI/Tools/media_stack_verify.py) | No module overview; see source and symbol inventory. |
 | [Tools/mission_endurance.py](../ApplicationSources/Windows/PortalAI/Tools/mission_endurance.py) | Wall-clock mission/schedule/memory/account endurance test with a fixed planner. |
 | [Tools/model_choices.py](../ApplicationSources/Windows/PortalAI/Tools/model_choices.py) | Explicit, separately licensed model choices for release installers. |

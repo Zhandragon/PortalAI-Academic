@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.01-Desktop-r91",
-  "status": "validated",
+  "version": "2026.12.01-Desktop-r92",
+  "status": "experimental-opt-in",
   "files": [
     {
       "path": "Agent/academic_policy.py",
@@ -9,8 +9,8 @@
     },
     {
       "path": "Agent/chat_model_switch.py",
-      "bytes": 22643,
-      "sha256": "28192efc8636442009753cf2d87f7bfe56d5358a059276a20482fe84789498ef"
+      "bytes": 24260,
+      "sha256": "be0e05dc51eb5e6d09b2ca2aa0cad81793b351d5df42d361c36c97c09ce7f673"
     },
     {
       "path": "Agent/chat_selection.py",
@@ -53,19 +53,34 @@
       "sha256": "2d4e3f9f8c377d59a6f45e5dd24a69eb787216de92b7ffbab7bf3a79d9a485c0"
     },
     {
+      "path": "Agent/service_manager.py",
+      "bytes": 56982,
+      "sha256": "b798922966b7d42fbbeeac636b160528bce290d5e36832e0ccf6aa9282ef4b48"
+    },
+    {
+      "path": "Agent/streaming_acceleration.py",
+      "bytes": 7607,
+      "sha256": "3b426a63398d8f8aae4169afd0dbbb651c8905766298fd0cc6a6ea640a73eb36"
+    },
+    {
       "path": "Agent/streaming_downloads.json",
-      "bytes": 59709,
-      "sha256": "02b5deb05cec08c5ce19b82fd7ff199079eef7a553243ed81702d0fcf3f9f14f"
+      "bytes": 114977,
+      "sha256": "0c425ece8352f293162136a7a329532f402b46ef25e89addd155acea903fcde4"
     },
     {
       "path": "Agent/streaming_engine.py",
-      "bytes": 9227,
-      "sha256": "5a4871f8d5b8edc1a90112447b657b5cfde6633560f6f0193f9a25055cd6c505"
+      "bytes": 10456,
+      "sha256": "a0da6776f9a86ee15435ef0db166838049002e50c2e7b07f60710b9c24a5ec39"
+    },
+    {
+      "path": "Agent/streaming_host_memory.py",
+      "bytes": 2746,
+      "sha256": "6e00b2acf50ea99cd4b02a436e9391cd37f5fcd5cbc5743d09965e29575d4f18"
     },
     {
       "path": "Agent/streaming_metadata.py",
-      "bytes": 5041,
-      "sha256": "b495f9baaa8f4389baa607fce675fc27583ff085d690b2f7ea5ee72941ebcfe3"
+      "bytes": 5712,
+      "sha256": "9a99d6dd190ec12ddf0508a3b4e80a3f8b79137773779bcb62d5085abf78250d"
     },
     {
       "path": "Agent/streaming_models.json",
@@ -76,6 +91,11 @@
       "path": "Agent/streaming_runtimes.json",
       "bytes": 76755,
       "sha256": "ad4039e39b5d760af32ed641c588ab271bf915f59d88da852cd4f210e6edffd8"
+    },
+    {
+      "path": "Agent/streaming_v2_runtimes.json",
+      "bytes": 71941,
+      "sha256": "bfb06abb92ff43ee9ec8689e7b950c606339b4b2d45cca6459c3617f86807285"
     },
     {
       "path": "Agent/vulkan_hardware.py",
@@ -94,8 +114,8 @@
     },
     {
       "path": "ControlCenter/chat_effort_ui.py",
-      "bytes": 35105,
-      "sha256": "834d724f759c2f8c7420edc1a6dac78e2fff9c0115fbd3df7a9896a04e793d9f"
+      "bytes": 35335,
+      "sha256": "d05248594897e7d16057eb4768178a304b6daa73f7285fc47e37b90a3f683ddf"
     },
     {
       "path": "ControlCenter/chat_progress.py",
@@ -114,13 +134,18 @@
     },
     {
       "path": "ControlCenter/release_version.py",
-      "bytes": 91,
-      "sha256": "a9030925e0e140a4d6dd0250716ee1ebb8cc6b2640a9dd8b165cdbd666e752f3"
+      "bytes": 89,
+      "sha256": "d766579b3a670a81359faa8b9d34b5f90c2e41029849ce21f162a72eab13867d"
     },
     {
       "path": "ControlCenter/settings_page.py",
-      "bytes": 34351,
-      "sha256": "a25330de7abd1826373764e878fe56d5779cdf177d06ebadfc86a2417d6f91c4"
+      "bytes": 34575,
+      "sha256": "b31f5a1fb5c93a83c313e706bfd02259f16848867635d6178ca4ef806418b429"
+    },
+    {
+      "path": "ControlCenter/streaming_acceleration_ui.py",
+      "bytes": 4967,
+      "sha256": "0403e63624b957f950cf83ed5adb784c5aceea68b14d5438f3a7dfc7c2ca3671"
     },
     {
       "path": "Documentation/Chat_Loading_r90.txt",
@@ -138,9 +163,24 @@
       "sha256": "16f48dedda6fa2f56d837eac36859b50f1161782821bb18826830abab049fd7d"
     },
     {
+      "path": "Documentation/LIVE-TESTS-r92.txt",
+      "bytes": 7352,
+      "sha256": "0905aa788b390f30e110b7d68177d5e0407a501b5c3e00c99f7242ee82964166"
+    },
+    {
+      "path": "Documentation/LIVE-VALIDATION-r92.json",
+      "bytes": 144573,
+      "sha256": "41fb3a54931ce63fe32bf2ae465246ad2eb174264dc49477b8ad2978e62363bd"
+    },
+    {
       "path": "Documentation/Native_Streaming_r88.txt",
       "bytes": 5139,
       "sha256": "2ab162ff3e98ce6b780e378fd1374580883ffb8bedfdc23afb8e024b1e324fd1"
+    },
+    {
+      "path": "Documentation/Streaming_v2_r92.txt",
+      "bytes": 7167,
+      "sha256": "939e95d029833861602480b84ae7b4a57f89db9b3959aea1fc4beff00cfbc604"
     },
     {
       "path": "Launchers/Start_PortableAI_Native_v15_133.py",
@@ -203,6 +243,11 @@
       "sha256": "6cfe66d58e68336056202016601a8432e651083567df1252521ecb205e691336"
     },
     {
+      "path": "Maintenance/Tests/test_portable_update.py",
+      "bytes": 10610,
+      "sha256": "2abf9ebc111fb9a5fe3945eb9669bf096ab8b1df4eeed743b908a479eb7a3a61"
+    },
+    {
       "path": "Maintenance/Tests/test_runtime_policy.py",
       "bytes": 8656,
       "sha256": "ca331b190e97f2ba20a69eb2952f29c6f70c0f5eb0e7acce16dd8648810e8892"
@@ -213,14 +258,24 @@
       "sha256": "cb4058a106fea9a0b57ea75b1f453a6caca3eb7db2cb8eebf3d8794912b8d9ca"
     },
     {
+      "path": "Maintenance/Tests/test_streaming_acceleration.py",
+      "bytes": 10714,
+      "sha256": "d2803816fe1a0656e38213ec6796c2ca6103e31480ae84cc2def559921675c83"
+    },
+    {
       "path": "Maintenance/Tests/test_streaming_download.py",
       "bytes": 2794,
       "sha256": "be030ae4ef51354155ce6a72f000f66699baab09de3b85b70a8dac6b52500545"
     },
     {
       "path": "Maintenance/Tests/test_streaming_engine.py",
-      "bytes": 6253,
-      "sha256": "139dac95d3f8319a00aa16654ca5b087d5b1b46d8862e1c6a2e52e084fe97269"
+      "bytes": 7205,
+      "sha256": "c7505c162818789f94aeb30f96dd4fca9afc8f00e13bf0f761aab09e2a6e021b"
+    },
+    {
+      "path": "Maintenance/Tests/test_streaming_host_memory.py",
+      "bytes": 3156,
+      "sha256": "fead3b4185f661473d64b78f90db1478bcbcafd290282cf1fea7813a58c8adad"
     },
     {
       "path": "Maintenance/Tests/test_streaming_metadata.py",
@@ -233,9 +288,29 @@
       "sha256": "f9eb2575a16e16ca2b31f3652202122b7d2cfed620be20b03207a88f5c3a3919"
     },
     {
+      "path": "Tools/Manage Streaming v2.cmd",
+      "bytes": 98,
+      "sha256": "d75aea55aa72b7552088d82c4233e34ba70775afbd393105b06ab35ac80b4726"
+    },
+    {
+      "path": "Tools/Roll Back Streaming Update.cmd",
+      "bytes": 106,
+      "sha256": "46fa2a4de5ad988fefc3ef4a5697d9427681555ef6408bda47b12951df48fce0"
+    },
+    {
       "path": "Tools/install_native_streaming.py",
-      "bytes": 8305,
-      "sha256": "e5847d4ac25c4f36d058126b7749619c45a5bfffbf1ec9b5bbb329ceba32b39e"
+      "bytes": 9058,
+      "sha256": "730a2bce09d71491548589f54aeff8726fcf3e0b690fe36bd193dc15d6f4d24e"
+    },
+    {
+      "path": "Tools/manage_streaming_update.py",
+      "bytes": 6510,
+      "sha256": "c3ba655c84a2e8234659a1cf731633679f67f08c8b8ac3f54cd791d1ae3e7e44"
+    },
+    {
+      "path": "Tools/portable_update.py",
+      "bytes": 22144,
+      "sha256": "1b5bcbcb7abc70771e0479e6f93a0aa80495669e7f1f93ef535aa3affd94be65"
     },
     {
       "path": "Tools/smoke_chat_handoff.py",
@@ -244,12 +319,10 @@
     }
   ],
   "validation": {
-    "native_engine_unchanged": true,
-    "five_position_slider": true,
-    "immediate_bidirectional_loading": true,
-    "default_and_narrow_layout": true,
-    "compact_two_row_controls": true,
-    "session_consent_before_submission": true,
-    "native_prefill_progress_verified": true
+    "default_enabled": false,
+    "live_inference_tested": true,
+    "unit_policy_checks": true,
+    "native_builds": "Windows x64, Linux x64, macOS arm64/x64; GitHub Actions",
+    "performance_claims": false
   }
 }
