@@ -1,36 +1,42 @@
 {
-  "tag": "b12892",
-  "commit": "7dca4a8daa01d1c040332dddd2cd236eab494e86",
+  "tag": "b12973",
+  "commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
   "assets": [
     {
-      "name": "llama-b12892-bin-win-cuda-12.4-x64.zip",
-      "bytes": 375047463,
-      "sha256": "b749f7ee8904295e23a5e7df6de80b86c4e3d34c47557201232d0625942c6636",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12892/llama-b12892-bin-win-cuda-12.4-x64.zip"
+      "name": "llama-b12973-bin-win-cuda-12.4-x64.zip",
+      "bytes": 375547479,
+      "sha256": "a66111df88e53aef4cfb17309be34b5f368b8a072168efbf8764b49a7dff7aa2",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-cuda-12.4-x64.zip"
     },
     {
-      "name": "llama-b12892-bin-win-vulkan-x64.zip",
-      "bytes": 40125731,
-      "sha256": "64fc8a7c45de7a3d87b3c8bea39f0961a3f1fdcb69ce66091d108d75a4da090e",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12892/llama-b12892-bin-win-vulkan-x64.zip"
+      "name": "llama-b12973-bin-win-vulkan-x64.zip",
+      "bytes": 38599366,
+      "sha256": "773341304d3cec928b746586ecc2d7d08a8a03e12dbaef13bc01b5353b1de87e",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-vulkan-x64.zip"
     },
     {
-      "name": "cudart-llama-b12892-bin-ubuntu-cuda-12.8-x64.tar.gz",
-      "bytes": 594379412,
-      "sha256": "d9bb3e5e8d922bea40b9782305cef373d2122f90f96e596b354b2eb60ed1ddd9",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12892/cudart-llama-b12892-bin-ubuntu-cuda-12.8-x64.tar.gz"
+      "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "bytes": 391443627,
+      "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/cudart-llama-bin-win-cuda-12.4-x64.zip"
     },
     {
-      "name": "llama-b12892-bin-ubuntu-cuda-12.8-x64.tar.gz",
-      "bytes": 229214299,
-      "sha256": "25ed4cfcd924b452050aaf5d8bff315e4a51f3a9ffb435df71164b51bb53f913",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12892/llama-b12892-bin-ubuntu-cuda-12.8-x64.tar.gz"
+      "name": "cudart-llama-b12973-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "bytes": 594373582,
+      "sha256": "3e17b4e70e317ae2074fa100e1483526e9666b557eea2b7ec156a0f5d231738b",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/cudart-llama-b12973-bin-ubuntu-cuda-12.8-x64.tar.gz"
     },
     {
-      "name": "llama-b12892-bin-ubuntu-vulkan-x64.tar.gz",
-      "bytes": 38169783,
-      "sha256": "2809af4a58773f775eda4be8c7fdcfdcf4add51e05597cc5f381e87832a9db37",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12892/llama-b12892-bin-ubuntu-vulkan-x64.tar.gz"
+      "name": "llama-b12973-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "bytes": 229761544,
+      "sha256": "82b3f9079add7d141315bb194bd8b2e875b8c00f1960f9e16227be2a38733f36",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-ubuntu-cuda-12.8-x64.tar.gz"
+    },
+    {
+      "name": "llama-b12973-bin-ubuntu-vulkan-x64.tar.gz",
+      "bytes": 36501538,
+      "sha256": "aadbc4fdc0ea7fea4ed613768fa225f8fe2742b6d85c3cfb8363a8748b2297fa",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-ubuntu-vulkan-x64.tar.gz"
     }
   ]
 }
