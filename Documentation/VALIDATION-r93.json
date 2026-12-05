@@ -1,0 +1,1040 @@
+{
+  "version": "2026.12.04-Desktop-r93",
+  "status": "optional-qwen4-and-acceleration-experimental",
+  "scope": {
+    "test_host": "Windows on AMD integrated graphics",
+    "physical_3090_inference": false,
+    "physical_4090_inference": false,
+    "native_macos_linux_gui_acceptance": false,
+    "throughput_improvement_claimed": false,
+    "note": "Application source variants were exercised on Windows. Native runtime builds and arithmetic contracts used their matching CI operating systems. Capacity plans use real tensor metadata with simulated target hardware; these are not model inference tests."
+  },
+  "application_suites": [
+    {
+      "edition": "PortalAI",
+      "platform": "Windows",
+      "passed": true,
+      "seconds": 37.73,
+      "tests": 210,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "edition": "PortalAI",
+      "platform": "Linux",
+      "passed": true,
+      "seconds": 35.66,
+      "tests": 197,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "edition": "PortalAI",
+      "platform": "Mac",
+      "passed": true,
+      "seconds": 36.31,
+      "tests": 197,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "edition": "PortalAI-Academic",
+      "platform": "Windows",
+      "passed": true,
+      "seconds": 37.1,
+      "tests": 210,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "edition": "PortalAI-Academic",
+      "platform": "Linux",
+      "passed": true,
+      "seconds": 37.74,
+      "tests": 197,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "edition": "PortalAI-Academic",
+      "platform": "Mac",
+      "passed": true,
+      "seconds": 36.25,
+      "tests": 197,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    }
+  ],
+  "streaming_v2_binding_recheck": [
+    {
+      "repo": "PortalAI",
+      "platform": "Windows",
+      "passed": true,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "repo": "PortalAI",
+      "platform": "Linux",
+      "passed": true,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "repo": "PortalAI",
+      "platform": "Mac",
+      "passed": true,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Windows",
+      "passed": true,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Linux",
+      "passed": true,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "platform": "Mac",
+      "passed": true,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "installer_suites": [
+    {
+      "repo": "PortalAI",
+      "passed": true,
+      "seconds": 83.08,
+      "tests": 190,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "passed": true,
+      "seconds": 59.59,
+      "tests": 175,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    }
+  ],
+  "gui_contract": "Real Tk Settings and Chat effort controls tested for bidirectional Qwen4 model/variant/loading synchronization using disposable fixtures.",
+  "native_build_workflow": "https://github.com/Zhandragon/PortalAI-Academic/actions/runs/47454152582",
+  "native_builds": [
+    {
+      "platform": "Linux-x64",
+      "upstream": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+      "cache_policy_tests": true,
+      "expert_arithmetic_results": [
+        "CHECK CPU q2_K",
+        "CHECK CPU q3_K",
+        "CHECK CPU q4_K",
+        "CHECK CPU q5_K",
+        "CHECK CPU q6_K",
+        "CHECK CPU q8_0",
+        "CHECK CPU iq2_xxs",
+        "CHECK CPU iq2_xs",
+        "CHECK CPU iq2_s",
+        "CHECK CPU iq3_xxs",
+        "CHECK CPU iq3_s",
+        "CHECK CPU iq4_xs",
+        "CPU zero-expert contract passed; 0 GPU/type comparisons passed"
+      ],
+      "physical_gpu_inference_tested": false
+    },
+    {
+      "platform": "Mac-arm64",
+      "upstream": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+      "cache_policy_tests": true,
+      "expert_arithmetic_results": [
+        "CHECK CPU q2_K",
+        "CHECK MTL0 q2_K",
+        "CHECK CPU q3_K",
+        "CHECK MTL0 q3_K",
+        "CHECK CPU q4_K",
+        "CHECK MTL0 q4_K",
+        "CHECK CPU q5_K",
+        "CHECK MTL0 q5_K",
+        "CHECK CPU q6_K",
+        "CHECK MTL0 q6_K",
+        "CHECK CPU q8_0",
+        "CHECK MTL0 q8_0",
+        "CHECK CPU iq2_xxs",
+        "CHECK MTL0 iq2_xxs",
+        "CHECK CPU iq2_xs",
+        "CHECK MTL0 iq2_xs",
+        "CHECK CPU iq2_s",
+        "CHECK MTL0 iq2_s",
+        "CHECK CPU iq3_xxs",
+        "CHECK MTL0 iq3_xxs",
+        "CHECK CPU iq3_s",
+        "CHECK MTL0 iq3_s",
+        "CHECK CPU iq4_xs",
+        "CHECK MTL0 iq4_xs",
+        "CPU zero-expert contract passed; 0 GPU/type comparisons passed"
+      ],
+      "physical_gpu_inference_tested": false
+    },
+    {
+      "platform": "Mac-x64",
+      "upstream": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+      "cache_policy_tests": true,
+      "expert_arithmetic_results": [
+        "CHECK CPU q2_K",
+        "CHECK MTL0 q2_K",
+        "CHECK CPU q3_K",
+        "CHECK MTL0 q3_K",
+        "CHECK CPU q4_K",
+        "CHECK MTL0 q4_K",
+        "CHECK CPU q5_K",
+        "CHECK MTL0 q5_K",
+        "CHECK CPU q6_K",
+        "CHECK MTL0 q6_K",
+        "CHECK CPU q8_0",
+        "CHECK MTL0 q8_0",
+        "CHECK CPU iq2_xxs",
+        "CHECK MTL0 iq2_xxs",
+        "CHECK CPU iq2_xs",
+        "CHECK MTL0 iq2_xs",
+        "CHECK CPU iq2_s",
+        "CHECK MTL0 iq2_s",
+        "CHECK CPU iq3_xxs",
+        "CHECK MTL0 iq3_xxs",
+        "CHECK CPU iq3_s",
+        "CHECK MTL0 iq3_s",
+        "CHECK CPU iq4_xs",
+        "CHECK MTL0 iq4_xs",
+        "CPU zero-expert contract passed; 0 GPU/type comparisons passed"
+      ],
+      "physical_gpu_inference_tested": false
+    },
+    {
+      "platform": "Windows-x64",
+      "upstream": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+      "cache_policy_tests": true,
+      "expert_arithmetic_results": [
+        "CHECK CPU q2_K",
+        "CHECK CPU q3_K",
+        "CHECK CPU q4_K",
+        "CHECK CPU q5_K",
+        "CHECK CPU q6_K",
+        "CHECK CPU q8_0",
+        "CHECK CPU iq2_xxs",
+        "CHECK CPU iq2_xs",
+        "CHECK CPU iq2_s",
+        "CHECK CPU iq3_xxs",
+        "CHECK CPU iq3_s",
+        "CHECK CPU iq4_xs",
+        "CPU zero-expert contract passed; 0 GPU/type comparisons passed"
+      ],
+      "physical_gpu_inference_tested": false
+    }
+  ],
+  "portable_import_checks": [
+    {
+      "platform": "package-Mac-arm64",
+      "runtime_executed_locally": false,
+      "unresolved": [],
+      "passed": true
+    },
+    {
+      "platform": "package-Mac-x64",
+      "runtime_executed_locally": false,
+      "unresolved": [],
+      "passed": true
+    },
+    {
+      "platform": "package-Windows-x64",
+      "runtime_executed_locally": false,
+      "unresolved": [],
+      "passed": true
+    },
+    {
+      "platform": "package-Linux-x64",
+      "runtime_executed_locally": false,
+      "unresolved": [],
+      "passed": true
+    }
+  ],
+  "qwen4_mtp_enabled": false,
+  "actual_tensor_metadata": [
+    {
+      "id": "qwen4-moe-standard-q4",
+      "architecture": "qwen4exp",
+      "metadata": {
+        "general.architecture": "qwen4exp",
+        "qwen4exp.block_count": 40,
+        "qwen4exp.context_length": 1048576,
+        "qwen4exp.expert_count": 256,
+        "qwen4exp.expert_used_count": 8,
+        "split.no": 0,
+        "split.count": 3
+      },
+      "lazy_ple_bytes": 11520258048,
+      "mtp_present": false,
+      "mtp_bytes": 0,
+      "file_bytes": 32897838496,
+      "expert_bytes": 18119393280,
+      "non_expert_bytes": 14778445216,
+      "largest_expert_layer_bytes": 452984832,
+      "largest_expert_tensor_bytes": 150994944
+    },
+    {
+      "id": "qwen4-moe-abliterated-q4",
+      "architecture": "qwen4exp",
+      "metadata": {
+        "general.architecture": "qwen4exp",
+        "qwen4exp.block_count": 40,
+        "qwen4exp.context_length": 1048576,
+        "qwen4exp.expert_count": 256,
+        "qwen4exp.expert_used_count": 8
+      },
+      "lazy_ple_bytes": 14080315392,
+      "mtp_present": false,
+      "mtp_bytes": 0,
+      "file_bytes": 36007915296,
+      "expert_bytes": 19503513600,
+      "non_expert_bytes": 16504401696,
+      "largest_expert_layer_bytes": 522190848,
+      "largest_expert_tensor_bytes": 220200960
+    }
+  ],
+  "capacity_plans": [
+    {
+      "model": "qwen4-moe-standard-q4",
+      "target": "NVIDIA GeForce RTX 3090 / 32 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 24,
+      "context": 8192,
+      "acceleration_enabled": false,
+      "memory_mode": "auto",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14636,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 6704323616,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 11520258048,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 8192
+      }
+    },
+    {
+      "model": "qwen4-moe-standard-q4",
+      "target": "NVIDIA GeForce RTX 3090 / 32 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 24,
+      "context": 8192,
+      "acceleration_enabled": false,
+      "memory_mode": "stream",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14636,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 6704323616,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 11520258048,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 8192
+      }
+    },
+    {
+      "model": "qwen4-moe-standard-q4",
+      "target": "NVIDIA GeForce RTX 3090 / 32 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 24,
+      "context": 8192,
+      "acceleration_enabled": true,
+      "memory_mode": "auto",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14124,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 9299418144,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 11520258048,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 8192,
+        "streaming_generation": 2
+      }
+    },
+    {
+      "model": "qwen4-moe-standard-q4",
+      "target": "NVIDIA GeForce RTX 3090 / 32 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 24,
+      "context": 8192,
+      "acceleration_enabled": true,
+      "memory_mode": "stream",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14124,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 9299418144,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 11520258048,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 8192,
+        "streaming_generation": 2
+      }
+    },
+    {
+      "model": "qwen4-moe-standard-q4",
+      "target": "NVIDIA GeForce RTX 4090 / 64 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 56,
+      "context": 16384,
+      "acceleration_enabled": false,
+      "memory_mode": "auto",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14380,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 6972759072,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 11520258048,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 16384
+      }
+    },
+    {
+      "model": "qwen4-moe-standard-q4",
+      "target": "NVIDIA GeForce RTX 4090 / 64 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 56,
+      "context": 16384,
+      "acceleration_enabled": false,
+      "memory_mode": "stream",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14380,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 6972759072,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 11520258048,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 16384
+      }
+    },
+    {
+      "model": "qwen4-moe-standard-q4",
+      "target": "NVIDIA GeForce RTX 4090 / 64 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 56,
+      "context": 16384,
+      "acceleration_enabled": true,
+      "memory_mode": "auto",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 13868,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 11286469664,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 11520258048,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 16384,
+        "streaming_generation": 2
+      }
+    },
+    {
+      "model": "qwen4-moe-standard-q4",
+      "target": "NVIDIA GeForce RTX 4090 / 64 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 56,
+      "context": 16384,
+      "acceleration_enabled": true,
+      "memory_mode": "stream",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 13868,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 11286469664,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 11520258048,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 16384,
+        "streaming_generation": 2
+      }
+    },
+    {
+      "model": "qwen4-moe-abliterated-q4",
+      "target": "NVIDIA GeForce RTX 3090 / 32 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 24,
+      "context": 8192,
+      "acceleration_enabled": false,
+      "memory_mode": "auto",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 15366,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 7062157952,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 14080315392,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 8192
+      }
+    },
+    {
+      "model": "qwen4-moe-abliterated-q4",
+      "target": "NVIDIA GeForce RTX 3090 / 32 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 24,
+      "context": 8192,
+      "acceleration_enabled": false,
+      "memory_mode": "stream",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 15366,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 7062157952,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 14080315392,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 8192
+      }
+    },
+    {
+      "model": "qwen4-moe-abliterated-q4",
+      "target": "NVIDIA GeForce RTX 3090 / 32 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 24,
+      "context": 8192,
+      "acceleration_enabled": true,
+      "memory_mode": "auto",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14854,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 9659955840,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 14080315392,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 8192,
+        "streaming_generation": 2
+      }
+    },
+    {
+      "model": "qwen4-moe-abliterated-q4",
+      "target": "NVIDIA GeForce RTX 3090 / 32 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 24,
+      "context": 8192,
+      "acceleration_enabled": true,
+      "memory_mode": "stream",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14854,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 9659955840,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 14080315392,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 8192,
+        "streaming_generation": 2
+      }
+    },
+    {
+      "model": "qwen4-moe-abliterated-q4",
+      "target": "NVIDIA GeForce RTX 4090 / 64 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 56,
+      "context": 16384,
+      "acceleration_enabled": false,
+      "memory_mode": "auto",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 15110,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 7330593408,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 14080315392,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 16384
+      }
+    },
+    {
+      "model": "qwen4-moe-abliterated-q4",
+      "target": "NVIDIA GeForce RTX 4090 / 64 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 56,
+      "context": 16384,
+      "acceleration_enabled": false,
+      "memory_mode": "stream",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 15110,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 7330593408,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 14080315392,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 16384
+      }
+    },
+    {
+      "model": "qwen4-moe-abliterated-q4",
+      "target": "NVIDIA GeForce RTX 4090 / 64 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 56,
+      "context": 16384,
+      "acceleration_enabled": true,
+      "memory_mode": "auto",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14598,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 11647007360,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 14080315392,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 16384,
+        "streaming_generation": 2
+      }
+    },
+    {
+      "model": "qwen4-moe-abliterated-q4",
+      "target": "NVIDIA GeForce RTX 4090 / 64 GB RAM",
+      "free_gpu_gib": 22,
+      "free_ram_gib": 56,
+      "context": 16384,
+      "acceleration_enabled": true,
+      "memory_mode": "stream",
+      "simulated_hardware": true,
+      "inference_run": false,
+      "plan": {
+        "allowed": true,
+        "streaming_cache_mib": 14598,
+        "estimated_gpu_bytes": 21474836480,
+        "estimated_ram_bytes": 11647007360,
+        "expert_spill_bytes": 0,
+        "performance_measured": false,
+        "lazy_ple_bytes": 14080315392,
+        "lazy_ple_ram_bytes": 2147483648,
+        "recommended_context_tokens": 16384,
+        "streaming_generation": 2
+      }
+    }
+  ],
+  "model_files": [
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "06c1bf24df22f0045948928730f4ac8169a81f30",
+      "name": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "bytes": 10948032,
+      "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf?download=true"
+    },
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "06c1bf24df22f0045948928730f4ac8169a81f30",
+      "name": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+      "bytes": 27989660224,
+      "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf?download=true"
+    },
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "06c1bf24df22f0045948928730f4ac8169a81f30",
+      "name": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+      "bytes": 4897230240,
+      "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf?download=true"
+    },
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "06c1bf24df22f0045948928730f4ac8169a81f30",
+      "name": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+      "bytes": 614194208,
+      "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/mmproj-Qwen4-35B-A3B-Q8_0.gguf?download=true"
+    },
+    {
+      "repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+      "revision": "81a0b3d826fcfb27cdc3a04ee91df94218a451d7",
+      "name": "Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+      "bytes": 36007915296,
+      "sha256": "15de1f950864ffa55ab2dcfe1da06addb69cff87e83538afed2165024d329e05",
+      "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/resolve/81a0b3d826fcfb27cdc3a04ee91df94218a451d7/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf?download=true"
+    },
+    {
+      "repo": "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+      "revision": "81a0b3d826fcfb27cdc3a04ee91df94218a451d7",
+      "name": "mmproj-Qwen4-35B-A3B-Uncensored-BF16.gguf",
+      "bytes": 902822528,
+      "sha256": "b655d0bee61dd8c7832840d775fc184bf264d606412f1bf19967b5fd2416fead",
+      "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/resolve/81a0b3d826fcfb27cdc3a04ee91df94218a451d7/mmproj-Qwen4-35B-A3B-Uncensored-BF16.gguf?download=true"
+    }
+  ],
+  "model_bytes": 70422770528,
+  "model_licenses": "Apache-2.0; pinned upstream license and publisher model cards accompany each optional model download.",
+  "smaller_model_decision": "No smaller official Qwen4 model was verified. Existing small text and vision companions remain supported and are not removed.",
+  "native_installer_checks": "Seven archives: member checksums, preserved dependency pins, Windows minimum/full plans and Unix manifest/payload consistency.",
+  "storefront_reconstruction": [
+    {
+      "edition": "full",
+      "profile": "Windows",
+      "archive_sha256": "412fedc5617b32ed06e505d59fb2926340faeaee760dee4649994446fd0420f9",
+      "reconstructions": [
+        {
+          "platform": "Windows",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-PayHip-online23",
+          "verified_payload_members": 14777,
+          "full_baseline_sha256": "43f20dd9a5343ad962b1c47a787b6f1e33a73501bc34d2d0dbc6a7ac8abe9d0a",
+          "shared_runtime_sha256": "d3fc52cdbacc2a554f617c962eb506a9007a6e7526f16972b50656674d5bdc7c",
+          "application_files_identical": true,
+          "application_files_match_full_baseline": true,
+          "matches_declared_inventory": true
+        }
+      ]
+    },
+    {
+      "edition": "full",
+      "profile": "Mac",
+      "archive_sha256": "42760e8a75b82a12f1c40dd01405ebd6ddf25e5a4788bd2eeb805acd5704edfa",
+      "reconstructions": [
+        {
+          "platform": "Mac",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-PayHip-online23",
+          "verified_payload_members": 2348,
+          "full_baseline_sha256": "920626f4d5d3209423d9a56967cfa1036daf19d029da414b470903a688a22565",
+          "shared_runtime_sha256": "9bc91e0fef0a17e9368fe622251784a98c1af8046c2541e158ea091e20517173",
+          "application_files_identical": true,
+          "application_files_match_full_baseline": true,
+          "matches_declared_inventory": true
+        }
+      ]
+    },
+    {
+      "edition": "full",
+      "profile": "Linux",
+      "archive_sha256": "ad9a7dd5f0c56de3aaa1c6aae69d939d53ba9a2f321d2dc69733207f11761338",
+      "reconstructions": [
+        {
+          "platform": "Linux",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-PayHip-online23",
+          "verified_payload_members": 4695,
+          "full_baseline_sha256": "a8e0eb5fe11f49587c70e80f72e687c6b260280ef66eb361e1b5bf5c5df67e4f",
+          "shared_runtime_sha256": "c72dd2a7922aeb74913cc834b6a142c00d910e6e40e65308e59ed4f44175d5e3",
+          "application_files_identical": true,
+          "application_files_match_full_baseline": true,
+          "matches_declared_inventory": true
+        }
+      ]
+    },
+    {
+      "edition": "full",
+      "profile": "Universal",
+      "archive_sha256": "1050c921e40a11ad5513aa2fd5e286fc98a6f9ffbe8d28e5bc08afda1fdf4f67",
+      "reconstructions": [
+        {
+          "platform": "Linux",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-PayHip-online23",
+          "verified_payload_members": 4695,
+          "full_baseline_sha256": "a8e0eb5fe11f49587c70e80f72e687c6b260280ef66eb361e1b5bf5c5df67e4f",
+          "shared_runtime_sha256": "c72dd2a7922aeb74913cc834b6a142c00d910e6e40e65308e59ed4f44175d5e3",
+          "application_files_identical": true,
+          "application_files_match_full_baseline": true,
+          "matches_declared_inventory": true
+        },
+        {
+          "platform": "Mac",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-PayHip-online23",
+          "verified_payload_members": 2348,
+          "full_baseline_sha256": "920626f4d5d3209423d9a56967cfa1036daf19d029da414b470903a688a22565",
+          "shared_runtime_sha256": "9bc91e0fef0a17e9368fe622251784a98c1af8046c2541e158ea091e20517173",
+          "application_files_identical": true,
+          "application_files_match_full_baseline": true,
+          "matches_declared_inventory": true
+        },
+        {
+          "platform": "Windows",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-PayHip-online23",
+          "verified_payload_members": 14777,
+          "full_baseline_sha256": "43f20dd9a5343ad962b1c47a787b6f1e33a73501bc34d2d0dbc6a7ac8abe9d0a",
+          "shared_runtime_sha256": "d3fc52cdbacc2a554f617c962eb506a9007a6e7526f16972b50656674d5bdc7c",
+          "application_files_identical": true,
+          "application_files_match_full_baseline": true,
+          "matches_declared_inventory": true
+        }
+      ]
+    },
+    {
+      "edition": "trial",
+      "profile": "Windows",
+      "archive_sha256": "a5e46c3df4b178dcb711e3118f68cdc146f457424c0b12a8a1f08a4bd583708e",
+      "reconstructions": [
+        {
+          "platform": "Windows",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-Trial-online20",
+          "verified_payload_members": 14780,
+          "full_baseline_sha256": "43f20dd9a5343ad962b1c47a787b6f1e33a73501bc34d2d0dbc6a7ac8abe9d0a",
+          "shared_runtime_sha256": "d3fc52cdbacc2a554f617c962eb506a9007a6e7526f16972b50656674d5bdc7c",
+          "application_files_identical": false,
+          "application_files_match_full_baseline": false,
+          "matches_declared_inventory": true,
+          "matches_trial_inventory": true,
+          "trial_duration_hours": 72
+        }
+      ]
+    },
+    {
+      "edition": "trial",
+      "profile": "Mac",
+      "archive_sha256": "bc93ec0a9f8082e67d80103f638ac1c1c5e45d20a758f2b83bac3ee091972b23",
+      "reconstructions": [
+        {
+          "platform": "Mac",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-Trial-online20",
+          "verified_payload_members": 2351,
+          "full_baseline_sha256": "920626f4d5d3209423d9a56967cfa1036daf19d029da414b470903a688a22565",
+          "shared_runtime_sha256": "9bc91e0fef0a17e9368fe622251784a98c1af8046c2541e158ea091e20517173",
+          "application_files_identical": false,
+          "application_files_match_full_baseline": false,
+          "matches_declared_inventory": true,
+          "matches_trial_inventory": true,
+          "trial_duration_hours": 72
+        }
+      ]
+    },
+    {
+      "edition": "trial",
+      "profile": "Linux",
+      "archive_sha256": "61ff08e5767fdca0d289d39eac5df6e11da6a2995bf750c1d6c93109ec57b4bb",
+      "reconstructions": [
+        {
+          "platform": "Linux",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-Trial-online20",
+          "verified_payload_members": 4698,
+          "full_baseline_sha256": "a8e0eb5fe11f49587c70e80f72e687c6b260280ef66eb361e1b5bf5c5df67e4f",
+          "shared_runtime_sha256": "c72dd2a7922aeb74913cc834b6a142c00d910e6e40e65308e59ed4f44175d5e3",
+          "application_files_identical": false,
+          "application_files_match_full_baseline": false,
+          "matches_declared_inventory": true,
+          "matches_trial_inventory": true,
+          "trial_duration_hours": 72
+        }
+      ]
+    },
+    {
+      "edition": "trial",
+      "profile": "Universal",
+      "archive_sha256": "37f23fa2b7f0770dfe0ac31300cd94ded7e5ec2e2250746e685e566bb13a06a3",
+      "reconstructions": [
+        {
+          "platform": "Linux",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-Trial-online20",
+          "verified_payload_members": 4698,
+          "full_baseline_sha256": "a8e0eb5fe11f49587c70e80f72e687c6b260280ef66eb361e1b5bf5c5df67e4f",
+          "shared_runtime_sha256": "c72dd2a7922aeb74913cc834b6a142c00d910e6e40e65308e59ed4f44175d5e3",
+          "application_files_identical": false,
+          "application_files_match_full_baseline": false,
+          "matches_declared_inventory": true,
+          "matches_trial_inventory": true,
+          "trial_duration_hours": 72
+        },
+        {
+          "platform": "Mac",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-Trial-online20",
+          "verified_payload_members": 2351,
+          "full_baseline_sha256": "920626f4d5d3209423d9a56967cfa1036daf19d029da414b470903a688a22565",
+          "shared_runtime_sha256": "9bc91e0fef0a17e9368fe622251784a98c1af8046c2541e158ea091e20517173",
+          "application_files_identical": false,
+          "application_files_match_full_baseline": false,
+          "matches_declared_inventory": true,
+          "matches_trial_inventory": true,
+          "trial_duration_hours": 72
+        },
+        {
+          "platform": "Windows",
+          "edition": "Full",
+          "application_version": "2026.12.04-Desktop-r93",
+          "packaging_revision": "2026.12.04-Trial-online20",
+          "verified_payload_members": 14780,
+          "full_baseline_sha256": "43f20dd9a5343ad962b1c47a787b6f1e33a73501bc34d2d0dbc6a7ac8abe9d0a",
+          "shared_runtime_sha256": "d3fc52cdbacc2a554f617c962eb506a9007a6e7526f16972b50656674d5bdc7c",
+          "application_files_identical": false,
+          "application_files_match_full_baseline": false,
+          "matches_declared_inventory": true,
+          "matches_trial_inventory": true,
+          "trial_duration_hours": 72
+        }
+      ]
+    }
+  ],
+  "artifact_pins": [
+    {
+      "edition": "Academic",
+      "platform": "Windows",
+      "trial": false,
+      "name": "PortalAI-Academic-Windows-Installer-2026.12.04-Desktop-r93.zip",
+      "sha256": "d3fc52cdbacc2a554f617c962eb506a9007a6e7526f16972b50656674d5bdc7c",
+      "bytes": 662218872
+    },
+    {
+      "edition": "Academic",
+      "platform": "Linux",
+      "trial": false,
+      "name": "PortalAI-Academic-Linux-Installer-2026.12.04-Desktop-r93-suite.tar.gz",
+      "sha256": "c72dd2a7922aeb74913cc834b6a142c00d910e6e40e65308e59ed4f44175d5e3",
+      "bytes": 532379404
+    },
+    {
+      "edition": "Academic",
+      "platform": "Mac",
+      "trial": false,
+      "name": "PortalAI-Academic-Mac-Installer-2026.12.04-Desktop-r93-suite.tar.gz",
+      "sha256": "9bc91e0fef0a17e9368fe622251784a98c1af8046c2541e158ea091e20517173",
+      "bytes": 589134663
+    },
+    {
+      "edition": "Full",
+      "platform": "Windows",
+      "trial": false,
+      "name": "PortalAI-Full-Windows-Installer-2026.12.04-Desktop-r93.zip",
+      "sha256": "43f20dd9a5343ad962b1c47a787b6f1e33a73501bc34d2d0dbc6a7ac8abe9d0a",
+      "bytes": 662915174
+    },
+    {
+      "edition": "Full",
+      "platform": "Linux",
+      "trial": false,
+      "name": "PortalAI-Full-Linux-Installer-2026.12.04-Desktop-r93-suite.tar.gz",
+      "sha256": "a8e0eb5fe11f49587c70e80f72e687c6b260280ef66eb361e1b5bf5c5df67e4f",
+      "bytes": 532394287
+    },
+    {
+      "edition": "Full",
+      "platform": "Mac",
+      "trial": false,
+      "name": "PortalAI-Full-Mac-Installer-2026.12.04-Desktop-r93-suite.tar.gz",
+      "sha256": "920626f4d5d3209423d9a56967cfa1036daf19d029da414b470903a688a22565",
+      "bytes": 589155640
+    },
+    {
+      "edition": "Full",
+      "platform": "Windows",
+      "trial": true,
+      "name": "PortalAI-Full-Trial-Windows-Installer-2026.12.04-Desktop-r93.zip",
+      "sha256": "fb44323a25606acb6e7d7575f6bb2c826f74556f0ce5b48f7a71a932c2281a24",
+      "bytes": 662921019
+    },
+    {
+      "name": "PortalAI-NativeQwen4-Linux-x64-r93.zip",
+      "sha256": "f9aff1a04176d89d5790a506ca9a149cb8fea3779ad02a4643c042037a3b368d",
+      "bytes": 843624704
+    },
+    {
+      "name": "PortalAI-NativeQwen4-Mac-arm64-r93.zip",
+      "sha256": "f15bfcdcc8602ff7010ae677607352829aa0f75fef3b54c08d43dc8cd52e9116",
+      "bytes": 19794356
+    },
+    {
+      "name": "PortalAI-NativeQwen4-Mac-x64-r93.zip",
+      "sha256": "e2e086110833a37f824c992262eb7cca669f1571da293c936bef770b1c275c29",
+      "bytes": 29502910
+    },
+    {
+      "name": "PortalAI-NativeQwen4-Windows-x64-r93.zip",
+      "sha256": "5545d2caced998d6eb0bf7cc6f10ffadfc33714be8a8afb518bad2a29de234d3",
+      "bytes": 779922377
+    }
+  ],
+  "recovery": "Application backups retained; personal choices and existing weights preserved. NativeQwen4 installs beside previous engines; selecting Qwen4 requires its compatible engine. Select an older model to use its previous engine."
+}

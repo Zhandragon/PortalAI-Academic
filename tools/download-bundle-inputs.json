@@ -1,43 +1,43 @@
 {
   "repository": "Zhandragon/PortalAI-Academic",
   "edition": "Academic",
-  "tag": "v2026.12.01-bundle13",
-  "release_id": 465804264,
+  "tag": "v2026.12.04-bundle14",
+  "release_id": 469925753,
   "inputs": [
     {
       "key": "Academic/Windows",
-      "sha256": "e35134788539593f189535b0fe59476dd28db0a22ab029c06bbccbc53c671332",
+      "sha256": "d3fc52cdbacc2a554f617c962eb506a9007a6e7526f16972b50656674d5bdc7c",
       "private": false,
       "asset": {
-        "id": 821185348,
-        "name": "PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r92.zip",
-        "size": 662197578,
-        "url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/821185348",
-        "browser_download_url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-Academic-Windows-Installer-2026.12.01-Desktop-r92.zip"
+        "id": 834757403,
+        "name": "PortalAI-Academic-Windows-Installer-2026.12.04-Desktop-r93.zip",
+        "size": 662218872,
+        "url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/834757403",
+        "browser_download_url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-Desktop-r93/PortalAI-Academic-Windows-Installer-2026.12.04-Desktop-r93.zip"
       }
     },
     {
       "key": "Academic/Linux",
-      "sha256": "b44f0ee4a47d7f451ec9fd3ede5675e6d50e3936c6e6f699ac34a4028de14165",
+      "sha256": "c72dd2a7922aeb74913cc834b6a142c00d910e6e40e65308e59ed4f44175d5e3",
       "private": false,
       "asset": {
-        "id": 821189018,
-        "name": "PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r92-suite.tar.gz",
-        "size": 532358299,
-        "url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/821189018",
-        "browser_download_url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-Academic-Linux-Installer-2026.12.01-Desktop-r92-suite.tar.gz"
+        "id": 834788053,
+        "name": "PortalAI-Academic-Linux-Installer-2026.12.04-Desktop-r93-suite.tar.gz",
+        "size": 532379404,
+        "url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/834788053",
+        "browser_download_url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-Desktop-r93/PortalAI-Academic-Linux-Installer-2026.12.04-Desktop-r93-suite.tar.gz"
       }
     },
     {
       "key": "Academic/Mac",
-      "sha256": "fecd75384ace248d2fbbbb24f088bcc687b80ffbf1426ae7ce4c640dbedcafe6",
+      "sha256": "9bc91e0fef0a17e9368fe622251784a98c1af8046c2541e158ea091e20517173",
       "private": false,
       "asset": {
-        "id": 821192297,
-        "name": "PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r92-suite.tar.gz",
-        "size": 589115757,
-        "url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/821192297",
-        "browser_download_url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-Desktop-r92/PortalAI-Academic-Mac-Installer-2026.12.01-Desktop-r92-suite.tar.gz"
+        "id": 834811628,
+        "name": "PortalAI-Academic-Mac-Installer-2026.12.04-Desktop-r93-suite.tar.gz",
+        "size": 589134663,
+        "url": "https://api.github.com/repos/Zhandragon/PortalAI-Academic/releases/assets/834811628",
+        "browser_download_url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-Desktop-r93/PortalAI-Academic-Mac-Installer-2026.12.04-Desktop-r93-suite.tar.gz"
       }
     },
     {
@@ -138,16 +138,16 @@
     }
   ],
   "expected_contents": {
-    "Windows": "7877f59282324969c88d8379a69b6c39e7f8bb217970a95b410e6a08fd219e99",
-    "Mac": "956bffb6d1aedf832a3c54bd7f68515390de725e98fdef7ab14d8a8c194fa66f",
-    "Linux": "6ce992152319ef3444c69e77d81cbb263eb90aeb8478de77937f6a88d2eeb44c",
-    "Universal": "13e3eb478f342137f58de84c0567af7dfe13facaa53fbdea30d3cfa0b1e6652e"
+    "Windows": "cfa9e2dd2f462fd0cff85f3e258c7f23e64c0e835d0a8de549a350922cd7355c",
+    "Mac": "b57c2fb2b05d8b64f1c0498eef8ce3ddd4a0a2bc8ca7116168ed5221b91d8b8e",
+    "Linux": "c673dcea48d99499ade5baf353cf0225fbe75ce2cb5ab4716960f26ea609c3ba",
+    "Universal": "8bb0bd2e20241a20c6721736279983a34942bb8a2f0f3ce9755bbee31cd4e094"
   },
   "reviewed_archives": {
-    "PortalAI-Academic-Windows-Bundle-2026.12.01-bundle13.zip": "7215fa0d051349e0b7354bcd84d941242fb63bf1361adf9ffb1df53d8a6ca59d",
-    "PortalAI-Academic-Mac-Bundle-2026.12.01-bundle13.zip": "62f9545b7d7e543928e0dec3ac5c33e9098714af660241ffa825e048382d7644",
-    "PortalAI-Academic-Linux-Bundle-2026.12.01-bundle13.zip": "1641dec0d63e863a399e1826eb9649fada0b6de9d8e23a42c3e5fdc9be9b7bab",
-    "PortalAI-Academic-Universal-Bundle-2026.12.01-bundle13.zip": "d9c0d71bedbd904a891a3630046c019c3da607b4d86b1d7ce72562eb2bbd78cd"
+    "PortalAI-Academic-Windows-Bundle-2026.12.04-bundle14.zip": "03db45340580d44609d2ec32859b1a57da2d7581f0e9683c595bfb7b40fbb4f6",
+    "PortalAI-Academic-Mac-Bundle-2026.12.04-bundle14.zip": "38134b5da292853b75a3a1c813e4851670fdb9564519fb3bf210a05903a5c91d",
+    "PortalAI-Academic-Linux-Bundle-2026.12.04-bundle14.zip": "6b89450ae83be610acbf5381ea744ee1cc27bf72ad52b0f97ee5f2d604bfc3a1",
+    "PortalAI-Academic-Universal-Bundle-2026.12.04-bundle14.zip": "5407e163b856a2855b2101e63e0150a69e57a35a0ec2900e5df57ddb0c692a0d"
   },
   "setup_launcher": {
     "name": "PortalAI-Setup.exe",

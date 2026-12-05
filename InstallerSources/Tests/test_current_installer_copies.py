@@ -38,10 +38,10 @@ class CurrentCopies(unittest.TestCase):
         self.assertEqual(len([r for r in rows if r['action']=='copy']),4)
         self.assertTrue(all(r['asset']['edition']=='Academic' for r in rows))
         with self.assertRaises(suite.SuiteError):suite.plan(catalog,['copy:installer-full-windows'],'Academic','Windows')
-    def test_secondary_windows_application_uses_r89_and_cannot_be_saved_as_an_old_copy(self):
+    def test_secondary_windows_application_uses_r93_and_cannot_be_saved_as_an_old_copy(self):
         rows=suite.choices(self.catalog(),'Full','Windows','Full')
         app=next(r for r in rows if r['id']=='app:Academic')
-        self.assertEqual(app['asset']['tag'],'v2026.12.01-Desktop-r92')
+        self.assertEqual(app['asset']['tag'],'v2026.12.04-Desktop-r93')
         self.assertTrue(app['asset']['application_only'])
         self.assertNotIn('copy:'+app['asset']['id'],[r['id'] for r in rows])
     def test_resolved_universal_copy_is_verified_and_saved_at_selected_root(self):

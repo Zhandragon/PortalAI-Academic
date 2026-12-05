@@ -15,6 +15,7 @@ jobs:
         with:
           sparse-checkout: |
             tools
+            Documentation/VALIDATION-r93.json
             InstallerSources/Bundle
             InstallerSources/Tests
             InstallerSources/Windows
@@ -27,3 +28,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/publish_download_bundles_ci.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-bundle14-artifacts
+          path: build/output/*
+          compression-level: 0
+          retention-days: 7

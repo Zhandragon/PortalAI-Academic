@@ -114,7 +114,9 @@ class BundlePreparation(unittest.TestCase):
         result=self.ps(answer='y\n');self.assertEqual(result.returncode,0,result.stderr)
         received=self.root/'Platforms/Windows-test/received-args.txt'
         deadline=time.monotonic()+5
-        while not received.exists() and time.monotonic()<deadline:time.sleep(.05)
+        while time.monotonic()<deadline:
+            if received.exists() and received.read_text().strip()=='--destination='+self.root.anchor:break
+            time.sleep(.05)
         self.assertEqual(received.read_text().strip(),'--destination='+self.root.anchor)
     def test_native_start_setup_uses_chosen_root_not_extracted_package(self):
         for platform,script in [('Linux','install.sh'),('Mac','install-macos.sh')]:

@@ -1,5 +1,7 @@
 # Release history and tracked changes
 
+- [r93: Qwen4 standard/alternate models, hardware tiers and synchronized MoE streaming controls](RELEASE-r93.txt) · [Validation and physical-inference limits](VALIDATION-r93.json)
+
 - r92: optional, disabled-by-default independent streaming acceleration; [controls, rollback and pending hardware acceptance](RELEASE-r92.txt).
 
 - [r91: aligned model/loading controls, session consent and streaming progress](RELEASE-r91.md).

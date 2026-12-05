@@ -2,14 +2,14 @@
 
 [Back to downloads](../README.md#download-and-install)
 
-**Bundle 2026.12.01-bundle13** includes the native installers, complete optional model download catalogs, and compatible optional companions. Models download during installation; their weights are not embedded in these ZIPs.
+**Bundle 2026.12.04-bundle14** includes the native installers, complete optional model download catalogs, and compatible optional companions. Models download during installation; their weights are not embedded in these ZIPs.
 
 | Choice | Application |
 | --- | --- |
-| [Windows](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle13/PortalAI-Academic-Windows-Bundle-2026.12.01-bundle13.zip) | r92, x64 |
-| [Mac](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle13/PortalAI-Academic-Mac-Bundle-2026.12.01-bundle13.zip) | Experimental r92, Apple silicon / Intel |
-| [Linux](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle13/PortalAI-Academic-Linux-Bundle-2026.12.01-bundle13.zip) | Experimental r92, x86-64 |
-| [All three OSes](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle13/PortalAI-Academic-Universal-Bundle-2026.12.01-bundle13.zip) | Windows r92; Mac/Linux r92 |
+| [Windows](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Windows-Bundle-2026.12.04-bundle14.zip) | r93, x64 |
+| [Mac](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Mac-Bundle-2026.12.04-bundle14.zip) | Experimental r93, Apple silicon / Intel |
+| [Linux](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Linux-Bundle-2026.12.04-bundle14.zip) | Experimental r93, x86-64 |
+| [All three OSes](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Universal-Bundle-2026.12.04-bundle14.zip) | Windows r93; Mac/Linux r93 |
 
 ## Install at the drive root or a folder you choose
 
@@ -26,11 +26,13 @@ Use NTFS on Windows, APFS on Mac, or executable ext4 on Linux. Each OS completes
 
 ## Complete optional model downloads
 
-Qwen 3.6 35B-A3B Q3 and GLM 5.3 Flash Standard IQ2_XXS are separate optional downloads with native runtime packages. GLM is experimental, manual-only and very slow on a 32 GiB host when disk-backed. Mac/Linux collect native streaming choices before downloads begin. [Performance and portability limits](RELEASE-r92.md).
+Qwen4 35B-A3B Q4_K_M adds the standard model with revision-pinned weights, projectors, license and publisher cards. The standard weights/projector need about 33.5 GB; the Full standard/abliterated pair needs about 70.4 GB, before the native engine and filesystem overhead. The 24 GB CUDA target tiers are 32 GB system RAM with 8,192 context and 64 GB RAM with 16,384 context; fresh memory checks remain authoritative. Older small and vision models retain their roles. [Qwen4 setup, streaming controls and limits](Qwen4_r93.txt).
+
+Qwen 3.6 35B-A3B Q3 and GLM 5.3 Flash Standard IQ2_XXS are separate optional downloads with native runtime packages. GLM is experimental, manual-only and very slow on a 32 GiB host when disk-backed. Mac/Linux collect native streaming choices before downloads begin. [Performance and portability limits](RELEASE-r93.txt).
 
 Windows offers an unchecked Qwen-Image-Edit-2511 + Lightning download with publisher terms review. Its weights are not included in the ZIP. Supported NVIDIA CUDA hardware can use one to three references; Settings also retains the existing editor and optional guided planning. Native Mac/Linux do not yet support this editor.
 
-Academic includes its complete eligible standard-model catalog, including ACE-Step 4B, Whisper Turbo and FLUX 9B FP8. Full-only assets and Portable Abliterator remain excluded. The complete Windows selection is about **413 GiB installed**, plus temporary installation space.
+Academic includes its complete eligible standard-model catalog, including ACE-Step 4B, Whisper Turbo and FLUX 9B FP8. Full-only assets and Portable Abliterator remain excluded. The complete selection size depends on optional models, engines and retained installer copies; setup calculates the selected files and temporary space before downloading.
 
 All model choices remain optional and retain their license and intended-use review. Selecting a model does not guarantee it fits the computer's RAM/VRAM or that every experimental Mac/Linux backend supports it. You can also supply your own compatible model.
 
@@ -42,7 +44,7 @@ Setup verifies selected files and available space before installation. After a s
 
 **Keep installer copy** choices save the current complete Windows, Mac, Linux or all-three-OS ZIP in **Utilities / Installers / edition / platform**. Setup requires the exact current release's published SHA-256 digest before downloading; it never falls back to an older native kit. The all-three-OS ZIP recreates this same setup workflow after extraction.
 
-Windows **All components** also selects these installer copies. Installing the other edition's application remains a separate choice; its Windows payload is r92. Academic offers only Academic installer copies.
+Windows **All components** also selects these installer copies. Installing the other edition's application remains a separate choice; its Windows payload is r93. Academic offers only Academic installer copies.
 
 ## Optional companions
 
@@ -54,13 +56,13 @@ Windows reset and Weight-Space Editor launchers remain in the native application
 
 ## Verification and current versions
 
-r92 identifies GLM variants by edition, migrates complete installed replacements and reports the combined split-model size. Independent native streaming, memory placement warnings and synchronized Chat/Settings controls remain available on all three OSes. Existing media workflows remain available within their platform limits. See the measured validation and release notes below.
+r93 adds Qwen4 hardware recommendations, shared Settings/Chat effort and variant controls, lazy embedding-table reads and memory-gated MoE streaming acceleration. Independent native streaming, memory placement warnings and synchronized Chat/Settings controls remain available on all three OSes. Existing media workflows remain available within their platform limits. See the measured validation and release notes below.
 
-- [Whole-download checksums](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.01-bundle13/SHA256SUMS.txt)
+- [Whole-download checksums](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/SHA256SUMS.txt)
 - [Bundle manifest and build validation](DOWNLOAD-BUNDLES.json)
-- [r92 all-platform update](RELEASE-r92.md), [Home Assistant 0.5.13](RELEASE-HA-0.5.13.md)
+- [r93 all-platform update](RELEASE-r93.txt), [Home Assistant 0.5.13](RELEASE-HA-0.5.13.md)
 - [Release history and tracked changes](RELEASE-HISTORY.md)
 
 Each ZIP contains **bundle.json**, **BUNDLE-CONTENTS.json** and **SHA256SUMS**. PowerShell **-VerifyOnly** and Bash **--verify-only** verify preparation inputs without launching; **-ExtractOnly** / **--extract-only** prepares the native installer without launching.
 
-Archive contents and installer metadata are verified. Physical Mac/Linux installations were not rerun. Windows inference, GPU handoff, and measured comparison results are recorded in [r92 validation](VALIDATION-r92.json).
+Archive contents and installer metadata are verified. Physical Mac/Linux installations were not rerun. Physical 3090/4090 inference and throughput acceptance remain pending. Application, policy, installer, native-build and package checks are recorded in [r93 validation](VALIDATION-r93.json).
