@@ -19,6 +19,7 @@ POLICY_FILE = 'Agent/Academic_Instructions.txt'
 BLOCKED_TOKENS = ('abliterat', 'uncensored', 'anatomical', 'genitalia',
                   'dreamshaper', 'n54vv', 'wan_1.3b_exp', 'nsfw', 'bernini-r-motion')
 MODEL_COUNTERPARTS = {
+    'qwen4-moe-abliterated-q4': 'qwen4-moe-standard-q4',
     'glm53-flash-abliterated-q2xl': 'glm53-flash-iq2xxs',
     'qwen1.7-abliterated-q8': 'qwen1.7-q8', 'qwen4-abliterated-q4': 'qwen4-q4',
     'qwen27-q4': 'qwen27-standard-q4', 'qwen27-q5': 'qwen27-standard-q4',

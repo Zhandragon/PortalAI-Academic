@@ -8,6 +8,8 @@ from unittest.mock import Mock,patch
 import unittest
 
 ROOT=Path(__file__).resolve().parents[2]
+if (ROOT/'ApplicationSources/Windows/PortalAI').is_dir():
+    ROOT=ROOT/'ApplicationSources/Windows/PortalAI'
 sys.path[:0]=[str(ROOT/'Agent'),str(ROOT/'ControlCenter'),str(ROOT/'Tools'),str(ROOT/'Maintenance/Tests')]
 import test_account_presentation_tk as fixtures
 from test_account_presentation_tk import LIGHT,button
@@ -49,7 +51,8 @@ class SuiteTkTests(unittest.TestCase):
             for b,_ in d.buttons:
                 label=b.cget('text')
                 if label=='Close':continue
-                topic=('suite_abliterator' if label=='PortalAI Abliterator' else
+                topic=('suite_weightspace' if label=='PortalAI Weight-Space Editor' else
+                       'suite_abliterator' if label=='PortalAI Abliterator' else
                        'suite_projection' if label=='PortalAI Home Assistant Projection' else 'suite_installers')
                 self.open_button_help(d,b,topic)
             launch.assert_not_called();reveal.assert_not_called();d.close()

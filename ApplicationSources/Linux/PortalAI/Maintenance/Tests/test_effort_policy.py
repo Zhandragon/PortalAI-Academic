@@ -67,8 +67,7 @@ class EffortPolicyTests(unittest.TestCase):
         self.assertEqual(self.plan("fast")["selection"], "qwen4-q4")
 
     def test_fast_standard_is_independent_of_abliterated_availability(self):
-        model=next(m for m in self.policy['models'] if m['id']=='qwen4-abliterated-q4')
-        (self.root/model['path']).unlink()
+        self.assertFalse(any('abliterated' in m['id'] for m in self.policy['models']))
         self.assertEqual(self.plan('fast')['selection'],'qwen1.7-q8')
 
     def test_fast_missing_standard_does_not_select_available_abliterated(self):
@@ -76,13 +75,10 @@ class EffortPolicyTests(unittest.TestCase):
         (self.root/standard['path']).unlink()
         self.assertEqual(self.plan('fast')['selection'],'qwen1.7-q8')
 
-    def test_explicit_alternate_selection_survives_effort_without_silent_fallback(self):
+    def test_excluded_alternate_selection_resolves_to_standard_in_academic(self):
         self.policy['selection']='qwen4-abliterated-q4'
         for level in ('fast','balanced','deep'):
-            self.assertEqual(self.plan(level)['selection'],'qwen4-abliterated-q4')
-        model=next(m for m in self.policy['models'] if m['id']=='qwen4-abliterated-q4')
-        (self.root/model['path']).unlink()
-        with self.assertRaises(RuntimeError): self.plan('fast')
+            self.assertEqual(self.plan(level)['selection'],'qwen4-q4')
 
     def test_fast_does_not_fall_back_to_large_model(self):
         for model in self.policy["models"]:

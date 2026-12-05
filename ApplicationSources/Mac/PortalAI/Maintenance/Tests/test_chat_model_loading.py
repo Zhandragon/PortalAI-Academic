@@ -1,4 +1,4 @@
-"""Five model positions and last-action-wins synchronization through real Tk controls."""
+"""Six model positions and last-action-wins synchronization through real Tk controls."""
 import copy
 import json
 from pathlib import Path
@@ -26,7 +26,7 @@ class ModelLoadingControls(unittest.TestCase):
         self.root=Path(self.temp.name)
         self.models=[]
         self.glm=next(m['id'] for m in json.loads((ROOT/'Agent/streaming_models.json').read_text())['models'] if m['id'].startswith('glm53'))
-        for identifier in ('qwen1.7-q8','qwen4-q4','qwen27-standard-q4','qwen36-moe-q3',self.glm):
+        for identifier in ('qwen1.7-q8','qwen4-q4','qwen27-standard-q4','qwen36-moe-q3','qwen4-moe-standard-q4','qwen4-moe-abliterated-q4',self.glm):
             path=self.root/(identifier+'.gguf');path.write_bytes(b'fixture model')
             self.models.append({'id':identifier,'path':path.name,'label':identifier,'bytes':path.stat().st_size,
                                 'installed':True,'variant':'abliterated' if 'abliterated' in identifier else 'standard'})
@@ -62,14 +62,32 @@ class ModelLoadingControls(unittest.TestCase):
         self.chat.on_choice_saved=self.settings.sync_chat_choice
         self.chat.capability_data={'profiles':{level:{'available':True,'can_apply':True} for level in chat_selection.SIZE_LEVELS}}
 
+    def test_qwen4_settings_and_slider_follow_latest_model_and_variant(self):
+        self.settings.variables['selection'].set('qwen4-moe-standard-q4')
+        self.settings._chat_choice_selected('selection')
+        self.assertEqual(self.chat.size_profile,'qwen4')
+        self.assertEqual(self.chat.scale.get(),chat_selection.SIZE_LEVELS.index('qwen4'))
+        self.chat._changed('1')
+        self.assertEqual(self.settings.values('chat')['selection'],'qwen4-q4')
+        self.chat.capability_data={'profiles':{'qwen4':{'available':True,'can_apply':True}}}
+        self.chat._changed(str(chat_selection.SIZE_LEVELS.index('qwen4')))
+        self.assertEqual(self.settings.values('chat')['selection'],'qwen4-moe-standard-q4')
+        if not (ROOT/'Agent/academic_policy.py').is_file():
+            self.chat.uncensored.set(True);self.chat._variant_changed()
+            self.assertEqual(self.settings.values('chat')['selection'],'qwen4-moe-abliterated-q4')
+            self.settings.variables['variant_preference'].set('standard')
+            self.settings._chat_choice_selected('variant_preference')
+            self.assertFalse(self.chat.uncensored.get())
+            self.assertEqual(self.policy['selection'],'qwen4-moe-standard-q4')
+
     def select_loading(self, owner, mode):
         combo=owner.memory_combo if owner is self.chat else owner.selectors['memory_mode']
         combo._loading_label.set(MODE_LABELS[mode]);combo.event_generate('<<ComboboxSelected>>')
         self.app.update_idletasks()
 
     def test_slider_reaches_glm_and_settings_tracks_exact_model(self):
-        self.assertEqual(float(self.chat.scale.cget('to')),4)
-        self.chat._changed('4')
+        self.assertEqual(float(self.chat.scale.cget('to')),len(chat_selection.SIZE_LEVELS)-1)
+        self.chat._changed(str(chat_selection.SIZE_LEVELS.index('glm')))
         self.assertEqual(self.policy['selection'],self.glm)
         self.assertEqual(self.chat.size_profile,'glm');self.assertEqual(self.chat.profile,'deep')
         self.assertEqual(self.chat.uncensored.get(),'abliterated' in self.glm)
@@ -78,7 +96,7 @@ class ModelLoadingControls(unittest.TestCase):
     def test_settings_model_moves_slider_and_new_slider_action_wins(self):
         self.settings.variables['selection'].set(self.glm)
         self.settings._chat_choice_selected('selection')
-        self.assertEqual(self.chat.scale.get(),4)
+        self.assertEqual(self.chat.scale.get(),chat_selection.SIZE_LEVELS.index('glm'))
         self.chat.capability_data={'profiles':{'moe':{'available':True,'can_apply':True}}}
         self.chat._changed('3')
         self.assertEqual(self.policy['selection'],'qwen36-moe-q3')
@@ -111,7 +129,7 @@ class ModelLoadingControls(unittest.TestCase):
 
     def test_slow_glm_requires_explicit_warning_acceptance(self):
         self.chat.capability_data={'profiles':{'glm':{'available':True,'can_apply':False,'locked':True,'warning':'Very slow'}}}
-        self.chat._changed('4')
+        self.chat._changed(str(chat_selection.SIZE_LEVELS.index('glm')))
         self.assertEqual(self.policy['selection'],'qwen4-q4')
         self.panel._confirm.assert_called_once()
         self.panel._confirm.call_args.args[2]()
@@ -120,7 +138,7 @@ class ModelLoadingControls(unittest.TestCase):
 
     def test_warning_cannot_overwrite_a_newer_settings_selection(self):
         self.chat.capability_data={'profiles':{'glm':{'available':True,'can_apply':False,'locked':True,'warning':'Very slow'}}}
-        self.chat._changed('4');accept=self.panel._confirm.call_args.args[2]
+        self.chat._changed(str(chat_selection.SIZE_LEVELS.index('glm')));accept=self.panel._confirm.call_args.args[2]
         self.settings.variables['selection'].set('qwen1.7-q8');self.settings._chat_choice_selected('selection')
         accept()
         self.assertEqual(self.policy['selection'],'qwen1.7-q8')

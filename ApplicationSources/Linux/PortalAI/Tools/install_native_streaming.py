@@ -25,8 +25,9 @@ def progress():
             print(f'{label}: {done/1024**3:.2f}/{total/1024**3:.2f} GiB',flush=True);last[0]=now
     return update
 
-def install_runtime(root=ROOT):
-    record=catalog(root)['runtimes'].get(runtime_key())
+def install_runtime(root=ROOT,*,family='streaming'):
+    if family not in ('streaming','qwen4'):raise ValueError('Unknown native runtime family')
+    record=catalog(root).get('runtimes_qwen4' if family=='qwen4' else 'runtimes',{}).get(runtime_key())
     if not record:raise RuntimeError('No portable streaming runtime is packaged for this OS and architecture')
     return install_runtime_record(record,root)
 
@@ -42,7 +43,7 @@ def install_runtime_record(record,root=ROOT):
         raise RuntimeError('An existing native runtime differs; update it with the reviewed application installer')
     require_space(root,record['bytes']+sum(r['bytes'] for r in expected.values())+1024**3)
     runtime_home=Path(record['directory']).parent.as_posix()
-    if runtime_home not in ('Runtime/NativeStreaming','Runtime/NativeStreamingV2'):
+    if runtime_home not in ('Runtime/NativeStreaming','Runtime/NativeStreamingV2','Runtime/NativeQwen4'):
         raise ValueError('Unexpected native runtime namespace')
     cache=checked_path(root,runtime_home+'/.downloads')
     file=fetch(record,cache,threading.Event(),progress())
@@ -78,7 +79,7 @@ def install_model(identifier,*,accepted=False,root=ROOT):
         from academic_policy import require_asset
         require_asset(model)
         for row in model['files']:require_asset(row)
-    install_runtime(root)
+    install_runtime(root,family=model.get('runtime_family','streaming'))
     required=sum(f['bytes'] for f in model['files'] if not (root/f['path']).is_file())
     require_space(root,required+1024**3)
     for row in model['files']:
@@ -101,7 +102,8 @@ def install_selection(selection,root=ROOT):
     known={m['id'] for m in catalog(root)['models']}
     if len(models)!=len(set(models)) or set(models)-known:raise ValueError('Unknown optional streaming model')
     if models and selection.get('accepted') is not True:raise ValueError('Review the selected model licenses first')
-    if selection.get('runtime') or models:install_runtime(root)
+    if selection.get('runtime'):install_runtime(root)
+    if selection.get('runtime_qwen4'):install_runtime(root,family='qwen4')
     if selection.get('runtime_v2'):
         from manage_streaming_update import install
         install(root)
@@ -111,7 +113,7 @@ def choose(root=ROOT,*,download=True):
     import tkinter as tk
     from tkinter import ttk,messagebox
     data=catalog(root);available=runtime_key() in data['runtimes']
-    app=tk.Tk();app.title('PortalAI optional native streaming');app.geometry('780x470')
+    app=tk.Tk();app.title('PortalAI optional native streaming');app.geometry('780x680')
     body=ttk.Frame(app,padding=20);body.pack(fill='both',expand=True)
     ttk.Label(body,text='Optional independent native streaming',font=('Segoe UI',16,'bold')).pack(anchor='w')
     ttk.Label(body,wraplength=730,text='Uses a bounded GPU expert cache with RAM/file backing. Driver support and available memory still matter. Large disk-backed models may take seconds or longer per output token. Nothing is selected automatically.').pack(fill='x',pady=10)
@@ -120,10 +122,15 @@ def choose(root=ROOT,*,download=True):
     runtime_v2=tk.BooleanVar(value=False)
     ttk.Checkbutton(body,text='Also install streaming v2 beside it (experimental; disabled until enabled in Settings)',
         variable=runtime_v2,state='normal' if runtime_key() in data.get('runtimes_v2',{}) else 'disabled').pack(anchor='w')
+    runtime_qwen4=tk.BooleanVar(value=False)
+    qwen4_available=runtime_key() in data.get('runtimes_qwen4',{})
+    ttk.Checkbutton(body,text='Install the Qwen4-compatible runtime beside the existing engines',
+        variable=runtime_qwen4,state='normal' if qwen4_available else 'disabled').pack(anchor='w')
     selected={}
     for model in data['models']:
         value=tk.BooleanVar(value=False);selected[model['id']]=value
-        ttk.Checkbutton(body,text=model['label'],variable=value,state='normal' if available else 'disabled').pack(anchor='w',pady=3)
+        model_available=qwen4_available if model.get('runtime_family')=='qwen4' else available
+        ttk.Checkbutton(body,text=model['label'],variable=value,state='normal' if model_available else 'disabled').pack(anchor='w',pady=3)
         ttk.Label(body,text=model['license']+' · '+model['license_url'],wraplength=730).pack(anchor='w')
     accepted=tk.BooleanVar(value=False)
     ttk.Checkbutton(body,text='I reviewed the selected model licenses and am authorized to use them.',variable=accepted).pack(anchor='w',pady=12)
@@ -131,12 +138,12 @@ def choose(root=ROOT,*,download=True):
     def finish():
         models=[key for key,value in selected.items() if value.get()]
         if models and not accepted.get():messagebox.showerror('Model license review','Review the selected model licenses first.',parent=app);return
-        result.append((runtime.get() or runtime_v2.get() or bool(models),models,bool(accepted.get()),runtime_v2.get()));app.destroy()
+        result.append((runtime.get(),models,bool(accepted.get()),runtime_v2.get(),runtime_qwen4.get()));app.destroy()
     ttk.Button(body,text='Continue',command=finish).pack(anchor='e')
     app.mainloop()
     if not result:raise RuntimeError('Optional streaming selection cancelled')
-    wanted,models,reviewed,wanted_v2=result[0]
-    selection={'runtime':wanted,'models':models,'accepted':reviewed,'runtime_v2':wanted_v2}
+    wanted,models,reviewed,wanted_v2,wanted_qwen4=result[0]
+    selection={'runtime':wanted,'models':models,'accepted':reviewed,'runtime_v2':wanted_v2,'runtime_qwen4':wanted_qwen4}
     if download:install_selection(selection,root)
     return selection
 

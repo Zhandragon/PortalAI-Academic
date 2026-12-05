@@ -37,22 +37,29 @@ def register_installed(root,policy):
     # make an incomplete split model appear installed after an upgrade.
     policy['models']=[m for m in policy['models'] if m['id'] not in managed]
     for model in data['models']:
-        try:complete=weight_bytes(Path(root)/model['path'])==model['bytes']
+        try:
+            complete=weight_bytes(Path(root)/model['path'])==model['bytes']
+            if model.get('projector_bytes'):
+                complete=complete and (Path(root)/model['projector']).stat().st_size==model['projector_bytes']
         except (OSError,RuntimeError):complete=False
         if complete:policy['models'].append(dict(model))
     policy.update(resolve_selection(root,policy,data))
 
-def runtime(root,hardware,backend):
+def runtime(root,hardware,backend,model=None):
     root=Path(root).resolve();manifest=root/'Agent/streaming_runtimes.json'
     records=json.loads(manifest.read_text(encoding='utf-8')).get('runtimes',{}) if manifest.is_file() else {}
     key=hardware['system'].lower()+'-'+hardware['machine'].lower()+'-'+backend['backend']
     from streaming_acceleration import load,manifest as v2_manifest
     if load(root)['enabled']:
         records=v2_manifest(root)
+    from qwen4_policy import is_qwen4
+    if model is not None and is_qwen4(model):
+        qwen_manifest=root/'Agent/qwen4_runtimes.json'
+        records=json.loads(qwen_manifest.read_text(encoding='utf-8')).get('runtimes',{}) if qwen_manifest.is_file() else {}
     record=records.get(key)
     if not record:raise RuntimeError('The PortalAI expert-streaming runtime is not available for this OS, architecture and backend')
     exe=(root/record['path']).resolve()
-    if not any(exe.is_relative_to(root/base) for base in ('Runtime/NativeStreaming','Runtime/NativeStreamingV2')) or not exe.is_file():
+    if not any(exe.is_relative_to(root/base) for base in ('Runtime/NativeStreaming','Runtime/NativeStreamingV2','Runtime/NativeQwen4')) or not exe.is_file():
         raise RuntimeError('The optional PortalAI native streaming runtime is not installed')
     for name,expected in record['core_sha256'].items():
         path=(exe.parent/name).resolve()
@@ -72,10 +79,22 @@ def metadata(path):
 
 def placement(root,model,weights,overhead,hardware,backend,mode):
     forced = mode == 'stream'
-    normal=native_placement(weights,int(model['layers']),overhead,0,hardware,backend,mode='auto' if forced else mode)
+    from qwen4_policy import is_qwen4,lazy_budget,recommend
+    qwen4=is_qwen4(model);lazy=lazy_ram=0;details=None;extra_ram=0
+    if qwen4:
+        try:
+            details=metadata(Path(root)/model['path'])
+            if details['file_bytes']!=weights:raise ValueError('Qwen4 file sizes changed during planning')
+            lazy,lazy_ram=lazy_budget(model,details,mode)
+            projector=Path(root)/model['projector']
+            if projector.stat().st_size!=model['projector_bytes']:raise ValueError('Qwen4 vision projector is incomplete')
+            extra_ram=projector.stat().st_size+lazy_ram+GIB
+        except (OSError,ValueError,KeyError,RuntimeError) as exc:
+            return {'allowed':False,'reason':'Cannot admit Qwen4: '+str(exc)}
+    normal=native_placement(weights-lazy,int(model['layers']),overhead,extra_ram,hardware,backend,mode='auto' if forced else mode)
     # Ordinary full residency remains the fastest route when it fits. New
     # catalog models use the pinned engine for their architecture support.
-    try:exe,record=runtime(root,hardware,backend)
+    try:exe,record=runtime(root,hardware,backend,model=model) if qwen4 else runtime(root,hardware,backend)
     except (RuntimeError,OSError) as exc:
         if model.get('requires_streaming_runtime') or forced:
             return {'allowed':False,'reason':str(exc)+'. This experimental model requires its matching validated runtime.'}
@@ -90,6 +109,8 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     from streaming_acceleration import signature
     normal.update(streaming_executable=str(exe),streaming_cache_mib=0,streaming_device=device,
                   streaming_v2=record.get('generation')==2,acceleration_signature=signature(root))
+    if qwen4:
+        normal.update(lazy_ple_bytes=lazy,lazy_ple_ram_bytes=lazy_ram,**recommend(hardware,backend))
     def unavailable(reason):
         if normal['allowed'] and not forced:
             normal['engine_note']=reason+' Using the admitted native GPU/RAM route.'
@@ -104,12 +125,12 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     gpu=backend.get('gpu')
     if not gpu or backend['backend']=='cpu':
         return unavailable('Stream experts requires a supported GPU. CPU-only inference must fit the model in RAM.') if forced else normal
-    try:details=metadata(Path(root)/model['path'])
+    try:details=details or metadata(Path(root)/model['path'])
     except (OSError,ValueError,RuntimeError) as exc:
         return {'allowed':False,'reason':'Cannot inspect the complete model for expert streaming: '+str(exc)}
     if details['architecture'] not in record['architectures']:
         return unavailable('Expert streaming has not been validated for this model architecture.')
-    dense=details['non_expert_bytes'];experts=details['expert_bytes']
+    dense=details['non_expert_bytes']-lazy;experts=details['expert_bytes']
     # Include native large-prompt staging as well as dense weights/context.
     staging=details.get('largest_expert_layer_bytes',3*details['largest_expert_tensor_bytes'])
     gpu_budget=max(0,int(gpu['free_bytes'])-2*GIB)
@@ -130,7 +151,7 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     minimum=(experts*(used+(1 if record.get('generation')==2 else 0))+count-1)//count+MIB
     if cache<max(512*MIB,minimum):
         return unavailable('Not enough free GPU memory for dense weights, context, staging and a useful expert cache.')
-    ram_base=overhead+staging
+    ram_base=overhead+staging+extra_ram
     if shared:ram_base+=dense+cache
     if ram_base>ram_budget:
         return unavailable('Not enough available system RAM for streaming buffers and shared GPU allocations after reserves.')
@@ -138,6 +159,7 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     warning=('Selected experts are transferred into a bounded GPU cache. ' +
              (f'About {spill/GIB:.1f} GiB is beyond the admitted GPU/RAM capacity; cold reads from this drive can make each output token take seconds or longer. ' if spill else '')+
              'Speed depends on cache hits and host/drive bandwidth. Prompt processing also reads model data: even a short question includes system instructions and may take many minutes or exceed the response time budget. This is an experimental manual choice; output and reasoning both consume time.')
+    if qwen4:warning=warning.replace('This is an experimental manual choice;', 'Qwen4 expert placement is experimental;')
     plan={'allowed':True,'gpu_layers':int(model['layers'])+1,'streaming_executable':str(exe),
         'streaming_v2':record.get('generation')==2,'acceleration_signature':signature(root),
         'streaming_device':device,
@@ -146,6 +168,9 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
         'estimated_gpu_bytes':int(dense+overhead+staging+cache),'estimated_ram_bytes':int(ram_base),
         'expert_spill_bytes':int(spill),'disk_streaming':bool(spill),'slow_memory_route':True,
         'memory_warning':warning,'recommendation':'manual-only','performance_measured':False}
+    if qwen4:
+        plan.update(lazy_ple_bytes=lazy,lazy_ple_ram_bytes=lazy_ram,**recommend(hardware,backend))
+        plan['recommendation']='capacity-checked-experimental'
     from streaming_acceleration import extend_plan
     return extend_plan(root,plan,details,hardware,gpu,backend['backend'],max(512*MIB,minimum),ram_budget)
 
@@ -161,4 +186,5 @@ def command_options(command,model):
                   '-b',str(model.get('streaming_batch',4 if model.get('disk_streaming') else 128)),
                   '-ub',str(model.get('streaming_microbatch',32)),'-fa','on']
     from streaming_acceleration import command_options as acceleration_options
-    return acceleration_options(command,model)
+    from qwen4_policy import command_options as qwen4_options
+    return qwen4_options(acceleration_options(command,model),model)

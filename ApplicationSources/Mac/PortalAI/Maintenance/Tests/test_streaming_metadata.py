@@ -42,5 +42,16 @@ class SplitMetadata(unittest.TestCase):
     def test_wrong_shard_count_is_rejected(self):
         self.write(count=3)
         with self.assertRaisesRegex(ValueError,'identity'):summarize(self.first)
+    def test_only_qwen4_exact_ple_tensor_is_excluded_from_resident_budget(self):
+        from unittest.mock import patch
+        payload={'metadata':{'general.architecture':'qwen4exp'},'file_bytes':256,'expert_bytes':32,
+                 'non_expert_bytes':224,'largest_expert_tensor_bytes':32,
+                 'tensors':[{'name':'per_layer_token_embd.weight','bytes':128},
+                            {'name':'token_embd.weight','bytes':64},
+                            {'name':'blk.0.ffn_up_exps.weight','bytes':32}]}
+        with patch('native_streaming.model_files',return_value=[self.first]),patch('streaming_metadata.inspect',return_value=payload):
+            self.assertEqual(summarize(self.first)['lazy_ple_bytes'],128)
+            payload['metadata']['general.architecture']='qwen35moe'
+            self.assertEqual(summarize(self.first)['lazy_ple_bytes'],0)
 
 if __name__=='__main__':unittest.main()

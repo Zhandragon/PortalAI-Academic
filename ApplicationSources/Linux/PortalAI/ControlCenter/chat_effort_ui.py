@@ -38,6 +38,8 @@ def model_label(model):
         model = model.get('id') or model.get('path') or model.get('model') or ''
     value = str(model or '')
     low = value.lower()
+    if 'qwen4-moe' in low or 'qwen4-35b' in low:
+        return 'Qwen4 35B-A3B Abliterated' if 'abliterated' in low or 'uncensored' in low else 'Qwen4 35B-A3B Standard'
     if 'glm53' in low or 'glm-5.3' in low:
         return 'GLM 5.3 Flash Abliterated' if 'abliterated' in low else 'GLM 5.3 Flash Standard'
     if 'qwen36-moe' in low or 'qwen3.6-35b' in low:
@@ -111,7 +113,7 @@ class ChatEffortControls:
         tk.Label(slider, text='Chat effort', bg=colors['panel'], fg=colors['muted'],
                  font=('Segoe UI Variable Text', 8)).pack(side='left', padx=(5, 2))
         from gold_controls import GoldScale
-        self.scale = GoldScale(slider,from_=0,to=4,resolution=1,length=132,
+        self.scale = GoldScale(slider,from_=0,to=len(SIZE_LEVELS)-1,resolution=1,length=150,
                                palette=colors,command=self._changed)
         self.scale.set(LEVELS.index(self.profile))
         self.scale.pack(side='left', padx=2)
@@ -268,7 +270,7 @@ class ChatEffortControls:
         return
 
     def _changed(self, value):
-        chosen = SIZE_LEVELS[max(0, min(4, int(float(value))))]
+        chosen = SIZE_LEVELS[max(0, min(len(SIZE_LEVELS)-1, int(float(value))))]
         current = getattr(self, 'size_profile', self.profile)
         if chosen == current:
             return
@@ -276,13 +278,13 @@ class ChatEffortControls:
             self.scale.set(SIZE_LEVELS.index(current))
             return
         plan = ((self.capability_data or {}).get('profiles') or {}).get(chosen) or {}
-        if chosen in ('moe', 'glm') and not plan:
+        if chosen in ('moe', 'qwen4', 'glm') and not plan:
             self.scale.set(SIZE_LEVELS.index(current)); self.refresh_capabilities()
             self.panel._notice('Chat model', 'Checking the installed model and current hardware. Try this position after the check finishes.', kind='warning')
             return
         if plan and not plan.get('can_apply', False):
             self.scale.set(SIZE_LEVELS.index(current))
-            if chosen in ('moe', 'glm') and plan.get('available') and plan.get('locked'):
+            if chosen in ('moe', 'qwen4', 'glm') and plan.get('available') and plan.get('locked'):
                 signature = self._choice_signature
                 def allow():
                     if self.panel.busy or signature != self._choice_signature: return
@@ -397,10 +399,10 @@ class ChatEffortControls:
         chosen = chosen.replace(' Abliterated', '').replace(' Standard', '')
         suffix = (' \u00b7 locked' if plan.get('locked') else
                   ' \u00b7 unavailable' if plan and not plan.get('available') else
-                  ' \u00b7 ' + chosen if (plan or automatic) and size not in ('moe', 'glm') else '')
+                  ' \u00b7 ' + chosen if (plan or automatic) and size not in ('moe', 'qwen4', 'glm') else '')
         if automatic:
             suffix = ' · ' + chosen + ' · Auto' + (' · locked' if plan.get('locked') else '')
-        self.label.configure(text=(SIZE_LABELS[size] if size in ('moe', 'glm') else self.profile.title()) + suffix,
+        self.label.configure(text=(SIZE_LABELS[size] if size in ('moe', 'qwen4', 'glm') else self.profile.title()) + suffix,
                              fg=self.panel.COL['gold'] if plan.get('locked') else self.panel.COL['cyan'])
         if hasattr(self, 'memory_status'):
             model = applied.get('model') or plan.get('model') or {}

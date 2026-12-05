@@ -14,6 +14,7 @@ MODELS=[{'id':name,'variant':'standard'} for name in ('qwen4-q4','qwen27-standar
 
 def controls():
     c=ChatEffortControls.__new__(ChatEffortControls)
+    c.widget=Mock();c._queue_layout=Mock()
     c.panel=SimpleNamespace(busy=False,root=ROOT)
     c.profile='balanced';c._choice_signature=None;c._automatic_model=None;c._probe_serial=0
     c.scale=Mock();c.uncensored=Mock();c._render=Mock();c.refresh_capabilities=Mock();c._sync_linked_voice=Mock()

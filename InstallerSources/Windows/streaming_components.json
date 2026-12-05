@@ -630,6 +630,347 @@
           ]
         }
       ]
+    },
+    {
+      "id": "native-qwen4-engine",
+      "label": "Qwen4 native engine (CUDA / Vulkan / CPU; experimental)",
+      "required": false,
+      "depends_on": [
+        "core-runtime"
+      ],
+      "artifacts": [
+        {
+          "id": "native-qwen4-windows-x64",
+          "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-Desktop-r93/PortalAI-NativeQwen4-Windows-x64-r93.zip",
+          "bytes": 779922377,
+          "sha256": "5545d2caced998d6eb0bf7cc6f10ffadfc33714be8a8afb518bad2a29de234d3",
+          "format": "zip",
+          "members": [
+            {
+              "member": "build-receipt.json",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/build-receipt.json",
+              "bytes": 11606,
+              "sha256": "7fdc8e6024fe7dec9e2dbe1e1f6f5ff79d9c58afc7e9ca1f1d9ed10549aa9914"
+            },
+            {
+              "member": "concrt140.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/concrt140.dll",
+              "bytes": 324208,
+              "sha256": "2405355f0a58067b258f8df33c327e3a3d716eaac5a3a5aebb757842d85bd376"
+            },
+            {
+              "member": "cublas64_12.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/cublas64_12.dll",
+              "bytes": 100033536,
+              "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c"
+            },
+            {
+              "member": "cublasLt64_12.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/cublasLt64_12.dll",
+              "bytes": 473551360,
+              "sha256": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f"
+            },
+            {
+              "member": "cudart64_12.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/cudart64_12.dll",
+              "bytes": 553984,
+              "sha256": "d28e42265da7462162a54da6b7a99ea4fa2caf8139d862bb500db875d0b32dfc"
+            },
+            {
+              "member": "ggml-base.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-base.dll",
+              "bytes": 714240,
+              "sha256": "596a4ef54440b0e22876b1a2555ca733616124de538f5cdb50b42febbd6ca7b8"
+            },
+            {
+              "member": "ggml-cpu-alderlake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-alderlake.dll",
+              "bytes": 1116160,
+              "sha256": "046fc74a97e3d8cb3546bfbf6065d4c1c4322ae04de580b7d37ffe54d42d8d07"
+            },
+            {
+              "member": "ggml-cpu-cannonlake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-cannonlake.dll",
+              "bytes": 1234944,
+              "sha256": "4754ed2b03d5af3382c11150db5a21cff17a2bea6d85744d6800383b43a26fb4"
+            },
+            {
+              "member": "ggml-cpu-cascadelake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-cascadelake.dll",
+              "bytes": 1237504,
+              "sha256": "3a8a1ff9f6fc491e4d4d4b9167b43d31b4cfef8c68fbbad2cc9454c2e3627fdf"
+            },
+            {
+              "member": "ggml-cpu-haswell.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-haswell.dll",
+              "bytes": 1117696,
+              "sha256": "070cf8cba871aac3ceb79879e676e9fdf1265a12c2f634f22ecabc80ca4677dc"
+            },
+            {
+              "member": "ggml-cpu-icelake.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-icelake.dll",
+              "bytes": 1238016,
+              "sha256": "73cde68590cf39c7eb44eebd5b23e48cd483362974d133745827e1b38fb656eb"
+            },
+            {
+              "member": "ggml-cpu-sandybridge.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-sandybridge.dll",
+              "bytes": 1096192,
+              "sha256": "b0ff727a8327e693928591da2dd1883439edd30251aa0dfc996e8b47d4539818"
+            },
+            {
+              "member": "ggml-cpu-skylakex.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-skylakex.dll",
+              "bytes": 1234944,
+              "sha256": "06c628856b7f3023015634747c7240e5039e800512cc3e5ece68c7b09a4fdacd"
+            },
+            {
+              "member": "ggml-cpu-sse42.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-sse42.dll",
+              "bytes": 795648,
+              "sha256": "00cf388749006a6a9f0923be38c76c125e7910f43a6a5ead06ffcc1991547bac"
+            },
+            {
+              "member": "ggml-cpu-x64.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cpu-x64.dll",
+              "bytes": 796672,
+              "sha256": "b5a3f3829d6956a5463cd3c77036ab0bb27db25ce8787e5546d083adaf4b0326"
+            },
+            {
+              "member": "ggml-cuda.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-cuda.dll",
+              "bytes": 809283584,
+              "sha256": "41fd84a604d5885e5fdc63016cf727fddaa705b910209171b259f11c83e97a33"
+            },
+            {
+              "member": "ggml-vulkan.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml-vulkan.dll",
+              "bytes": 43320832,
+              "sha256": "bdba9ec0b9bf8ae72422a41acf4205b3da669c3e1eff1126417e53832242f3d2"
+            },
+            {
+              "member": "ggml.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ggml.dll",
+              "bytes": 60416,
+              "sha256": "9915500d034631624cd60eb89d7b35fc00bbedb736f1bef097429bd6a77262c2"
+            },
+            {
+              "member": "libomp.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/libomp.dll",
+              "bytes": 856064,
+              "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+            },
+            {
+              "member": "LICENSE-LLVM-OpenMP",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/LICENSE-LLVM-OpenMP",
+              "bytes": 19741,
+              "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+            },
+            {
+              "member": "llama-common.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/llama-common.dll",
+              "bytes": 4136448,
+              "sha256": "49caca721d41479727d5d0031ba9934512a191187da4ee2031ea08e77ae93a51"
+            },
+            {
+              "member": "llama-LICENSE.txt",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/llama-LICENSE.txt",
+              "bytes": 1099,
+              "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285"
+            },
+            {
+              "member": "llama-server-impl.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/llama-server-impl.dll",
+              "bytes": 5747712,
+              "sha256": "1e08ba5c1ab4e9a63fda4d3c67dcde7b5d390927f4c4bd03862fe6c028161bc8"
+            },
+            {
+              "member": "llama-server.exe",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/llama-server.exe",
+              "bytes": 11264,
+              "sha256": "476ef3a8870946aee25f299623a7e89516939118ef72d758af1e94dcf8d7c185"
+            },
+            {
+              "member": "llama.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/llama.dll",
+              "bytes": 3590656,
+              "sha256": "41c86ce7b0518e90c8684878c51625498ad0a75363072639821b2166d557ec69"
+            },
+            {
+              "member": "msvcp140.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/msvcp140.dll",
+              "bytes": 557728,
+              "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+            },
+            {
+              "member": "msvcp140_1.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/msvcp140_1.dll",
+              "bytes": 35952,
+              "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+            },
+            {
+              "member": "msvcp140_2.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/msvcp140_2.dll",
+              "bytes": 280200,
+              "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9"
+            },
+            {
+              "member": "msvcp140_atomic_wait.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/msvcp140_atomic_wait.dll",
+              "bytes": 50304,
+              "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"
+            },
+            {
+              "member": "msvcp140_codecvt_ids.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/msvcp140_codecvt_ids.dll",
+              "bytes": 31872,
+              "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18"
+            },
+            {
+              "member": "mtmd.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/mtmd.dll",
+              "bytes": 2281472,
+              "sha256": "207cc89d2bfe92e392a89712a450a562cd22b4b6e79e689ff8dcae7a5a18a428"
+            },
+            {
+              "member": "NVIDIA-CUDA-EULA.html",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/NVIDIA-CUDA-EULA.html",
+              "bytes": 85051,
+              "sha256": "c0e213c4c53fbc9b29dc3e8cea0fb06b0498a28eca01858d3611d975dd70f585"
+            },
+            {
+              "member": "PortalAI-LICENSE.txt",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/PortalAI-LICENSE.txt",
+              "bytes": 35149,
+              "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+            },
+            {
+              "member": "ThirdParty-Notices.txt",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/ThirdParty-Notices.txt",
+              "bytes": 433,
+              "sha256": "bdfa315bc6eb6364798730a97ece0b189282a9a9fad11e55ab5c1604018ea509"
+            },
+            {
+              "member": "vcruntime140.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/vcruntime140.dll",
+              "bytes": 124544,
+              "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+            },
+            {
+              "member": "vcruntime140_1.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/vcruntime140_1.dll",
+              "bytes": 49792,
+              "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+            },
+            {
+              "member": "vcruntime140_threads.dll",
+              "dest": "PortalAI Windows/Runtime/NativeQwen4/Windows-x64/vcruntime140_threads.dll",
+              "bytes": 38528,
+              "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen4-moe-standard-q4",
+      "label": "Qwen4 35B-A3B Standard Q4_K_M (experimental)",
+      "required": false,
+      "depends_on": [
+        "native-qwen4-engine"
+      ],
+      "artifacts": [
+        {
+          "id": "qwen4-moe-standard-q4-1",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+          "bytes": 10948032,
+          "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+          "format": "file",
+          "members": [
+            {
+              "member": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+              "dest": "PortalAI Windows/LLM/models/Qwen4-35B-A3B-Standard-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+              "bytes": 10948032,
+              "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c"
+            }
+          ]
+        },
+        {
+          "id": "qwen4-moe-standard-q4-2",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "bytes": 27989660224,
+          "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+          "format": "file",
+          "members": [
+            {
+              "member": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+              "dest": "PortalAI Windows/LLM/models/Qwen4-35B-A3B-Standard-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+              "bytes": 27989660224,
+              "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634"
+            }
+          ]
+        },
+        {
+          "id": "qwen4-moe-standard-q4-3",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+          "bytes": 4897230240,
+          "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
+          "format": "file",
+          "members": [
+            {
+              "member": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+              "dest": "PortalAI Windows/LLM/models/Qwen4-35B-A3B-Standard-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+              "bytes": 4897230240,
+              "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+            }
+          ]
+        },
+        {
+          "id": "qwen4-moe-standard-q4-4",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+          "bytes": 614194208,
+          "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491",
+          "format": "file",
+          "members": [
+            {
+              "member": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+              "dest": "PortalAI Windows/LLM/models/Qwen4-35B-A3B-Standard-Q4_K_M/mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+              "bytes": 614194208,
+              "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491"
+            }
+          ]
+        },
+        {
+          "id": "qwen4-moe-standard-q4-license",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/849378c8db0d4537b7c6731738147378729d8920/LICENSE",
+          "bytes": 11544,
+          "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "format": "file",
+          "members": [
+            {
+              "member": "LICENSE-Qwen4-Apache-2.0.txt",
+              "dest": "PortalAI Windows/LLM/models/Qwen4-35B-A3B-Standard-Q4_K_M/LICENSE-Qwen4-Apache-2.0.txt",
+              "bytes": 11544,
+              "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+            }
+          ]
+        },
+        {
+          "id": "qwen4-moe-standard-q4-publisher-card",
+          "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/06c1bf24df22f0045948928730f4ac8169a81f30/README.md",
+          "bytes": 1259,
+          "sha256": "c05be12a71ea58bfa2bb3a477319d7ed93d77ebf068c2112a62b49c5be562a8a",
+          "format": "file",
+          "members": [
+            {
+              "member": "PUBLISHER-MODEL-CARD.md",
+              "dest": "PortalAI Windows/LLM/models/Qwen4-35B-A3B-Standard-Q4_K_M/PUBLISHER-MODEL-CARD.md",
+              "bytes": 1259,
+              "sha256": "c05be12a71ea58bfa2bb3a477319d7ed93d77ebf068c2112a62b49c5be562a8a"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

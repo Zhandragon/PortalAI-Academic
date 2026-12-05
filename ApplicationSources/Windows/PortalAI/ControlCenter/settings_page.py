@@ -144,7 +144,7 @@ class SettingsPage(tk.Frame):
             widget.pack(fill='x', pady=(3, 7))
             return widget
         label(model_section, 'This is an academic version of PortalAI for controlled usage intended as a teaching tool. The abliterated/uncensored version is not available to students.', muted=True)
-        label(model_section, 'Chat model, variant and Model loading save immediately and sync both ways with Chat. The last choice wins. The effort bar reaches 1.7B, 4B, 27B, Qwen MoE and GLM 5.3 Flash; its two largest choices use Deep reasoning budgets. Loading happens on the next request or Startup. Backend and context changes still need Save or Startup.', muted=True)
+        label(model_section, 'Chat model, variant and Model loading save immediately and sync both ways with Chat. The last choice wins. The effort bar reaches 1.7B, 4B, 27B, Qwen 3.6 MoE, Qwen4 and GLM 5.3 Flash; larger choices use Deep reasoning budgets. Qwen4 Automatic loading recommends 8K context for a 24 GB GPU with 32 GB RAM, or 16K with 64 GB RAM; fresh free-memory checks still apply. Loading happens on the next request or Startup. Backend and context changes still need Save or Startup.', muted=True)
         d = inventory(root); policy = load_effective_policy(root); self.model_ids = {'Automatic · fit available memory': 'auto'}
         self.model_ids.update({m['label']: m['id'] for m in d['models'] if m['installed'] and not m.get('vision_only')})
         self._installed_choices = [(m['label'], m['id']) for m in d['models'] if m['installed'] and not m.get('vision_only')]

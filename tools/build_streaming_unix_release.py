@@ -6,7 +6,7 @@ upgrade history. No recipient execution or new runtime acceptance is implied.
 import argparse, ast, copy, hashlib, io, json, math, shutil, subprocess, tarfile
 from pathlib import Path
 
-VERSION='2026.12.01-Desktop-r92'
+VERSION='2026.12.04-Desktop-r93'
 
 def digest(path):
     with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -89,7 +89,7 @@ def build(repo,previous,stage,platform):
         manifest['application'].update(files=len(inventory),payload_bytes=sum(r['bytes'] for r in inventory),payload_sha256=digest(package/'payload.tar.gz'))
     contract=json.loads((package/'upgrade.json').read_text())
     contract['version']=VERSION
-    contract['compatible_versions']=list(dict.fromkeys(contract.get('compatible_versions',[])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91']))
+    contract['compatible_versions']=list(dict.fromkeys(contract.get('compatible_versions',[])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92']))
     manifest['upgrade']=contract
     manifest['followup_queue']={'guide':'Documentation/Followup_Queue_r74.md','current_chat_only':True,'maximum_pending':32,'new_dependencies':False}
     manifest['science_examples']={'guide':'Documentation/Science_Examples_r73.md','native_recipient_acceptance':False,'new_dependencies':False,'matching_workspace_sources_included':True,'updated_members':updated}
@@ -110,10 +110,10 @@ def build(repo,previous,stage,platform):
     (package/'suite-catalog.json').write_bytes(encoded(catalog))
     script='install-macos.sh' if platform=='Mac' else 'install.sh'
     (package/script).write_bytes((repo/'InstallerSources'/platform/script).read_bytes())
-    manifest['model_download_choices']={'guide':'Documentation/Streaming_v2_r92.txt','explicit_opt_in':True,'custom_chat_architecture':'qwen3','weights_separately_licensed':True}
+    manifest['model_download_choices']={'guide':'Documentation/Qwen4_r93.txt','explicit_opt_in':True,'custom_chat_architecture':'qwen3','weights_separately_licensed':True}
     (package/'manifest.json').write_bytes(encoded(manifest))
     readme=package/'README.txt'
-    readme.write_bytes((readme.read_text(encoding='utf-8').replace(old,VERSION)+'\nStreaming v2 r92: see Documentation/Streaming_v2_r92.txt. The new engine installs disabled and remains experimental pending broad hardware and performance acceptance; limited Windows results are documented in the guide. Optional runtime and model downloads remain explicit. GPU-driver and filesystem compatibility still apply.\n').encode())
+    readme.write_bytes((readme.read_text(encoding='utf-8').replace(old,VERSION)+'\nQwen4 r93: see Documentation/Qwen4_r93.txt. The matching engine and standard/Full abliterated models are optional. Acceleration remains experimental and opt-in; target-GPU throughput is unmeasured. GPU-driver, memory and filesystem compatibility still apply.\n').encode())
     files=sorted(p for p in package.rglob('*') if p.is_file() and p.name!='SHA256SUMS')
     (package/'SHA256SUMS').write_text(''.join(digest(p)+'  '+p.relative_to(package).as_posix()+'\n' for p in files),encoding='utf-8',newline='\n')
     output=stage/f'PortalAI-{edition}-{platform}-Installer-{VERSION}-suite.tar.gz'

@@ -8,6 +8,18 @@ import installer_core
 import runtime_policy
 
 class DownloadIntegrity(unittest.TestCase):
+    def test_qwen4_runtime_is_selected_without_installing_legacy_runtime(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'Agent').mkdir()
+            new={'directory':'Runtime/NativeQwen4/Test'}
+            data={'runtimes':{install.runtime_key():{'directory':'Runtime/NativeStreaming/Old'}},
+                  'runtimes_qwen4':{install.runtime_key():new},
+                  'models':[{'id':'qwen4-test','license_url':'https://example.com/license','runtime_family':'qwen4','files':[]}]}
+            (root/'Agent/streaming_downloads.json').write_text(json.dumps(data))
+            with patch.object(install,'install_runtime_record') as activate,patch.object(runtime_policy,'require_space'):
+                install.install_selection({'models':['qwen4-test'],'accepted':True},root)
+                activate.assert_called_once_with(new,root)
+            with self.assertRaisesRegex(ValueError,'runtime family'):install.install_runtime(root,family='unexpected')
     def test_native_archive_verified_before_activation_and_reused(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);(root/'Agent').mkdir();archive=root/'download.zip'

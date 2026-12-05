@@ -35,10 +35,34 @@
       "buffer_per_8192_gib": 2,
       "max_context_tokens": 8192,
       "family": "glm53-flash"
+    },
+    {
+      "id": "qwen4-moe-standard-q4",
+      "label": "Qwen4 35B-A3B Standard Q4_K_M (experimental)",
+      "path": "LLM/models/Qwen4-35B-A3B-Standard-Q4_K_M/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "bytes": 32897838496,
+      "projector": "LLM/models/Qwen4-35B-A3B-Standard-Q4_K_M/mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+      "projector_bytes": 614194208,
+      "engine": "portalai-streaming",
+      "architecture": "qwen4exp",
+      "requires_streaming_runtime": true,
+      "layers": 40,
+      "priority": 130,
+      "cpu_auto": false,
+      "automatic": true,
+      "automatic_uncensored": false,
+      "variant": "standard",
+      "buffer_base_gib": 2,
+      "buffer_per_8192_gib": 0.25,
+      "max_context_tokens": 32768,
+      "family": "qwen4-35b-a3b",
+      "source_repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "source_revision": "06c1bf24df22f0045948928730f4ac8169a81f30"
     }
   ],
   "selection_aliases": {
-    "glm53-flash-abliterated-q2xl": "glm53-flash-iq2xxs"
+    "glm53-flash-abliterated-q2xl": "glm53-flash-iq2xxs",
+    "qwen4-moe-abliterated-q4": "qwen4-moe-standard-q4"
   },
   "replaced_model_ids": [
     "glm53-flash-abliterated-q2xl"

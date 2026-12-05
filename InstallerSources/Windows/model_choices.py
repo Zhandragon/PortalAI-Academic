@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 
 
 POLICIES = {
+    'qwen4-moe-standard-q4': ('Apache-2.0', 'Optional Qwen4 standard model and vision projector. Capacity recommendations are not speed measurements. Preserve publisher notices.', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'),
+
     'qwen36-moe-q3': ('Apache-2.0', 'Optional experimental native model; review publisher terms and preserve notices. Never selected automatically.', 'https://huggingface.co/Qwen/Qwen3.6-35B-A3B'),
     'glm53-flash-iq2xxs': ('MIT', 'Optional experimental native model; review publisher terms and preserve notices. Never selected automatically.', 'https://huggingface.co/zai-org/GLM-5.3-Flash'),
     'qwen-image-edit-2511-lightning': ('Apache-2.0', 'Optional Qwen 2511, shared encoder/VAE and Lightning adapter. Review all publisher terms; preserve notices. These weights are not included in the harness download. Qwen: https://huggingface.co/Qwen/Qwen-Image-Edit-2511#license-agreement ; Lightning: https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning', 'https://huggingface.co/Qwen/Qwen-Image-Edit-2511#license-agreement'),

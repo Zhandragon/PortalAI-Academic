@@ -346,6 +346,10 @@ def select_model(root: Path, hardware: dict, backend: dict, policy: dict) -> dic
     from native_streaming import placement, weight_bytes
     accepted, rejected = [], []
     for model in policy["models"]:
+        from qwen4_policy import is_qwen4, recommend
+        if selection == 'auto' and is_qwen4(model) and not recommend(hardware, backend)['automatic_candidate']:
+            rejected.append({'id': model['id'], 'reason': 'Qwen4 automatic selection requires a dedicated 24 GB CUDA GPU and at least 32 GB-class system RAM; manual admission remains available.'})
+            continue
         if selection == "auto" and model not in automatic_models(policy):
             rejected.append({"id": model["id"], "reason": "explicit model selection required"})
             continue
@@ -369,6 +373,8 @@ def select_model(root: Path, hardware: dict, backend: dict, policy: dict) -> dic
             rejected.append({'id': model['id'], 'reason': str(exc)})
             continue
         context = min(requested_context, int(model.get("max_context_tokens", 32768)))
+        from qwen4_policy import context_limit
+        context = context_limit(model, context, hardware, backend, policy.get('memory_mode', 'auto'))
         contexts = [context]
         if selection == "auto" and model.get("cpu_auto", False):
             contexts.extend(c for c in (4096, 2048) if c < context)

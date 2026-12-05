@@ -99,7 +99,9 @@ def describe(model: dict) -> str:
     route = {'gpu': 'Full GPU residency', 'shared': 'Shared/unified memory',
              'hybrid': 'GPU + RAM offload', 'cpu': 'CPU + RAM', 'expert-cache': 'GPU expert cache + RAM/file tiers'}.get(model.get('memory_route'), 'Memory estimate')
     text = f"{route}; RAM {model.get('estimated_ram_bytes', 0)/1024**3:.1f} GiB, GPU {model.get('estimated_gpu_bytes', 0)/1024**3:.1f} GiB."
-    return text + (' ' + model['memory_warning'] if model.get('memory_warning') else '') + (' ' + model['engine_note'] if model.get('engine_note') else '')
+    if model.get('lazy_ple_bytes'):
+        text += f" Embedding table {model['lazy_ple_bytes']/1024**3:.1f} GiB read on demand; mapped pages are reclaimable."
+    return text + (' ' + model['memory_warning'] if model.get('memory_warning') else '') + (' ' + model['engine_note'] if model.get('engine_note') else '') + (' ' + model['hardware_recommendation'] if model.get('hardware_recommendation') else '')
 
 
 def io_lower_bound(bytes_per_token: int, read_bytes_per_second: float, output_tokens=512) -> dict:

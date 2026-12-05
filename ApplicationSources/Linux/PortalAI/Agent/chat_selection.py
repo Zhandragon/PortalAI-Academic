@@ -7,12 +7,13 @@ TIERS = {
     'balanced': {'standard': ('qwen4-q4',), 'uncensored': ('qwen4-abliterated-q4',)},
     'deep': {'standard': ('qwen27-standard-q4', 'qwen36-moe-q3', 'glm53-flash-iq2xxs'), 'uncensored': ('qwen27-q4', 'qwen27-q5', 'glm53-flash-abliterated-q2xl')},
 }
-SIZE_LEVELS = ('fast', 'balanced', 'deep', 'moe', 'glm')
+SIZE_LEVELS = ('fast', 'balanced', 'deep', 'moe', 'qwen4', 'glm')
 SIZE_LABELS = {'fast': 'Fast · 1.7B', 'balanced': 'Balanced · 4B', 'deep': 'Deep · 27B',
-               'moe': 'Qwen MoE · 35B-A3B', 'glm': 'GLM 5.3 Flash'}
+               'moe': 'Qwen 3.6 MoE · 35B-A3B', 'qwen4': 'Qwen4 · 35B-A3B', 'glm': 'GLM 5.3 Flash'}
 
 
 def size_for_model(selection):
+    if selection in ('qwen4-moe-standard-q4', 'qwen4-moe-abliterated-q4'): return 'qwen4'
     if selection in ('glm53-flash-iq2xxs', 'glm53-flash-abliterated-q2xl'): return 'glm'
     if selection == 'qwen36-moe-q3': return 'moe'
     return tier_for_model(selection)
@@ -24,6 +25,7 @@ def effort_for_size(size):
 
 
 def tier_for_model(selection):
+    if selection in ('qwen4-moe-standard-q4', 'qwen4-moe-abliterated-q4'): return 'deep'
     return next((tier for tier, variants in TIERS.items()
                  if any(selection in ids for ids in variants.values())), None)
 
@@ -56,6 +58,8 @@ def choice_changes(root, policy, *, level=None, uncensored=None, selection=None)
             candidates = (preferred,) if uncensored is not None else (preferred, 'glm53-flash-abliterated-q2xl', 'glm53-flash-iq2xxs')
         elif level == 'moe':
             candidates = () if uncensored else ('qwen36-moe-q3',)
+        elif level == 'qwen4':
+            candidates = ('qwen4-moe-abliterated-q4' if variant == 'uncensored' else 'qwen4-moe-standard-q4',)
         else:
             candidates = tuple(m for m in TIERS[level][variant] if size_for_model(m) == level)
         if current in candidates: candidates = (current,) + tuple(m for m in candidates if m != current)

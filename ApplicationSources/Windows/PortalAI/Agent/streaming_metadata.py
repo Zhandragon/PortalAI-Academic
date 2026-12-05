@@ -87,6 +87,7 @@ def summarize(path):
     if not 0<=blocks<=4096 or not 0<=nextn<=min(blocks,64):raise ValueError('Invalid prediction-layer metadata')
     mtp_rows=[row for row in all_rows if any(row['name'].startswith('blk.'+str(i)+'.') for i in range(max(0,blocks-nextn),blocks))] if nextn else []
     return {'architecture':architecture,'metadata':values[0]['metadata'],
+            'lazy_ple_bytes':sum(row['bytes'] for row in all_rows if row['name']=='per_layer_token_embd.weight') if architecture=='qwen4exp' else 0,
             'mtp_present':bool(nextn and any('.nextn.eh_proj.' in row['name'] for row in mtp_rows)),
             'mtp_bytes':sum(row['bytes'] for row in mtp_rows),
             **{key:sum(v[key] for v in values) for key in ('file_bytes','expert_bytes','non_expert_bytes')},

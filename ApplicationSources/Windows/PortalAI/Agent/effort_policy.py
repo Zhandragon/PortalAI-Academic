@@ -154,6 +154,10 @@ def _model_for(level: str, root: Path, hardware: dict, backend: dict, cfg: dict)
         'qwen27-standard-q4', 'qwen4-q4', 'qwen1.7-q8')
     alternate = ('qwen1.7-abliterated-q8', 'qwen4-abliterated-q4') if level == 'fast' else ('qwen4-abliterated-q4', 'qwen1.7-abliterated-q8') if level == 'balanced' else (
         'qwen27-q4', 'qwen27-q5', 'qwen4-abliterated-q4', 'qwen1.7-abliterated-q8')
+    from qwen4_policy import recommend
+    if level == 'deep' and recommend(hardware, backend)['automatic_candidate']:
+        standard = ('qwen4-moe-standard-q4',) + standard
+        alternate = ('qwen4-moe-abliterated-q4',) + alternate
     eligible = {m['id'] for m in runtime.automatic_models(cfg)}
     wanted = tuple(m for m in ((alternate + standard) if cfg.get('variant_preference') == 'uncensored'
                               else standard) if m in eligible)

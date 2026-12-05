@@ -1,0 +1,61 @@
+PortalAI r93 - Qwen4 optional desktop pair
+
+Qwen4 35B-A3B Q4_K_M is available as a standard model and, in Full,
+an abliterated partner. Its 20B-parameter embedding table is read on demand;
+download size is not the amount of permanently resident GPU memory.
+Both vision projectors are pinned alongside their matching weights.
+The complete Full pair requires 70,422,770,528 bytes before runtime and
+filesystem overhead. Downloads remain optional and require license review.
+
+Hardware recommendations
+RTX 3090 with 32 GB system RAM: Q4_K_M, Auto loading, up to 8,192 context.
+RTX 4090 with 64 GB system RAM: Q4_K_M, Auto loading, up to 16,384 context.
+These are capacity recommendations, not measured speed claims. A fresh check
+of free dedicated VRAM and available system RAM still admits every load.
+Explicit lower context limits are respected. Shared GPU memory does not
+qualify as dedicated 24 GB VRAM. Smaller systems retain their existing tiers.
+Automatic Deep can prefer Qwen4 on the target hardware when it is installed;
+an explicit model selection remains pinned. Slow routes retain their session
+confirmation, memory reserves, cancellation and owned-process checks.
+
+Controls
+Settings > Chat model and memory and Chat's main-tab effort control share the
+same saved model, variant and loading choices. Changes in either view update
+the other. The six model positions are 1.7B, 4B, 27B, Qwen 3.6 MoE, Qwen4,
+and GLM 5.3 Flash. The three largest positions use Deep reasoning budgets.
+Academic only offers the standard model and rejects excluded variants.
+
+Native engine
+Qwen4 uses the separately installed Runtime/NativeQwen4 engine, pinned to
+llama.cpp b12973 with PortalAI's independent expert-cache implementation.
+Previous engines remain available for existing models. Streaming v2 settings
+remain opt-in. Its bounded cache, asynchronous prefetch, prefill and CPU/GPU
+expert sharing apply subject to memory admission. Qwen4 MTP is not enabled:
+it requires a separately validated draft model and memory contract.
+Fully loaded mode does not claim disk-backed embedding rows are resident.
+
+Model provenance
+Standard: ggml-org/Qwen4-35B-A3B-GGUF
+Revision: 06c1bf24df22f0045948928730f4ac8169a81f30
+Abliterated: OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF
+Revision: 81a0b3d826fcfb27cdc3a04ee91df94218a451d7
+Base model: https://huggingface.co/Qwen/Qwen4-35B-A3B
+Both distributions declare Apache-2.0. Preserve their publisher notices.
+Catalogs pin every weight and projector by revision, byte count and SHA-256.
+No model repository Python or pickle checkpoint is executed.
+
+Scope and validation
+Qwen4 and all new native acceleration routes remain experimental. Policy,
+GUI, installer and native arithmetic checks are reported separately from
+physical model inference. This Aoostar has AMD integrated graphics; it cannot
+establish 3090/4090 throughput or full cross-platform inference acceptance.
+See the accompanying validation report for the actual checks completed.
+No smaller official Qwen4 family has been verified for this release. Existing
+1.7B/4B and vision companions are retained because they serve smaller hosts.
+
+Recovery
+Close PortalAI normally before updating. Preserve each drive's application
+recovery backup and personal data. Existing GLM/Qwen weights and saved choices
+are not overwritten by the application installer. Runtime packages install
+beside previous engines. The Qwen4 models require their matching new engine;
+select an older installed model to return to its previous engine.
