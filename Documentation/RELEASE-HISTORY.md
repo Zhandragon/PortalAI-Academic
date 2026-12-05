@@ -1,5 +1,9 @@
 # Release history and tracked changes
 
+## 2026-12-05 — r94 / bundle15
+
+Context provenance and qualifier preservation, pre-dispatch tool-schema validation and bounded correction, faster advisory hardware-fit scans, tour redraw reuse and the slow-model dialog fix. Small online installers reuse pinned shared dependencies and retain optional models/companions. [Details and limitations](RELEASE-r94.txt).
+
 - [r93: Qwen4 standard/alternate models, hardware tiers and synchronized MoE streaming controls](RELEASE-r93.txt) · [Validation and physical-inference limits](VALIDATION-r93.json)
 
 - r92: optional, disabled-by-default independent streaming acceleration; [controls, rollback and pending hardware acceptance](RELEASE-r92.txt).

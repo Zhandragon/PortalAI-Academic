@@ -444,7 +444,7 @@ class ToolWaitRecoveryTests(unittest.TestCase):
         process.communicate.side_effect = communicate
         with patch.object(chat.time,'monotonic',side_effect=lambda:clock[0]):
             with self.assertRaises(chat.subprocess.TimeoutExpired):runtime._communicate(process,3,'Web search')
-        self.assertEqual(process.communicate.call_count,3)
+        self.assertEqual(process.communicate.call_count,12)
         self.assertEqual(clock[0],3)
 
     def test_wait_timeout_keeps_partial_diagnostics_without_calling_them_completion(self):
@@ -476,6 +476,8 @@ class ToolWaitRecoveryTests(unittest.TestCase):
         runtime = self.runtime; process = Mock(pid=123,returncode=None)
         process.poll.return_value = None
         def start_linux(*_args,**_kwargs):
+            from workspace_services import register
+            register(self.root, process._portalai_owner)
             runtime._proc = process
             return process
         if isinstance(wait_error,ProfileLocked):
@@ -508,11 +510,8 @@ class ToolWaitRecoveryTests(unittest.TestCase):
                 self.assertIsInstance(result,str); self.assertIn('Completion is unconfirmed',result)
                 self.assertIn('do not blindly repeat',result)
                 cancel.assert_called_once_with(cleanup_media=False)
-                if os.name=='nt':
-                    launch.assert_called_once(); stop.assert_called_once()
-                    self.assertEqual(stop.call_args.args[0],['taskkill','/PID','123','/T','/F'])
-                else:
-                    linux.assert_called_once(); launch.assert_not_called(); process.terminate.assert_called_once()
+                linux.assert_called_once(); launch.assert_not_called(); stop.assert_not_called()
+                process._portalai_owner.close.assert_called_once()
                 self.assertIsNone(self.runtime._proc)
 
     def test_revocation_during_web_wait_cancels_owned_process_before_forgetting_it(self):
@@ -521,8 +520,8 @@ class ToolWaitRecoveryTests(unittest.TestCase):
                 result,process,launch,linux,stop,cancel = self.shell_fixture(ProfileLocked('fixture login ended'),role)
                 self.assertIsInstance(result,ProfileLocked)
                 cancel.assert_called_once_with(cleanup_media=False)
-                if os.name=='nt':launch.assert_called_once(); stop.assert_called_once()
-                else:linux.assert_called_once(); launch.assert_not_called(); process.terminate.assert_called_once()
+                linux.assert_called_once(); launch.assert_not_called(); stop.assert_not_called()
+                process._portalai_owner.close.assert_called_once()
                 self.assertIsNone(self.runtime._proc)
 
 

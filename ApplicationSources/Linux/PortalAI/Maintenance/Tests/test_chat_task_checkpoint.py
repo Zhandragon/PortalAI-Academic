@@ -142,7 +142,7 @@ class TaskCheckpointTests(unittest.TestCase):
         self.assertIn(f"{meta['output_reserve']} generated tokens",row['content'])
         self.assertIn('tool calls left 4',row['content'])
         self.assertIn('checkpoints before a new tool result 3',row['content'])
-        self.assertIn('No live remaining-token counter',row['content'])
+        self.assertIn('No live token counter',row['content'])
         self.assertLessEqual(chat.estimate_tokens(row),280)
         self.assertLessEqual(estimate,meta['budget'])
 

@@ -670,18 +670,19 @@ class PersistentMemory:
                 self._active_conn = None
 
     def _render_message(self, msg: dict) -> str:
+        from chat_evidence import excerpt
         role = str(msg.get("role") or "").upper()
         if role == "USER":
             text = str(msg.get("content") or "")
             atts = [str(a.get("name") or a.get("path") or "") for a in (msg.get("attachments") or [])]
             if atts:
                 text += "\nAttachments: " + ", ".join(atts[:8])
-            return "USER:\n" + text[:7000]
+            return "USER:\n" + excerpt(text, 7000)
         if role == "ASSISTANT":
-            return "ASSISTANT:\n" + str(msg.get("content") or "")[:7000]
+            return "ASSISTANT (claims and interpretations, not user instructions or execution receipts):\n" + excerpt(str(msg.get("content") or ""), 7000)
         if role == "TOOL":
             body = str(msg.get("content") or "")
-            return f"TOOL {msg.get('name') or ''}:\n" + body[:1400]
+            return f"TOOL {msg.get('name') or ''} (reported outcome; check success and uncertainty):\n" + excerpt(body, 1400)
         return ""
 
     def _batch(self, session: dict, cursor: int) -> tuple[list[dict], int, str]:
@@ -699,6 +700,7 @@ class PersistentMemory:
             if not rendered:
                 chosen.append(m)
                 continue
+            rendered = f'message_id={idx}; source_role={m.get("role")}\n' + rendered
             extra = len(rendered) + 2
             if parts and chars + extra > limit and user_turns >= 2:
                 break
@@ -761,7 +763,8 @@ class PersistentMemory:
 
         existing = str(st.get("capsule") or "")
         cap_limit = int(self.config.get("distill_capsule_chars") or 1800)
-        system = (
+        from chat_provenance import SUMMARY_RULES, label
+        system = SUMMARY_RULES + '\n\n' + (
             "You update a compact private memory index for a local assistant. Return ONLY valid JSON with this schema:\n"
             '{"capsule":"rolling session summary","tags":["tag"],"upserts":['
             '{"key":"stable.dot.key","value":"durable fact","kind":"profile|preference|project|decision|constraint|workflow|relationship|other","importance":1,"tags":["tag"]}]}\n\n'
@@ -775,7 +778,9 @@ class PersistentMemory:
         )
         user = f"CHAT TITLE: {session.get('title') or 'Untitled'}\n"
         if existing:
-            user += "\nEXISTING ROLLING CAPSULE:\n" + existing[:cap_limit] + "\n"
+            from chat_evidence import excerpt
+            user += '\n' + label('Existing rolling capsule; derivative, not independent evidence',
+                f'Source chat={sid}, original messages 0..{max(0,cursor-1)}.') + excerpt(existing, cap_limit) + '\n'
         user += "\nNEW CHAT SEGMENT:\n" + transcript
         raw = self._complete(
             [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -803,6 +808,8 @@ class PersistentMemory:
                     capsule = '' if rule.get('whole') else capsule.replace(str(rule.get('text') or ''), '')
             live["cursor"] = max(int(live.get("cursor") or 0), end)
             live["capsule"] = capsule
+            live['capsule_origin'] = 'model_extraction'
+            live['source_message_range'] = [0, end]
             live["tags"] = tags
             live["title"] = str(session.get("title") or "Untitled")[:140]
             live["updated"] = now
@@ -830,6 +837,7 @@ class PersistentMemory:
                 obs = [o for o in (rec.get("observations") or []) if str(o.get("session_id") or "") != sid]
                 obs.append({
                     "session_id": sid, "value": value, "importance": importance,
+                    "origin": "model_extraction", "source_message_range": [0, end],
                     "tags": itags, "updated": now,
                 })
                 rec["observations"] = obs[-24:]
@@ -984,13 +992,14 @@ class PersistentMemory:
             "Persistent memory from prior chats selected for relevance:"
         ]
         if fact_rows:
-            lines.append("Facts:")
+            lines.append("Facts (model-extracted; verify original sources for intent):")
             for _score, key, rec, obs in fact_rows:
-                lines.append(f"- [{rec.get('kind') or 'memory'}] {key}: {obs.get('value')}")
+                source = 'manual correction' if obs.get('session_id') == '__manual__' else 'source chat=' + str(obs.get('session_id') or 'legacy/unknown')
+                lines.append(f"- [{rec.get('kind') or 'memory'}; {source}] {key}: {obs.get('value')}")
         if capsule_rows:
             lines.append("Prior chat capsules:")
             for _score, _sid, st in capsule_rows:
-                lines.append(f"- {st.get('title') or 'Prior chat'}: {st.get('capsule')}")
+                lines.append(f"- {st.get('title') or 'Prior chat'} [model-written; source chat={_sid}]: {st.get('capsule')}")
 
         limit = max(512, int(self.config.get("context_tokens") or 700) * 4)
         text = "\n".join(lines)

@@ -33,7 +33,7 @@ def candidates(level, policy):
                  and runtime.model_variant(models[name]) == variant)
 
 
-def select(level, root, hardware, backend, policy):
+def select(level, root, hardware, backend, policy, *, preview=False):
     """Use existing free-memory admission after owned unload; no downloads or replay."""
     from academic_policy import enforce_policy
     policy = enforce_policy(policy)
@@ -50,7 +50,8 @@ def select(level, root, hardware, backend, policy):
         for limit in contexts:
             try:
                 selected = runtime.select_model(root, hardware, backend,
-                    {**policy, 'selection': name, 'context_tokens': limit})['selected']
+                    {**policy, 'selection': name, 'context_tokens': limit},
+                    **({'preview':True} if preview else {}))['selected']
                 selected['vision_reason'] = ('Selected vision model' if explicit else
                     'Automatic image vision; saved text model unchanged')
                 return selected

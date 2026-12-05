@@ -6,7 +6,7 @@ upgrade history. No recipient execution or new runtime acceptance is implied.
 import argparse, ast, copy, hashlib, io, json, math, shutil, subprocess, tarfile
 from pathlib import Path
 
-VERSION='2026.12.04-Desktop-r93'
+VERSION='2026.12.05-Desktop-r94'
 
 def digest(path):
     with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -89,7 +89,7 @@ def build(repo,previous,stage,platform):
         manifest['application'].update(files=len(inventory),payload_bytes=sum(r['bytes'] for r in inventory),payload_sha256=digest(package/'payload.tar.gz'))
     contract=json.loads((package/'upgrade.json').read_text())
     contract['version']=VERSION
-    contract['compatible_versions']=list(dict.fromkeys(contract.get('compatible_versions',[])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92']))
+    contract['compatible_versions']=list(dict.fromkeys(contract.get('compatible_versions',[])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92','2026.12.04-Desktop-r93']))
     manifest['upgrade']=contract
     manifest['followup_queue']={'guide':'Documentation/Followup_Queue_r74.md','current_chat_only':True,'maximum_pending':32,'new_dependencies':False}
     manifest['science_examples']={'guide':'Documentation/Science_Examples_r73.md','native_recipient_acceptance':False,'new_dependencies':False,'matching_workspace_sources_included':True,'updated_members':updated}

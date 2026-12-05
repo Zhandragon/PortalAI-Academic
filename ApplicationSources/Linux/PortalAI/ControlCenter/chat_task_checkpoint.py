@@ -52,13 +52,12 @@ def guidance(output, budget, estimated_input, settings, usage, messages=()):
     return (f'Cycle allowance: {output} generated tokens (thinking + answer/tool call); '
             f'context {budget}, estimated input {estimated_input}; tool calls left {remaining}; '
             f'checkpoints before a new tool result {checkpoint_left}. '
-            'No live remaining-token counter is available while thinking. Choose a useful step that fits; '
-            'reserve room for an answer or chat_checkpoint. At a completed step or before a long reasoning phase, '
+            'No live token counter. Reserve room for an answer/checkpoint; after a completed step or before long reasoning, '
             'call chat_checkpoint alone with concise progress, next step and uncertainties. '
             'evidence_ids is optional; cite only applicable saved message IDs, or omit it. '
             'Recent valid saved result IDs: '+evidence_catalog(messages)+'. '
-            'Record outcomes, '
-            'not private reasoning. The host saves/compacts it and automatically starts the next cycle of this '
+            'Keep user-stated constraints separate from assumptions; retain negations and conditions. Record tool-reported outcomes, '
+            'not private reasoning. The host saves/compacts and continues this '
             'same task. Answer when done; report a real blocker. Stop/logout end continuation. '
             'Checkpoints never reset tool limits or authorize/replay actions; repeated idle checkpoints stop.')
 
@@ -88,10 +87,11 @@ class Cycle:
 
 def commit(session, start, note, budget):
     from chat_working_memory import evidence_lines, fingerprint, safe_boundaries
+    from chat_provenance import label, user_sources
     messages=session['messages'];end=len(messages)
     if not 0<=start<end or messages[start].get('role')!='user' or end not in safe_boundaries(messages,start+1,end):
         raise RuntimeError('Checkpoint boundary contains an unfinished tool batch')
-    summary=('Model-written task checkpoint (fallible; not evidence of actions):\n'+note['summary']+
+    summary=(label('Model-written task checkpoint; not evidence of actions',f'Original request: message_id={start}.')+note['summary']+
              '\nNext step (proposal): '+note['next_step']+'\nUncertain/blocked: '+(note['uncertainty'] or 'None reported; verify results.')+
              '\nReferenced saved tool messages: '+json.dumps(note['evidence_ids']))
     # Leave the checkpoint call/result pair visible so the model receives the
@@ -99,5 +99,6 @@ def commit(session, start, note, budget):
     cursor=end-2
     record={'cursor':cursor,'summary':summary,
             'evidence':evidence_lines(messages,start+1,cursor,max_chars=min(2200,max(600,budget//4))),
-            'fingerprint':fingerprint(messages,start,cursor),'model_requested':True}
+            'fingerprint':fingerprint(messages,start,cursor),'model_requested':True,
+            'summary_origin':'model','user_sources':user_sources(messages,start,cursor)}
     return record

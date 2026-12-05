@@ -298,6 +298,22 @@ def classify_text_tool_call(content, *, tool_names=(), request="") -> str | None
     return None
 
 
+def classify_tool_format_failure(content, *, tool_names=(), request=''):
+    kind=classify_text_tool_call(content,tool_names=tool_names,request=request)
+    if kind:return kind
+    if not isinstance(content,str) or len(content.encode('utf-8',errors='replace'))>MAX_ENVELOPE_BYTES or requests_protocol_example(request):return None
+    text=content.strip()
+    # Recognize only an explicit whole tool envelope. Never extract arguments,
+    # reinterpret prose/code, or turn malformed text into an executable call.
+    tagged=re.fullmatch(r'<tool_call>\s*(.*?)\s*</tool_call>',text,re.S)
+    if tagged and not any(marker in text.upper() for marker in ('<!DOCTYPE','<!ENTITY','<?XML')):
+        body=tagged.group(1)
+        if (re.match(r'<function=[A-Za-z_]',body) or
+                re.match(r'\{\s*"(?:name|function)"\s*:',body)):
+            return 'malformed-tool-envelope'
+    return None
+
+
 def correction_message(tool_names=()) -> dict:
     """A bounded inference-only correction; no serialized command is copied."""
     names = sorted({name for name in tool_names if isinstance(name, str) and re.fullmatch(_NAME, name)})

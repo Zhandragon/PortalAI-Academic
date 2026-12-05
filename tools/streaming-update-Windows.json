@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.04-Desktop-r93",
+  "version": "2026.12.05-Desktop-r94",
   "status": "experimental-opt-in",
   "files": [
     {
@@ -18,9 +18,14 @@
       "sha256": "9230f3214e994d0e6de20f11d700709e26d2efe9903b81e5dc50610e750e0601"
     },
     {
+      "path": "Agent/chat_vision_policy.py",
+      "bytes": 3378,
+      "sha256": "3c51fac63de7ae3d1c3248646fe366c66ff522e37dcf74bc7294bd4341c89da3"
+    },
+    {
       "path": "Agent/effort_policy.py",
-      "bytes": 21496,
-      "sha256": "117c9010e263f9a74f12dd2898e283d2308ca7b59ae7497a482f5530988c07a5"
+      "bytes": 21699,
+      "sha256": "e00b502c1ab97027530afa6710502e0ea5ca93fa06556ebecc68cd8d06d6225d"
     },
     {
       "path": "Agent/linux_lifecycle.py",
@@ -59,8 +64,8 @@
     },
     {
       "path": "Agent/runtime_policy.py",
-      "bytes": 26816,
-      "sha256": "578a2c90abbe96e1f14d498a7b674111df74aca60e155a4308db5fd6c888f901"
+      "bytes": 27169,
+      "sha256": "5b747bd68129fa9b89970ee4431f8d34141eabc31a7b4a6bda7817758caeefa6"
     },
     {
       "path": "Agent/service_manager.py",
@@ -79,8 +84,8 @@
     },
     {
       "path": "Agent/streaming_engine.py",
-      "bytes": 12102,
-      "sha256": "13261dc3352c8d7019577c077b141217c6c9ec04521d698d5abea1c530637ec2"
+      "bytes": 12893,
+      "sha256": "62bbabe04a3e42f7b50b021b06dddf41d7feb73fcca57b2022af70ad0ba3f524"
     },
     {
       "path": "Agent/streaming_host_memory.py",
@@ -114,8 +119,23 @@
     },
     {
       "path": "ControlCenter/PortableAI_GUI.py",
-      "bytes": 238776,
-      "sha256": "1f0f49cc6c34bdffbe3c215df8e31bda940f7da87214b9fc2cd4e5de666816ae"
+      "bytes": 238896,
+      "sha256": "dee1c8f29c7cad1d05da26af5b75bdaed2e89589f58b52af8b375f38946bc5e9"
+    },
+    {
+      "path": "ControlCenter/account_presentation.py",
+      "bytes": 13017,
+      "sha256": "d63b825dc17dfc080878b302ee242e7fae526deb1436e18976472d50b3bd45fd"
+    },
+    {
+      "path": "ControlCenter/account_ui.py",
+      "bytes": 51742,
+      "sha256": "30e3fb1398ef1d4ed6c79a22a05bd97c780d5871022345be8380c9bdb049a58a"
+    },
+    {
+      "path": "ControlCenter/app_tour.py",
+      "bytes": 7109,
+      "sha256": "a0feb5cb5e6c788330a59bce5ff2a91360f3e88e51f29d3f9aed306d7afc5874"
     },
     {
       "path": "ControlCenter/bundle_inventory.py",
@@ -124,13 +144,33 @@
     },
     {
       "path": "ControlCenter/chat_effort_ui.py",
-      "bytes": 35574,
-      "sha256": "7f019f0215a270fef1ab9a1b5721f876d7926d6f2743e21e6f8f579c792afed8"
+      "bytes": 36041,
+      "sha256": "7c4078e495eea03fd7cf9d19f7377fb205fb8da1728a339459652790f7e7382f"
     },
     {
       "path": "ControlCenter/chat_progress.py",
       "bytes": 12173,
       "sha256": "f8761a0bbc80d38642a53ef289ab14e68cb358f5560c0be4981b54599c5266cd"
+    },
+    {
+      "path": "ControlCenter/chat_provenance.py",
+      "bytes": 4623,
+      "sha256": "d72f073cf03b059e26679562cbe2f144917c8f7eed1f2fe61665a2ffe93b0461"
+    },
+    {
+      "path": "ControlCenter/chat_task_checkpoint.py",
+      "bytes": 6545,
+      "sha256": "90933a3d435e3b5997f24e24e3a2ff484d1f47ab5215c32f34f65800e3483691"
+    },
+    {
+      "path": "ControlCenter/chat_working_memory.py",
+      "bytes": 12923,
+      "sha256": "cab000dc285c08a2eccde6449c14ca727e737c35bbc7c2069c162f84cfc58eba"
+    },
+    {
+      "path": "ControlCenter/modal_guard.py",
+      "bytes": 6219,
+      "sha256": "a26b4adc154b709bf5f27855bcfccb6e7636ddc62663c4399f66055a06ac55ba"
     },
     {
       "path": "ControlCenter/model_loading_ui.py",
@@ -139,23 +179,38 @@
     },
     {
       "path": "ControlCenter/native_chat.py",
-      "bytes": 414525,
-      "sha256": "1a0da90c6897081da9c75bd6487b68fc317e48dfc36f706d3dbc44a5b37400c4"
+      "bytes": 419915,
+      "sha256": "58121e33a7fa67666c1e60cbf7ad626d98943ddb1b2ea294f73e6076d372ad0c"
+    },
+    {
+      "path": "ControlCenter/persistent_memory.py",
+      "bytes": 47107,
+      "sha256": "f9713545110f033a5a951d7a422a4f061be32a015e3c94619b121946fe33f2bd"
     },
     {
       "path": "ControlCenter/release_version.py",
       "bytes": 89,
-      "sha256": "757ba5c5644ca911271a707a6f955cec3c1db6b5e9dcbd528af7cfc8a6b819ce"
+      "sha256": "3438f2752577fd38268fb1668602ae63c29c8cf1fba9f20a378acc148872f7ce"
     },
     {
       "path": "ControlCenter/settings_page.py",
-      "bytes": 34197,
-      "sha256": "674209f94b4b30b419857ad74132e07326a40ed7ce36049d1baea00875528dca"
+      "bytes": 34277,
+      "sha256": "be62b94b812d8e9957650ccd67ccffe5f50b6c575632a9f4432432c88fd47d7e"
     },
     {
       "path": "ControlCenter/streaming_acceleration_ui.py",
       "bytes": 4967,
       "sha256": "0403e63624b957f950cf83ed5adb784c5aceea68b14d5438f3a7dfc7c2ca3671"
+    },
+    {
+      "path": "ControlCenter/tool_protocol.py",
+      "bytes": 16316,
+      "sha256": "7b3447c455fdeb01767a50bdbb3700c976600b3dc7e2b7e0a2234536e6002b32"
+    },
+    {
+      "path": "ControlCenter/tool_schema.py",
+      "bytes": 6680,
+      "sha256": "8cfb52e3ba21e9f9d9275cadd3f7399de6cde8c1e5466e0b078868863ced3fbf"
     },
     {
       "path": "Documentation/Chat_Loading_r90.txt",
@@ -171,6 +226,11 @@
       "path": "Documentation/GLM_Variants_r89.txt",
       "bytes": 1418,
       "sha256": "16f48dedda6fa2f56d837eac36859b50f1161782821bb18826830abab049fd7d"
+    },
+    {
+      "path": "Documentation/Harness_r94.txt",
+      "bytes": 2674,
+      "sha256": "c1822f6db9f0863022a4d40b7884cf649a8a37f8f2ba8bd9a320df05b3b4f983"
     },
     {
       "path": "Documentation/LIVE-TESTS-r92.txt",
@@ -208,9 +268,19 @@
       "sha256": "46c5ca03bdd12f632b1b554cb472b1e8d13328ac64b2fed265967a92cbd26fc6"
     },
     {
+      "path": "Maintenance/Tests/test_chat_compact_discovery.py",
+      "bytes": 8810,
+      "sha256": "a38f004c2c63f50aec100b8eb9803ddd1709df74677f542658e165f4fd855d04"
+    },
+    {
+      "path": "Maintenance/Tests/test_chat_compaction_retry.py",
+      "bytes": 4626,
+      "sha256": "412abc40109de7781ef3798d12327040cf3c8dc7bfd82b614dea53709572afda"
+    },
+    {
       "path": "Maintenance/Tests/test_chat_completion_recovery.py",
-      "bytes": 30616,
-      "sha256": "921de85310c6049a3cc7cf707b4d5171420067a3684d7aed680ff2a4931435f0"
+      "bytes": 30507,
+      "sha256": "0bdf2d60903fb396ab865400fccf9c1b32688e9e0a7f9ce1a354a15bef85869f"
     },
     {
       "path": "Maintenance/Tests/test_chat_effort_ui.py",
@@ -233,6 +303,11 @@
       "sha256": "5eabbc4df103108b02d4aecb0a275229d0130423a119c80d72452600e6c3428b"
     },
     {
+      "path": "Maintenance/Tests/test_chat_task_checkpoint.py",
+      "bytes": 8520,
+      "sha256": "847982ecd2c1961ece83ed6eb2682029eb8b504491a86fbda53ab6d4265e08c8"
+    },
+    {
       "path": "Maintenance/Tests/test_effort_policy.py",
       "bytes": 15687,
       "sha256": "71a8d00bec22c98a6d520042933a87d4521f0d7ca07f06529f93de9a44323499"
@@ -241,6 +316,16 @@
       "path": "Maintenance/Tests/test_glm_variants.py",
       "bytes": 7733,
       "sha256": "5012ff7be709d75d4ec42d0abaf8676621396ec50ad30e2ea3ab2ba7ee85e8ca"
+    },
+    {
+      "path": "Maintenance/Tests/test_hardware_preview.py",
+      "bytes": 3143,
+      "sha256": "74eba9d65b62d037e695ccc59871ae747712a8f11ce5364caeb74cc94e90ad39"
+    },
+    {
+      "path": "Maintenance/Tests/test_harness_provenance.py",
+      "bytes": 5959,
+      "sha256": "83181ad5114b5178c79647c877be88786f2ace8ec46b60fc106c5cdd08bf26f4"
     },
     {
       "path": "Maintenance/Tests/test_metal_memory.py",
@@ -306,6 +391,26 @@
       "path": "Maintenance/Tests/test_streaming_metadata.py",
       "bytes": 3291,
       "sha256": "11916a6fc8dcfbbbf18237b8369d1712e03983e32b32b42fd568038eb761eedb"
+    },
+    {
+      "path": "Maintenance/Tests/test_tool_protocol.py",
+      "bytes": 9700,
+      "sha256": "4782aea638799b8de8ce45538df00e27d6d299c038e4d06e064f97258e7b2cad"
+    },
+    {
+      "path": "Maintenance/Tests/test_tool_protocol_recovery.py",
+      "bytes": 12016,
+      "sha256": "dbc95709be9ae0ac2814535bff0c8bacb60e8bc90c87f68f42aa7b7e3756c10f"
+    },
+    {
+      "path": "Maintenance/Tests/test_tool_schema.py",
+      "bytes": 5475,
+      "sha256": "49d7a997ebfe63e3929ddbdb8bea4be1756d2856d03fcf8b9bc9ee00261ceb12"
+    },
+    {
+      "path": "Maintenance/Tests/test_tour_responsiveness_tk.py",
+      "bytes": 4106,
+      "sha256": "188dd96684f76b9256b264cdc181047dbbf1b8cfa1d80f6dc2611b755607ca40"
     },
     {
       "path": "Maintenance/Tests/test_vulkan_hardware.py",

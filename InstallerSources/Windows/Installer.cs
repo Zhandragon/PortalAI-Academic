@@ -39,7 +39,7 @@ internal static class Program {
         string root = Path.Combine(Package, ".PortalAI-installer-" + Guid.NewGuid().ToString("N"));
         if (Directory.Exists(root) || File.Exists(root)) throw new IOException("Installer work folder already exists.");
         Directory.CreateDirectory(root);
-        using (Stream resource = Assembly.GetExecutingAssembly().GetManifestResourceStream("python-bootstrap.zip"))
+        using (Stream resource = Assembly.GetExecutingAssembly().GetManifestResourceStream("python-bootstrap.zip") ?? BootstrapRuntime.Open(Package))
         using (ZipArchive zip = new ZipArchive(resource, ZipArchiveMode.Read)) {
             foreach (ZipArchiveEntry entry in zip.Entries) {
                 string path = Path.GetFullPath(Path.Combine(root, entry.FullName));

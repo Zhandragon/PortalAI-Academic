@@ -12,7 +12,7 @@ import shutil
 
 HERE = Path(__file__).resolve().parent
 
-def build(bootstrap, output):
+def build(bootstrap, output, embed_bootstrap=False):
     bootstrap = Path(bootstrap).resolve()
     output = Path(output).resolve()
     if output.exists():
@@ -25,7 +25,7 @@ def build(bootstrap, output):
                     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
                     '/reference:System.Web.Extensions.dll', '/reference:System.IO.Compression.dll',
                     '/reference:System.IO.Compression.FileSystem.dll',
-                    f'/resource:{bootstrap},python-bootstrap.zip',
+                    *([f'/resource:{bootstrap},python-bootstrap.zip'] if embed_bootstrap else []),
                     f'/resource:{HERE / "installer_core.py"},installer_core.py',
                     f'/resource:{HERE / "engine_cli.py"},engine_cli.py',
                     f'/resource:{HERE / "model_choices.py"},model_choices.py',
@@ -33,7 +33,7 @@ def build(bootstrap, output):
                     f'/resource:{HERE / "installer_storage.py"},installer_storage.py',
                     f'/resource:{HERE / "portable_update.py"},portable_update.py',
                     f'/resource:{HERE / "suite_installer.py"},suite_installer.py',
-                    f'/resource:{HERE / "abliterator_installer_core.py"},abliterator_installer_core.py', str(HERE / 'Installer.cs'), str(HERE / 'InstallSurvey.cs')],
+                    f'/resource:{HERE / "abliterator_installer_core.py"},abliterator_installer_core.py', str(HERE / 'Installer.cs'), str(HERE / 'InstallSurvey.cs'), str(HERE / 'BootstrapRuntime.cs')],
                    cwd=HERE, check=True)
     return hashlib.sha256(output.read_bytes()).hexdigest()
 

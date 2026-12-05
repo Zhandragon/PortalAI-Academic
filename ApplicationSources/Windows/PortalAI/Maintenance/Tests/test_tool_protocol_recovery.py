@@ -171,10 +171,10 @@ class ToolTextRecoveryTests(unittest.TestCase):
         self.assertEqual(stream.call_count,3);p.tool_runtime.execute.assert_called_once()
         self.assertIn('single format-repair attempt is exhausted',p.session['messages'][-1]['content'])
 
-    def test_invalid_structured_batch_remains_rejected_without_format_retry(self):
+    def test_invalid_structured_batch_gets_one_fresh_correction_and_never_executes(self):
         p=fixture();invalid=call('broken','effect');invalid['function']['arguments']='{broken'
         with patch.object(p,'stream_completion',return_value=('', '', [invalid])) as stream:p.agent_worker('test')
-        stream.assert_called_once();p.tool_runtime.execute.assert_not_called()
+        self.assertEqual(stream.call_count,2);p.tool_runtime.execute.assert_not_called()
 
     def test_fragmented_real_sse_content_is_corrected_to_structured_sse(self):
         p=fixture();actual=call('structured','one safe fixture action')

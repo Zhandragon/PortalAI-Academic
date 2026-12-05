@@ -64,6 +64,10 @@ class ModalGuard:
     def install(self, path):
         try:
             tags = list(self.app.tk.splitlist(self.app.tk.call('bindtags', path)))
+            # A Map event is delivered for each descendant. Rewalking an already
+            # guarded subtree for each event turns navigation into quadratic work.
+            # Inspect actual tags, not just a remembered path: Tk may reuse names.
+            if self.tag in tags and self.tail in tags:return
             tags = [tag for tag in tags if tag not in (self.tag, self.tail)]
             # Preserve widget/class handling, intercept before toplevel/all.
             split = min(2, len(tags))
@@ -93,7 +97,7 @@ class ModalGuard:
             # ttk popdowns are Tcl widgets and use a different toplevel tag.
             self.all_map = self.app.bind_all('<Map>', lambda event:self.install(str(event.widget))
                                            if str(event.widget).startswith(str(self.surface.card)+'.') else None, add='+')
-        self.install(str(self.app))
+        self.install(str(self.app) if first else str(surface.card))
         self.app.grab_set()
         self.focus()
 

@@ -1,39 +1,29 @@
-name: Build current download bundles
+name: Verify minimal online installers
 on:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: current-download-bundles
+  group: current-online-installer-verification
   cancel-in-progress: false
 jobs:
-  bundle:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            tools
-            Documentation/VALIDATION-r93.json
-            InstallerSources/Bundle
-            InstallerSources/Tests
-            InstallerSources/Windows
-            InstallerSources/Models
-            InstallerSources/Linux
+          sparse-checkout: tools
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Rebuild, verify reviewed contents and upload draft
+      - name: Verify published kits and reconstructed application inventories
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/publish_download_bundles_ci.py
+        run: python tools/verify_minimal_release_ci.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: reviewed-bundle14-artifacts
-          path: |
-            build/output/*.zip
-            build/output/*.json
-            build/output/*.txt
-          compression-level: 0
+          name: minimal-online-installer-verification
+          path: build/minimal-verification/verification-results.json
           retention-days: 7

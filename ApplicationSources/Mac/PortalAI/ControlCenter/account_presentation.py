@@ -69,9 +69,10 @@ def lock_account_surfaces(app, colors):
 
 class AccountSurface:
     """Opaque ornate card over an inert dimmed view, below permanent chrome."""
-    def __init__(self, parent, title, colors, *, startup=False):
+    def __init__(self, parent, title, colors, *, startup=False, live_background=False):
         self.app = parent.winfo_toplevel()
         self.startup = startup
+        self.live_background = bool(live_background and not startup)
         login_host = getattr(self.app, '_portalai_login_host', None) if startup else None
         self.full_window = startup and login_host is None
         self.palette = dict(colors)
@@ -83,14 +84,16 @@ class AccountSurface:
             self.previous_focus = None
         self.host = getattr(self.app, '_portalai_login_host', None) or login_host or getattr(self.app, '_portalai_account_host', self.app)
         dialogs = [d for d in getattr(self.app, '_portalai_account_dialogs', ()) if not d.closed]
-        if hasattr(self.app, '_portalai_account_lock_snapshot'):
+        if self.live_background:
+            self.snapshot = None
+        elif hasattr(self.app, '_portalai_account_lock_snapshot'):
             self.snapshot = self.app._portalai_account_lock_snapshot
         elif dialogs:
             self.snapshot = dialogs[0].surface.snapshot
         else:
             self.snapshot = snapshot_host(self.app, self.host, colors)
         self.overlay = tk.Frame(self.app, bg=colors.get('bg', '#EFE8DC'), bd=0, takefocus=0, cursor='arrow')
-        self.backdrop = DimBackdrop(self.overlay, self.snapshot, colors)
+        self.backdrop = None if self.live_background else DimBackdrop(self.overlay, self.snapshot, colors)
         self.card = tk.Frame(self.overlay, bg=colors.get('panel', '#F8F3EA'), bd=0)
         self.border = ConnectedBorder(self.card, colors, radius=18, shine=True, filigree=True)
         self.inset = tk.Frame(self.card, bg=colors.get('panel', '#F8F3EA'))
@@ -162,16 +165,23 @@ class AccountSurface:
             x = self.host.winfo_rootx()-self.app.winfo_rootx()
             y = self.host.winfo_rooty()-self.app.winfo_rooty()
             width = self.host.winfo_width(); height = self.host.winfo_height()
-        self.overlay.place(x=x, y=y, width=max(1,width), height=max(1,height))
+        if not self.live_background:
+            self.overlay.place(x=x, y=y, width=max(1,width), height=max(1,height))
         card_width = min(690 if self.startup else 720, max(1, width-32))
         card_height = min(getattr(self, "preferred_height", 740), max(1, height-28))
-        left, top = self.moved or ((width-card_width)//2, (height-card_height)//2)
+        left, top = self.moved or ((width-card_width-16, height-card_height-16) if self.live_background
+                                  else ((width-card_width)//2, (height-card_height)//2))
         left = max(8, min(left, max(8,width-card_width-8)))
         top = max(8, min(top, max(8,height-card_height-8)))
-        self.card.place(x=left,y=top,width=card_width,height=card_height)
+        self._card_position = (left, top)
+        if self.live_background:
+            self.overlay.place(x=x+left,y=y+top,width=card_width,height=card_height)
+            self.card.place(x=0,y=0,width=card_width,height=card_height)
+        else:
+            self.card.place(x=left,y=top,width=card_width,height=card_height)
 
     def _drag_start(self, event):
-        self._drag = (event.x_root, event.y_root, self.card.winfo_x(), self.card.winfo_y())
+        self._drag = (event.x_root, event.y_root, *getattr(self, '_card_position', (self.card.winfo_x(), self.card.winfo_y())))
 
     def _drag_move(self, event):
         if self._drag is None:return
@@ -191,7 +201,7 @@ class AccountSurface:
         self.overlay.configure(bg=dim_color(colors.get('bg','#202123')))
         self.border.apply_palette(colors)
         self.head_border.apply_palette(colors)
-        self.backdrop.apply_palette(colors)
+        if self.backdrop is not None:self.backdrop.apply_palette(colors)
         style=ttk.Style(self.app)
         # Windows' native read-only field ignores fieldbackground. Reuse Tk's
         # bundled clam field/arrow elements only for these account selectors.
@@ -215,7 +225,7 @@ class AccountSurface:
         for event, binding in (('<Configure>',self._layout_binding),('<Escape>',self._escape_binding)):
             try:self.app.unbind(event,binding)
             except tk.TclError:pass
-        self.backdrop.close()
+        if self.backdrop is not None:self.backdrop.close()
         self.snapshot = None
         self.overlay.destroy()
         dialogs = [d for d in getattr(self.app, '_portalai_account_dialogs', ()) if not d.closed]

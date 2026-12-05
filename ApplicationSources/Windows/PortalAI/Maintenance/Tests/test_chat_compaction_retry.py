@@ -13,7 +13,7 @@ def fixture():
         {'role':'assistant','content':'Observed earlier work.'},
         {'role':'user','content':'Continue the same task.'}]
     p._compact_working_turn=Mock(return_value=False)
-    p._summary_transcript=lambda rows: '\n'.join(m['content'] for m in rows)
+    p._summary_transcript=lambda rows, base_index=0: '\n'.join(m['content'] for m in rows)
     def plan():
         return {'state':p.session['context_state'],'estimated_full':9000,'budget':8192,'soft':7000,
             'groups':[{'start':0,'end':2,'cost':2000,'messages':p.session['messages'][:2]},

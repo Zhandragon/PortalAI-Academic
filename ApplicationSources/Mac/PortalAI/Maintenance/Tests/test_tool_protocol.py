@@ -96,6 +96,11 @@ class TextToolProtocolTests(unittest.TestCase):
 
 
 class ReadOnlyFormatRepairBoundaryTests(unittest.TestCase):
+    def setUp(self):
+        # Prefix classification uses a fixture interpreter, not an installed bundle.
+        runtime=patch('portable_runtime.bootstrap_python',return_value=sys.executable)
+        runtime.start();self.addCleanup(runtime.stop)
+
     def classify(self, command):
         return read_only_tool_attempt('shell', {'command': command}, ROOT)
 

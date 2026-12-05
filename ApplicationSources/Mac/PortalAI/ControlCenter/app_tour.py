@@ -1,5 +1,7 @@
 """Optional, repeatable launcher tour. No downloads, model changes or tool runs."""
 from pathlib import Path
+import queue
+import threading
 import tkinter as tk
 
 STEPS = (
@@ -18,6 +20,7 @@ class AppTour:
         self.app=app; self.colors=colors; self.navigate=navigate; self.selected=selected; self.gate=gate
         self.marker=Path(root)/'Maintenance'/'app-tour-v1.seen'
         self.dialog=None; self.index=0; self.original='welcome'; self.timer=None
+        self._seen=None; self._checking=False; self._remembered=False; self._seen_results=queue.SimpleQueue()
 
     def available(self):
         native=getattr(self.app,'_portalai_native_workflow',None)
@@ -26,15 +29,30 @@ class AppTour:
                 and not any(not d.closed and d is not self.dialog for d in getattr(self.app,'_portalai_account_dialogs',())))
 
     def remember(self):
-        try:
-            self.marker.parent.mkdir(parents=True,exist_ok=True)
-            self.marker.write_text('Tour offered. Repeat from Help.\n',encoding='utf-8')
-        except OSError:
-            pass  # Read-only portable folders still allow the tour and skipping.
+        if self._remembered:return
+        self._remembered=True
+        def save():
+            try:
+                self.marker.parent.mkdir(parents=True,exist_ok=True)
+                self.marker.write_text('Tour offered. Repeat from Help.\n',encoding='utf-8')
+            except OSError:pass
+        threading.Thread(target=save,name='PortalAITourPreference',daemon=True).start()
 
     def offer_when_ready(self):
         self.timer=None
-        if self.marker.exists():return
+        if self._remembered:return
+        if self._seen is None:
+            if not self._checking:
+                self._checking=True
+                def check():
+                    try:seen=self.marker.exists()
+                    except OSError:seen=False
+                    self._seen_results.put(seen)
+                threading.Thread(target=check,name='PortalAITourCheck',daemon=True).start()
+            try:self._seen=self._seen_results.get_nowait()
+            except queue.Empty:
+                self.timer=self.app.after(150,self.offer_when_ready);return
+        if self._seen:return
         if not self.available():
             self.timer=self.app.after(1500,self.offer_when_ready);return
         self.original=self.selected()
@@ -44,9 +62,13 @@ class AppTour:
         self._buttons([('Skip tour',self.close),('Take tour',self.start)])
 
     def _open(self,title):
-        if self.dialog is not None and not self.dialog.closed:self.dialog.close()
+        if self.dialog is not None and not self.dialog.closed:
+            self.dialog.surface.title.configure(text=title)
+            for child in self.dialog.body.winfo_children():child.destroy()
+            self.dialog.buttons.clear()
+            return
         from account_ui import _Dialog
-        self.dialog=_Dialog(self.app,title,self.colors())
+        self.dialog=_Dialog(self.app,title,self.colors(),live_background=True)
         self.dialog.set_close_handler(self.close)
         self.dialog.surface.preferred_height=360
         self.dialog.surface.layout()
@@ -60,12 +82,9 @@ class AppTour:
     def start(self):
         if not self.available():return
         if self.dialog is None or self.dialog.closed:self.original=self.selected()
-        self.remember();self.index=0;self.show()
+        self.remember();self.app._portalai_tour_active=True;self.index=0;self.show()
 
     def show(self):
-        if self.dialog is not None:
-            if not self.dialog.closed:self.dialog.close()
-            self.dialog=None
         page,title,body=STEPS[self.index]
         self.navigate(page)
         self._open('App tour · '+str(self.index+1)+' of '+str(len(STEPS)))
@@ -80,6 +99,7 @@ class AppTour:
 
     def close(self):
         self.remember()
+        self.app._portalai_tour_active=False
         if self.dialog is not None:
             if not self.dialog.closed:self.dialog.close()
             self.dialog=None

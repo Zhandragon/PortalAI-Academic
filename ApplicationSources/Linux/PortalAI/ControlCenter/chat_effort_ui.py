@@ -304,7 +304,12 @@ class ChatEffortControls:
         if self.panel.busy:
             return
         self._probe_serial += 1
+        if getattr(self, '_probe_active', None) is not None:
+            self._probe_pending = True
+            return
         serial = self._probe_serial
+        self._probe_active = serial
+        self._probe_pending = False
         unlocked = self.session_unlocked
         def probe():
             try:
@@ -333,6 +338,12 @@ class ChatEffortControls:
         return True
 
     def receive_capabilities(self, value):
+        if value.get('serial') == getattr(self, '_probe_active', None):
+            self._probe_active = None
+            if getattr(self, '_probe_pending', False):
+                self._probe_pending = False
+                self.refresh_capabilities()
+                return
         if value.get('serial') != self._probe_serial:
             return
         self.capability_data = value.get('result') or {}

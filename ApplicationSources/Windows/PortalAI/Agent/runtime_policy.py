@@ -287,6 +287,9 @@ def choose_backend(root: Path, hardware: dict, requested: str = "auto", probe: b
     order = [requested] if requested != "auto" else (["metal", "cpu"] if is_mac else ["cuda", "vulkan", "cpu"])
     diagnostics = []
     for backend in order:
+        if backend == 'cuda' and not hardware.get('gpus'):
+            diagnostics.append('cuda: no detected CUDA GPU')
+            continue
         exe = candidates.get(backend)
         try:
             present = exe is not None and exe.is_file()
@@ -338,7 +341,7 @@ def choose_backend(root: Path, hardware: dict, requested: str = "auto", probe: b
     raise RuntimeError(f"No working bundled {requested} backend for {hardware['system']}; " + '; '.join(diagnostics))
 
 
-def select_model(root: Path, hardware: dict, backend: dict, policy: dict) -> dict:
+def select_model(root: Path, hardware: dict, backend: dict, policy: dict, *, preview=False) -> dict:
     selection = policy.get("selection", "auto")
     requested_context = int(policy.get("context_tokens", 8192))
     if not 512 <= requested_context <= 32768:
@@ -392,7 +395,8 @@ def select_model(root: Path, hardware: dict, backend: dict, policy: dict) -> dic
                 hardware, backend, mode=policy.get('memory_mode', 'auto'), gib=GIB)
             if model.get('engine') == 'portalai-streaming':
                 from streaming_engine import placement as stream_placement
-                memory = stream_placement(root, model, weights, overhead, hardware, backend, policy.get('memory_mode', 'auto'))
+                memory = stream_placement(root, model, weights, overhead, hardware, backend, policy.get('memory_mode', 'auto'),
+                    **({'verify_runtime':False} if preview else {}))
             if not memory['allowed']:
                 reason = memory['reason']
                 continue
@@ -422,12 +426,12 @@ def select_model(root: Path, hardware: dict, backend: dict, policy: dict) -> dic
 
 
 def build_plan(root: Path = ROOT, hardware: dict | None = None, policy: dict | None = None,
-               probe: bool = True) -> dict:
+               probe: bool = True, *, preview=False) -> dict:
     root = root.resolve()
     hw = hardware or detect_hardware()
     cfg = policy if policy is not None else load_effective_policy(root)
     backend = choose_backend(root, hw, cfg.get("backend", "auto"), probe)
-    selection = select_model(root, hw, backend, cfg)
+    selection = select_model(root, hw, backend, cfg, **({'preview':True} if preview else {}))
     m = selection["selected"]
     command = [backend["executable"], "-m", m["absolute_path"], "-ngl", str(m["gpu_layers"]),
                "-c", str(m["context_tokens"]), "--parallel", "1", "--jinja", "--metrics",
@@ -440,6 +444,7 @@ def build_plan(root: Path = ROOT, hardware: dict | None = None, policy: dict | N
     from streaming_engine import command_options
     command = command_options(command, m)
     return {"hardware": hw, "backend": backend, "model": m, "command": command,
+            "preview_only": preview, "requires_recheck": preview,
             "voice": voice_capabilities(root, hw, probe=False),
             "storage": storage_budget(root, cfg), "rejected": selection["rejected"]}
 

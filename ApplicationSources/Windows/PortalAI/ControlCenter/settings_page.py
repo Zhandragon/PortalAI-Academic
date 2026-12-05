@@ -158,8 +158,8 @@ class SettingsPage(tk.Frame):
         weight_choice=next(k for k,v in self.weight_profile_ids.items() if v==policy.get('weight_edit_profile','original'))
         media_section = skin.section(media_page, 'Media defaults')
         from ui_extensions import ResponsiveGrid
-        self.media_grid = ResponsiveGrid(media_section, bg=skin.colors['panel'], min_cell_width=390,
-                                         max_columns=2, hgap=18, vgap=4)
+        self.media_grid = ResponsiveGrid(media_section, bg=skin.colors['panel'], min_cell_width=300,
+                                         max_columns=3, hgap=18, vgap=4)
         skin.remember(self.media_grid, bg='panel'); self.media_grid.pack(fill='x')
         self.media_detail_key = 'media_variant'
         self.media_detail_title = tk.StringVar(self, value='')
@@ -427,9 +427,9 @@ class SettingsPage(tk.Frame):
                 else:
                     policy=load_effective_policy(self.root_dir)
                     policy.update(selection=values['selection'],backend=values['backend'],context_tokens=int(values['context_tokens']),variant_preference=values['variant_preference'],weight_edit_profile=values['weight_edit_profile'],memory_mode=values['memory_mode'])
-                    p=build_plan(self.root_dir,policy=policy);m=p['model']
+                    p=build_plan(self.root_dir,policy=policy,preview=True);m=p['model']
                     from native_streaming import describe
-                    text=f"Current fit: {MODEL_LABELS.get(m['id'],m['id'])} · {p['backend']['backend']} · {m['context_tokens']} tokens · {m['gpu_layers']} GPU layers. "+describe(m)+' Estimate only; running models retain their memory.'
+                    text=f"Current fit: {MODEL_LABELS.get(m['id'],m['id'])} · {p['backend']['backend']} · {m['context_tokens']} tokens · {m['gpu_layers']} GPU layers. "+describe(m)+' Estimate only; running models retain their memory. Runtime integrity and available memory are checked before loading.'
             except Exception as exc:text=f'Current fit unavailable: {exc}'
             self.results.put((scope,serial,text))
         threading.Thread(target=job,daemon=True,name='PortalAI-settings-probe').start()

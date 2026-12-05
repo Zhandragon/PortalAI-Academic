@@ -5,6 +5,7 @@ frontend, dependency, source or license is part of this adapter.
 """
 import hashlib
 import json
+import threading
 from pathlib import Path
 from native_streaming import placement as native_placement, weight_bytes
 from streaming_metadata import summarize
@@ -13,6 +14,8 @@ GIB=1024**3
 MIB=1024**2
 _metadata={}
 _verified=set()
+_verification_lock=threading.RLock()
+_metadata_lock=threading.RLock()
 
 def resolve_selection(root, policy, catalog=None):
     """Resolve an edition upgrade only to its complete, registered counterpart."""
@@ -45,7 +48,7 @@ def register_installed(root,policy):
         if complete:policy['models'].append(dict(model))
     policy.update(resolve_selection(root,policy,data))
 
-def runtime(root,hardware,backend,model=None):
+def runtime(root,hardware,backend,model=None,*,verify=True):
     root=Path(root).resolve();manifest=root/'Agent/streaming_runtimes.json'
     records=json.loads(manifest.read_text(encoding='utf-8')).get('runtimes',{}) if manifest.is_file() else {}
     key=hardware['system'].lower()+'-'+hardware['machine'].lower()+'-'+backend['backend']
@@ -64,20 +67,27 @@ def runtime(root,hardware,backend,model=None):
     for name,expected in record['core_sha256'].items():
         path=(exe.parent/name).resolve()
         if path.parent!=exe.parent:raise RuntimeError('Invalid native runtime manifest')
-        stat=path.stat();identity=(str(path),stat.st_size,stat.st_mtime_ns,expected)
-        if identity not in _verified:
-            with path.open('rb') as source:actual=hashlib.file_digest(source,'sha256').hexdigest()
-            if actual!=expected:raise RuntimeError('Native streaming core checksum mismatch')
-            _verified.add(identity)
+        if not path.is_file():raise RuntimeError('Native streaming core file is missing')
+        if not verify:continue  # Advisory fit only; never populate the verified cache.
+        with _verification_lock:
+            def identity():
+                stat=path.stat()
+                return (str(path),stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns,stat.st_ino,expected)
+            before=identity()
+            if before not in _verified:
+                with path.open('rb') as source:actual=hashlib.file_digest(source,'sha256').hexdigest()
+                if actual!=expected or identity()!=before:raise RuntimeError('Native streaming core checksum mismatch or file changed during verification')
+                _verified.add(before)
     return exe,record
 
 def metadata(path):
     from native_streaming import model_files
     key=tuple((str(p),p.stat().st_size,p.stat().st_mtime_ns) for p in model_files(path))
-    if key not in _metadata:_metadata[key]=summarize(path)
-    return _metadata[key]
+    with _metadata_lock:
+        if key not in _metadata:_metadata[key]=summarize(path)
+        return _metadata[key]
 
-def placement(root,model,weights,overhead,hardware,backend,mode):
+def placement(root,model,weights,overhead,hardware,backend,mode,*,verify_runtime=True):
     forced = mode == 'stream'
     from qwen4_policy import is_qwen4,lazy_budget,recommend
     qwen4=is_qwen4(model);lazy=lazy_ram=0;details=None;extra_ram=0
@@ -94,7 +104,11 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     normal=native_placement(weights-lazy,int(model['layers']),overhead,extra_ram,hardware,backend,mode='auto' if forced else mode)
     # Ordinary full residency remains the fastest route when it fits. New
     # catalog models use the pinned engine for their architecture support.
-    try:exe,record=runtime(root,hardware,backend,model=model) if qwen4 else runtime(root,hardware,backend)
+    try:
+        if verify_runtime:
+            exe,record=runtime(root,hardware,backend,model=model) if qwen4 else runtime(root,hardware,backend)
+        else:
+            exe,record=runtime(root,hardware,backend,model=model,verify=False)
     except (RuntimeError,OSError) as exc:
         if model.get('requires_streaming_runtime') or forced:
             return {'allowed':False,'reason':str(exc)+'. This experimental model requires its matching validated runtime.'}
@@ -109,6 +123,7 @@ def placement(root,model,weights,overhead,hardware,backend,mode):
     from streaming_acceleration import signature
     normal.update(streaming_executable=str(exe),streaming_cache_mib=0,streaming_device=device,
                   streaming_v2=record.get('generation')==2,acceleration_signature=signature(root))
+    if not verify_runtime:normal.update(runtime_integrity_pending=True,preview_only=True,requires_recheck=True)
     if qwen4:
         normal.update(lazy_ple_bytes=lazy,lazy_ple_ram_bytes=lazy_ram,**recommend(hardware,backend))
     def unavailable(reason):

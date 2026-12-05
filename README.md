@@ -18,30 +18,20 @@ Academic uses standard-only chat, vision and media. Full-only model assets and P
 
 ## Download and install
 
-**r93 adds optional Qwen4 35B-A3B Q4_K_M**, with the standard model, a compatible native engine and shared Settings/Chat effort controls. Auto recommendations target 24 GB CUDA GPUs with 32 GB RAM (8,192 context) or 64 GB RAM (16,384 context); current free memory still determines whether loading is allowed. Streaming acceleration remains experimental and disabled by default. Physical 3090/4090 inference acceptance and throughput measurements are pending. [Model setup and limits](Documentation/Qwen4_r93.txt) · [Release and validation scope](Documentation/RELEASE-r93.txt).
+**r94 improves context fidelity and interface responsiveness.** Saved summaries distinguish user requirements from model hypotheses and reported tool outcomes. Tool calls are validated before dispatch, hardware-fit previews avoid large integrity reads, and the guided tour reuses its card. The blank slow-model confirmation is fixed. [Changes and validation scope](Documentation/RELEASE-r94.txt).
 
-**Choose one complete bundle.** Models download separately during setup; utilities are optional. On supported Windows NVIDIA hardware, choose Auto, Lightning, Full or Existing image editing and Auto, Guided or Direct planning in Settings. Qwen weights are optional and require publisher terms review.
+**Choose one small online installer.** Dependencies, models and optional companions download separately; existing installed environments and models are reused during updates. All kits verify their downloads and reconstructed files.
 
-<table>
-<tr>
-<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Windows-Bundle-2026.12.04-bundle14.zip"><img src="Documentation/assets/download-windows.svg" width="288" height="76" alt="Download Windows bundle" /></a><br/><strong>Windows x64 · r93</strong><br/><sub>Optional Projection and Home Assistant setup included.</sub></td>
-<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Mac-Bundle-2026.12.04-bundle14.zip"><img src="Documentation/assets/download-mac.svg" width="288" height="76" alt="Download Mac bundle" /></a><br/><strong>Mac · experimental r93</strong><br/><sub>Apple silicon / Intel. Optional Projection requires macOS 14+.</sub></td>
-</tr>
-<tr>
-<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Linux-Bundle-2026.12.04-bundle14.zip"><img src="Documentation/assets/download-linux.svg" width="288" height="76" alt="Download Linux bundle" /></a><br/><strong>Linux x86-64 · experimental r93</strong><br/><sub>Optional Projection and Home Assistant setup included.</sub></td>
-<td align="center" width="50%"><a href="https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Universal-Bundle-2026.12.04-bundle14.zip"><img src="Documentation/assets/download-universal.svg" width="288" height="76" alt="Download all three operating systems bundle" /></a><br/><strong>All three OSes · Windows r93 + Mac/Linux r93</strong><br/><sub>All native installers and their optional utilities in one download.</sub></td>
-</tr>
-</table>
+- [Windows](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/PortalAI-Academic-Windows-Bundle-2026.12.05-bundle15.zip) — 1.17 MiB
+- [Mac](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/PortalAI-Academic-Mac-Bundle-2026.12.05-bundle15.zip) — 0.50 MiB
+- [Linux](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/PortalAI-Academic-Linux-Bundle-2026.12.05-bundle15.zip) — 0.61 MiB
+- [Universal](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/PortalAI-Academic-Universal-Bundle-2026.12.05-bundle15.zip) — 2.19 MiB
 
-[Checksums](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/SHA256SUMS.txt) · [Requirements](Documentation/INSTALLATION.md) · [Bundle contents](Documentation/CURRENT-DOWNLOADS.md)
+Extract the complete ZIP. Windows: **Install PortalAI.exe**. Mac: **Install PortalAI.command**. Linux: **sh Install-PortalAI.sh**. Universal includes **Prepare All Three Systems** launchers. Choose the destination and components in the prepared native installer.
 
-1. **Extract the complete ZIP** into a new folder on a suitable drive.
-2. **Open Start Setup:** `.cmd` on Windows, `.command` on Mac, or `bash prepare-setup.sh` on Linux.
-3. **Choose your installation location and components.** Express starts small; models and companion utilities remain your choice.
+**Already installed?** Exit PortalAI normally and use **Update existing** on Windows or the native **--upgrade** workflow on Mac/Linux. [Downloads, checksums and setup details](Documentation/CURRENT-DOWNLOADS.md).
 
-**Already installed?** Exit PortalAI normally and choose **Update existing** on Windows. [Upgrade guide](Documentation/INSTALLATION.md#updating-an-existing-installation).
-
-**Platform status:** Windows x64 r93 is the primary supported version. Native Mac/Linux r93 remain experimental, with limited feature parity. Universal contains a separate installer for each OS. Windows installers are unsigned. [Compatibility and drive formats](Documentation/INSTALLATION.md).
+Optional Qwen4 35B-A3B standard/abliterated support, 24 GB GPU hardware tiers and shared Settings/Chat effort controls remain as documented in [Qwen4 setup](Documentation/Qwen4_r93.txt). Academic retains standard variants. Streaming is experimental and disabled by default. Mac/Linux remain experimental; physical target-GPU throughput acceptance is pending.
 
 ## A look inside
 
@@ -53,7 +43,7 @@ Interface previews from r72; the sample chat is illustrative. [Full feature tour
 
 ## Optional companions
 
-Projection and Home Assistant setup are included as optional companions. Academic excludes Full-only model assets and Portable Abliterator. Configure connections and pair devices only when you choose to use them. [Companion setup](Documentation/PROJECTION.md).
+Projection and Home Assistant setup download separately when selected. Academic excludes Full-only model assets and Portable Abliterator. Configure connections and pair devices only when you choose to use them. [Companion setup](Documentation/PROJECTION.md).
 
 ## Your work, on your host
 

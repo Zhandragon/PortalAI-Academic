@@ -1,0 +1,38 @@
+{
+  "application_version": "2026.12.05-Desktop-r94",
+  "tag": "v2026.12.05-Desktop-r94",
+  "kits": [
+    {
+      "file": "PortalAI-Academic-Windows-Online-2026.12.05-Online-online24.zip",
+      "bytes": 1221879,
+      "sha256": "cfe47eab258a3b25e5353049e4e940ec9e085c042dd19d2eeff76b3336ceda73",
+      "repository": "Zhandragon/PortalAI-Academic",
+      "private": false,
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-Desktop-r94/PortalAI-Academic-Windows-Online-2026.12.05-Online-online24.zip"
+    },
+    {
+      "file": "PortalAI-Academic-Mac-Online-2026.12.05-Online-online24.zip",
+      "bytes": 519418,
+      "sha256": "c32455dc2dec1b80f49b20f8b094ba9466f277fe36730aa38c1ad6d07604853a",
+      "repository": "Zhandragon/PortalAI-Academic",
+      "private": false,
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-Desktop-r94/PortalAI-Academic-Mac-Online-2026.12.05-Online-online24.zip"
+    },
+    {
+      "file": "PortalAI-Academic-Linux-Online-2026.12.05-Online-online24.zip",
+      "bytes": 634395,
+      "sha256": "7f213b9fd714c6ab6843706df1d7b50e0f8b00569ede9eceea34ad8671cbd8f9",
+      "repository": "Zhandragon/PortalAI-Academic",
+      "private": false,
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-Desktop-r94/PortalAI-Academic-Linux-Online-2026.12.05-Online-online24.zip"
+    },
+    {
+      "file": "PortalAI-Academic-Universal-Online-2026.12.05-Online-online24.zip",
+      "bytes": 2301078,
+      "sha256": "ae17ef4b0a54e53471d59ee69de610ddc8a3ac62675fc25d886679acdc200efb",
+      "repository": "Zhandragon/PortalAI-Academic",
+      "private": false,
+      "url": "https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-Desktop-r94/PortalAI-Academic-Universal-Online-2026.12.05-Online-online24.zip"
+    }
+  ]
+}

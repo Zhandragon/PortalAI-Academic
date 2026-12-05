@@ -2,7 +2,7 @@
 
 **Current bundles:** [downloads and optional utilities](CURRENT-DOWNLOADS.md). The welcome page has the four current choices; older release notes are historical.
 
-Current release: verified executable backups, a manual recovery popup, and scheduled-mission startup/activity fixes. [Instructions](RECOVERY-MISSIONS-20261022.md).
+Current release: r94 context fidelity, tool-call validation, hardware-fit previews and guided-tour responsiveness. [Changes](RELEASE-r94.txt).
 
 [Documentation index](README.md) · [Current installer downloads](../README.md#download-and-install)
 
@@ -42,25 +42,29 @@ If space is insufficient, choose a larger drive, free space, or reduce optional 
 
 ## Download and launch
 
-Download **one file for your operating system**. The launcher downloads its pinned complete installer from this repository’s GitHub release, verifies the archive and extracted files, and starts the Academic installation. Older downloaded launchers can still use their original retained package parts.
+Use the small r94 online kit linked in [current downloads](CURRENT-DOWNLOADS.md).
+Extract all files into a new writable folder. Windows runs **Install PortalAI.exe**;
+Mac runs **Install PortalAI.command**; Linux runs **sh Install-PortalAI.sh**.
+Universal prepares three separate native installers. Downloads are pinned and
+verified before use. An Internet connection is needed unless all required files
+are already cached. The small ZIP contains no preinstalled environment or weights.
 
-| Operating system | Download | Open it |
-| --- | --- | --- |
-| Windows x64 | [Windows installer](https://raw.githubusercontent.com/Zhandragon/PortalAI-Academic/main/PortalAI-Academic-Windows-Setup.exe) | Open the `.exe`, choose the setup location, and click **Download and install**. Continue in the full installer window. |
-| Linux x86-64 | [Linux installer](https://raw.githubusercontent.com/Zhandragon/PortalAI-Academic/main/PortalAI-Academic-Linux-Setup.sh) | Save the file, then run `bash PortalAI-Academic-Linux-Setup.sh` in its download folder. |
-| macOS, Apple silicon / Intel | [Mac installer](https://raw.githubusercontent.com/Zhandragon/PortalAI-Academic/main/PortalAI-Academic-Mac-Setup.zip) | Extract the ZIP and open **PortalAI Academic Installer.app**. Terminal opens for setup. |
+## Platform requirements
 
-Use the download links above, or the file page's **Download raw file** button. You do not need **Code > Download ZIP**. Linux browsers generally do not preserve the executable bit, so running the file with Bash avoids that extra step.
+Windows x64 uses the native graphical installer after preparation. Choose its
+installation root and selected components. The native engine preserves guarded
+update behavior, verifies final paths and calculates storage before downloading.
 
-## Destination, space and prerequisites
+Linux x86-64 requires a writable executable native filesystem, glibc 2.28+ and
+the native script's prerequisites. Mac requires Apple silicon or Intel macOS,
+CMake and the appropriate Xcode Metal tools. Optional Mac Projection requires
+macOS 14+. Native Mac/Linux setup remains experimental. The prepared scripts
+accept an explicit destination as their first argument and **--upgrade** for an
+existing application. Their optional models and companions download separately.
 
-Choose a new setup folder on the drive where PortalAI should live. Windows installs under that folder's `installer/PortalAI Windows`; Linux and Mac install in `PortalAI Academic Linux` or `PortalAI Academic Mac` beneath the chosen setup folder. Use the explicit update workflow below for an existing application.
-
-The first stage downloads approximately 545 MB (Windows), 593 MB (Linux), or 671 MB (Mac). The full installers then fetch their pinned runtime/model dependencies; actual storage and download requirements are larger. Keep the setup folder on a drive with sufficient space. Verified downloads are reused if setup is run again.
-
-Windows needs .NET Framework 4.5 or later, included in Windows 10/11. Linux and Mac need Bash, curl, tar, and a SHA-256 utility, usually supplied by the operating system. No host Python installation is needed. The Mac installer supplies pinned portable CMake and offers Apple-managed developer/Metal prerequisites with consent; a rerun may be necessary. These installers are unsigned; macOS or Windows may require the normal user approval to open a downloaded application. Do not disable OS security protections.
-
-The original Academic restrictions and platform requirements are described in [the build documentation](README.txt). These launchers reconstruct their pinned release archives byte-for-byte. They only automate download, verification, reconstruction, extraction and installer startup.
+The complete model catalog remains optional, with publisher terms and source
+review. Installing a model does not establish that it fits the current RAM/VRAM.
+Current free-memory admission remains separate from disk-space checks.
 
 ## Edition behavior
 

@@ -288,7 +288,7 @@ class ProgressMailbox:
 
 
 class _Dialog:
-    def __init__(self, parent, title, colors, *, startup=False, jobs=None):
+    def __init__(self, parent, title, colors, *, startup=False, jobs=None, live_background=False):
         self.native_management=not startup
         self.parent = parent.winfo_toplevel()
         self.jobs = jobs
@@ -297,7 +297,7 @@ class _Dialog:
         self.fg = colors.get('text', '#202224')
         self.accent = colors.get('accent', '#3E91A2')
         self._palette = dict(colors)
-        self.surface = AccountSurface(parent, title, colors, startup=startup)
+        self.surface = AccountSurface(parent, title, colors, startup=startup, live_background=live_background)
         self.win = self.surface.overlay
         self.win._portalai_account_dialog = self
         self.canvas = tk.Canvas(self.surface.content, bg=self.bg, bd=0, highlightthickness=0)

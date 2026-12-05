@@ -1,68 +1,74 @@
 # Current PortalAI Academic downloads
 
-[Back to downloads](../README.md#download-and-install)
+r94 fixes saved-context attribution, structured tool-call correction, hardware-fit
+preview delays, the blank slow-model dialog and guided-tour redraw lag.
+[Changes and validation scope](RELEASE-r94.txt).
 
-**Bundle 2026.12.04-bundle14** includes the native installers, complete optional model download catalogs, and compatible optional companions. Models download during installation; their weights are not embedded in these ZIPs.
+These are small **online installers**. They contain application changes, installer
+code, configuration and checksum-pinned inventories. Environments, models and
+optional companion packages download separately. The published r93 shared runtime
+baseline is reused at its exact SHA-256; r94 does not upload another copy of it.
 
-| Choice | Application |
-| --- | --- |
-| [Windows](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Windows-Bundle-2026.12.04-bundle14.zip) | r93, x64 |
-| [Mac](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Mac-Bundle-2026.12.04-bundle14.zip) | Experimental r93, Apple silicon / Intel |
-| [Linux](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Linux-Bundle-2026.12.04-bundle14.zip) | Experimental r93, x86-64 |
-| [All three OSes](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/PortalAI-Academic-Universal-Bundle-2026.12.04-bundle14.zip) | Windows r93; Mac/Linux r93 |
+| Download | ZIP size | Platform |
+| --- | --- | --- |
+| [Windows](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/PortalAI-Academic-Windows-Bundle-2026.12.05-bundle15.zip) | 1.17 MiB | x64 |
+| [Mac](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/PortalAI-Academic-Mac-Bundle-2026.12.05-bundle15.zip) | 0.50 MiB | Experimental native Mac |
+| [Linux](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/PortalAI-Academic-Linux-Bundle-2026.12.05-bundle15.zip) | 0.61 MiB | Experimental native Linux |
+| [Universal](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/PortalAI-Academic-Universal-Bundle-2026.12.05-bundle15.zip) | 2.19 MiB | All three installers |
 
-## Install at the drive root or a folder you choose
+## Install or update
 
-1. Extract the entire ZIP into a new folder. Keep **Packages**, **Setup**, **Utilities** and the setup scripts together. The standalone launcher asset alone is not a complete installer bundle.
-2. Windows: open **Start Setup.cmd**. Mac: open **Start Setup.command**. Linux: run **bash prepare-setup.sh**.
-3. Choose the **installation root directory**. The default is the drive containing the bundle. Windows offers an editable field, **Browse** and **Drive root**; Mac/Linux ask in the terminal.
-4. Choose the components, review model licenses, and install. Windows **All components** selects the current edition's models, native companions and current installer ZIP copies; **Express** remains a small starter setup. Mac/Linux offer **Select all** in their model chooser and a separate optional suite chooser.
+Extract the whole ZIP to a writable folder and keep its files together.
+Windows: open **Install PortalAI.exe**. Mac: open **Install PortalAI.command**
+(or run it with bash if executable permissions were lost). Linux: run
+**sh Install-PortalAI.sh**. Universal uses **Prepare All Three Systems** launchers;
+it prepares each native installer under **Prepared**, without installing other OSes.
+Run a prepared installer on its matching operating system.
 
-For a Windows root of `E:\`, the application goes in `E:\PortalAI Windows` and selected companions in `E:\Utilities`. Mac/Linux use **PortalAI Mac** and **PortalAI Linux** under their chosen root. **Platforms** contains prepared installer files only. Extracting the ZIP into a deeply nested folder does not change where the application is installed.
+Core preparation needs no private GitHub account. The shared initial downloads
+are approximately 632 MiB Windows, 562 MiB Mac or 508 MiB Linux; Universal fetches
+all three. Windows also fetches a verified 11 MiB Python bootstrap. Keep at least
+8 GiB free for preparation, plus the installation/model space calculated by setup.
+Verified Downloads cache files are reusable. Prepared folders are working files,
+not part of the small installer distribution. Offline setup needs these verified
+downloads cached first; the tiny kit by itself is not an offline installer.
 
-Existing application and selected companion folders are protected against accidental replacement. An unrelated **Utilities / Installers** folder is allowed. If setup has already prepared **Platforms**, run the native installer there directly; it also defaults to its drive root. Use **Update existing** or the native **--upgrade** workflow for an installed application.
+Choose the destination and optional components in the native installer. Exit an
+existing PortalAI normally first, then choose **Update existing** on Windows or
+the native **--upgrade** workflow on Mac/Linux. Accounts, preferences and model
+weights remain in place; recovery is retained. Do not merge application folders.
+Use NTFS for Windows, APFS for Mac or executable native Linux storage.
+[Installation and upgrade details](INSTALLATION.md).
 
-Use NTFS on Windows, APFS on Mac, or executable ext4 on Linux. Each OS completes its own native installation; carrying all three installers on NTFS does not make Mac/Linux runtimes installed or supported on NTFS. [Requirements](INSTALLATION.md).
+## Models and optional companions
 
-## Complete optional model downloads
+The complete optional model catalog is retained. Qwen4 35B-A3B Q4_K_M and its
+matching projector use a separate compatible native runtime. Full additionally
+offers its abliterated partner; Academic retains standard model boundaries.
+The Full pair and projectors need about 65.6 GiB before runtime and filesystem
+overhead. Existing smaller chat and vision models retain their roles.
+[Qwen4 hardware tiers, streaming and limits](Qwen4_r93.txt).
 
-Qwen4 35B-A3B Q4_K_M adds the standard model with revision-pinned weights, projectors, license and publisher cards. The standard weights/projector need about 33.5 GB; the Full standard/abliterated pair needs about 70.4 GB, before the native engine and filesystem overhead. The 24 GB CUDA target tiers are 32 GB system RAM with 8,192 context and 64 GB RAM with 16,384 context; fresh memory checks remain authoritative. Older small and vision models retain their roles. [Qwen4 setup, streaming controls and limits](Qwen4_r93.txt).
+Model weights download only after selection and publisher-license review.
+FLUX requires the recipient's own publisher access. No credentials are bundled.
+Optional Projection and Home Assistant 0.5.13/Recovery 0.1.0 download as pinned
+shared components only if selected. Their matching host patch is retained.
+Full Windows also offers the separate Portable Abliterator setup. Existing
+companion Connections and state are protected; setup does not pair devices.
 
-Qwen 3.6 35B-A3B Q3 and GLM 5.3 Flash Standard IQ2_XXS are separate optional downloads with native runtime packages. GLM is experimental, manual-only and very slow on a 32 GiB host when disk-backed. Mac/Linux collect native streaming choices before downloads begin. [Performance and portability limits](RELEASE-r93.txt).
+**Keep installer copy** downloads the current small Windows, Mac, Linux or
+Universal bundle into Utilities/Installers. GitHub's exact release asset SHA-256
+is required before copying. Installing the other edition remains a separate
+choice and prepares its current online kit first. Private Full release copies
+still require the recipient's GitHub access; core store-kit setup does not.
 
-Windows offers an unchecked Qwen-Image-Edit-2511 + Lightning download with publisher terms review. Its weights are not included in the ZIP. Supported NVIDIA CUDA hardware can use one to three references; Settings also retains the existing editor and optional guided planning. Native Mac/Linux do not yet support this editor.
+## Verification
 
-Academic includes its complete eligible standard-model catalog, including ACE-Step 4B, Whisper Turbo and FLUX 9B FP8. Full-only assets and Portable Abliterator remain excluded. The complete selection size depends on optional models, engines and retained installer copies; setup calculates the selected files and temporary space before downloading.
+Each kit contains KIT-SHA256.json and BOOTSTRAP-SHA256SUMS. The Windows launcher
+pins the inventory hash; launchers verify kit files before preparation. Downloads
+are size/SHA-256 checked, metadata deltas require exact base and target hashes,
+and every resulting application member is checked before native setup.
 
-All model choices remain optional and retain their license and intended-use review. Selecting a model does not guarantee it fits the computer's RAM/VRAM or that every experimental Mac/Linux backend supports it. You can also supply your own compatible model.
+[Whole-download checksums](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.05-bundle15/SHA256SUMS.txt) · [Test evidence](VALIDATION-r94.json)
 
-FLUX downloads require the recipient's own publisher access and Hugging Face read token after accepting the publisher's terms. Tokens start empty, are used only during that installation, and are not stored in bundle files or receipts. GitHub credentials for private downloads are entered separately.
-
-Setup verifies selected files and available space before installation. After a successful installation it removes verified completed temporary downloads; interrupted downloads remain available for retry. Enough space for the temporary downloads and final installation is required.
-
-## Keep current installers on the drive
-
-**Keep installer copy** choices save the current complete Windows, Mac, Linux or all-three-OS ZIP in **Utilities / Installers / edition / platform**. Setup requires the exact current release's published SHA-256 digest before downloading; it never falls back to an older native kit. The all-three-OS ZIP recreates this same setup workflow after extraction.
-
-Windows **All components** also selects these installer copies. Installing the other edition's application remains a separate choice; its Windows payload is r93. Academic offers only Academic installer copies.
-
-## Optional companions
-
-Projection and **Home Assistant 0.5.13 + Recovery 0.1.0** are included in **Utilities / your OS**. Selecting Projection in the native suite chooser installs the clean bundled Projection and HA setup together in the root's **Utilities** folder. It does not pair a device or configure Home Assistant. Configure your own connection only when wanted; no credentials or user data are bundled.
-
-Academic excludes Portable Abliterator and Full-only model assets.
-
-Windows reset and Weight-Space Editor launchers remain in the native application where supported. Use them from the application's Utilities page. For an existing companion, preserve **Connections** and **state** and follow the [guarded upgrade guide](RELEASE-HA-0.5.13.md).
-
-## Verification and current versions
-
-r93 adds Qwen4 hardware recommendations, shared Settings/Chat effort and variant controls, lazy embedding-table reads and memory-gated MoE streaming acceleration. Independent native streaming, memory placement warnings and synchronized Chat/Settings controls remain available on all three OSes. Existing media workflows remain available within their platform limits. See the measured validation and release notes below.
-
-- [Whole-download checksums](https://github.com/Zhandragon/PortalAI-Academic/releases/download/v2026.12.04-bundle14/SHA256SUMS.txt)
-- [Bundle manifest and build validation](DOWNLOAD-BUNDLES.json)
-- [r93 all-platform update](RELEASE-r93.txt), [Home Assistant 0.5.13](RELEASE-HA-0.5.13.md)
-- [Release history and tracked changes](RELEASE-HISTORY.md)
-
-Each ZIP contains **bundle.json**, **BUNDLE-CONTENTS.json** and **SHA256SUMS**. PowerShell **-VerifyOnly** and Bash **--verify-only** verify preparation inputs without launching; **-ExtractOnly** / **--extract-only** prepares the native installer without launching.
-
-Archive contents and installer metadata are verified. Physical Mac/Linux installations were not rerun. Physical 3090/4090 inference and throughput acceptance remain pending. Application, policy, installer, native-build and package checks are recorded in [r93 validation](VALIDATION-r93.json).
+Windows-host source, policy and package tests do not establish native Mac/Linux GUI acceptance or physical 3090/4090 inference throughput. Streaming remains experimental and opt-in.

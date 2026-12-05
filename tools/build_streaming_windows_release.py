@@ -13,8 +13,8 @@ import shutil
 import sys
 import zipfile
 
-VERSION = '2026.12.04-Desktop-r93'
-GUIDE = 'Documentation/Qwen4_r93.txt'
+VERSION = '2026.12.05-Desktop-r94'
+GUIDE = 'Documentation/Harness_r94.txt'
 
 def sha(path):
     with Path(path).open('rb') as stream:
@@ -100,7 +100,7 @@ def build(repo, previous, stage, runtime_root, trial=False):
     release.update(distribution_version=VERSION, release='PortalAI-'+VERSION+'-suite-'+edition+('-Trial' if trial else '')+'-Windows', supersedes_release=old)
     upgrade = {**release['upgrade'], **json.loads((package/'upgrade.json').read_text())}
     upgrade['version'] = VERSION
-    upgrade['compatible_versions'] = list(dict.fromkeys(upgrade.get('compatible_versions', [])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92']))
+    upgrade['compatible_versions'] = list(dict.fromkeys(upgrade.get('compatible_versions', [])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92','2026.12.04-Desktop-r93']))
     release['upgrade'] = upgrade
     release['streaming_memory_workflow'] = {'guide':'PortalAI Windows/'+GUIDE,'automatic_action_replay':False,'native_other_platforms_tested':False}
     assert json.dumps(release['components'], sort_keys=True) == original_components

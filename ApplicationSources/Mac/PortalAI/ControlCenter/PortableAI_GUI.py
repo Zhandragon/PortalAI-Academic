@@ -1061,10 +1061,11 @@ def main(authenticated=None):
 
     def label(parent, text="", size=10, fg=None, bold=False, **kw):
         family = portal_display_font(parent) if bold and size >= 11 else ui_font(parent)
+        kw.setdefault('anchor', 'w')
         return tk.Label(
             parent, text=text, bg=parent.cget("bg"), fg=fg or COLORS["text"],
             font=(family, size, "bold" if bold else "normal"),
-            anchor="w", **kw,
+            **kw,
         )
 
     # v15.76: lightweight "soft frame" decoration.
@@ -1404,9 +1405,10 @@ def main(authenticated=None):
             p.pack_forget()
         tab_pages[key].pack(fill="both", expand=True)
         _refresh_tab_buttons()
-        if key=="persistence":persistence_page.select(persistence_page.selected or "missions")
+        touring = getattr(app, '_portalai_tour_active', False)
+        if key=="persistence" and not touring:persistence_page.select(persistence_page.selected or "missions")
         app.after_idle(page_watermark.refresh)
-        if key in {"activity", "runtime", "installed"}:
+        if key in {"activity", "runtime", "installed"} and not touring:
             try:
                 _ensure_status_worker()
             except Exception:

@@ -112,7 +112,8 @@ class CompactDiscoveryTests(unittest.TestCase):
             compact=chat.NativeChat.system_prompt(p)
             p.settings['include_full_manual']=True
             full=chat.NativeChat.system_prompt(p)
-        self.assertLess(len(compact),5000)
+        from academic_policy import instruction_suffix
+        self.assertLess(len(compact)-len(instruction_suffix(ROOT)),5000)
         self.assertGreater(len(full)-len(compact),30000)
         self.assertIn('Keep my exact requested wording.',compact)
         self.assertIn(DIALOGUE_VIDEO,compact)

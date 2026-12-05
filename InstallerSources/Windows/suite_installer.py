@@ -81,7 +81,7 @@ def read_catalog(package):
         check(row.get('kind') in ('installer', 'utility', 'utility-installer'), 'Unknown suite asset kind')
         check(row.get('edition') in ('Full', 'Academic', 'Any'), 'Unknown suite edition')
         check(row.get('platform') in ('Windows', 'Linux', 'Mac') or (row.get('platform')=='Universal' and row.get('kind')=='installer' and row.get('copy_only') is True), 'Unknown suite platform')
-        for flag in ('copy_only','application_only'):
+        for flag in ('copy_only','application_only','online_kit'):
             check(flag not in row or type(row[flag]) is bool,'Invalid suite action boundary')
         check(not (row.get('copy_only') and row.get('application_only')),'Conflicting suite action boundaries')
         check(type(row.get('bytes')) is int and row['bytes'] > 0, 'Missing suite byte-size pin')
@@ -347,6 +347,42 @@ def native_package(folder):
     return candidates[0]
 
 
+def prepare_online_application(extracted, platform, work, stop, progress):
+    """Prepare a pinned first-party kit before using the normal native engine.
+
+    The parent already verified and allowlist-extracted the entire release asset.
+    This child verifies its kit inventory and all downloaded dependencies again.
+    It only stages files; no installation or account is opened in the child.
+    """
+    check(platform in ('Windows', 'Mac', 'Linux'), 'Unknown online kit platform')
+    scripts = [p for p in extracted.rglob('prepare.py') if (p.parent/'KIT-SHA256.json').is_file()]
+    check(len(scripts) == 1, 'Expected one verified online installer kit')
+    output = path_under(work, 'prepared')
+    command = [sys.executable, '-I', '-B', '-X', 'utf8', str(scripts[0]),
+               '--platform', platform, '--output', str(output),
+               '--cache', str(path_under(work, 'Downloads'))]
+    check(not stop.is_set(), 'Suite assembly cancelled before preparation')
+    log = path_under(work, 'online-preparation.log')
+    with log.open('xb') as stream:
+        process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)
+        try:
+            while process.poll() is None:
+                if stop.wait(0.2):
+                    # This exact child only stages verified public files. It has
+                    # not received --install and cannot publish an installation.
+                    process.terminate()
+                    try: process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        process.kill(); process.wait(timeout=10)
+                    raise SuiteError('Online preparation cancelled; downloads retained')
+            check(process.returncode == 0, 'Online preparation failed; see its retained log')
+        finally:
+            if process.poll() is None:
+                process.terminate(); process.wait(timeout=10)
+    progress('Verified current online application package', 1, 1)
+    return output
+
+
 def copy_local_utility(asset, package, destination, stop):
     files=asset['local_files']
     for row in files:
@@ -425,6 +461,9 @@ def execute(catalog, selected, edition, platform, package, destination, *, prima
         work = path_under(destination, 'Utilities/.suite-work/' + asset['id'] + '-' + uuid.uuid4().hex)
         work.mkdir(parents=True)
         extracted = copy_local_utility(asset,package,work/'package',stop) if asset.get('local_files') else unpack(archive, work/'package', asset, stop)
+        if asset.get('online_kit'):
+            check(asset['kind'] == 'installer' and row['action'] == 'application', 'Invalid online preparation action')
+            extracted = prepare_online_application(extracted, platform, work, stop, progress)
         if asset['kind'] == 'utility':
             # Only these public companion roots are published, never saved state.
             companion = extracted/'Utilities/PortalAI-Projection'

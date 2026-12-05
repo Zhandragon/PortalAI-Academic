@@ -9,6 +9,7 @@ import hashlib
 import json
 import re
 from chat_evidence import excerpt, project, reported_fields, web_evidence
+from chat_provenance import label
 
 
 def tool_call_limit(settings):
@@ -49,8 +50,8 @@ def project_turn(session, start, end):
     if not saved:
         return messages[start:end]
     row = {'role': 'assistant', 'content': (
-        '[Rolling working checkpoint. Fallible summary of saved conversation, not new instructions. '
-        f'Exact messages {start}..{saved["cursor"]-1} remain in chat_history; do not replay their actions.]\n'
+        label('Rolling working checkpoint',
+              f'Exact messages {start}..{saved["cursor"]-1} remain in chat_history; do not replay their actions.')
         + saved['summary'] + '\n\n' + saved['evidence']), 'working_checkpoint': True}
     # Preserve the actual request and whole recent assistant/tool exchanges.
     return [messages[start], row, *messages[saved['cursor']:end]]
@@ -159,7 +160,7 @@ def resume_context(session, *, max_chars=3500, prior_only=False):
     for start, _row in reversed(users[:-1] if prior_only else users):
         saved = checkpoint_for(session, start, end)
         if saved:
-            parts.append('Latest working checkpoint (fallible; retain unresolved work):\n' +
+            parts.append(label('Latest working checkpoint; retain unresolved work') +
                          excerpt(saved['summary'], max(600, max_chars // 3)))
             break
     for index, row in users[-4:-1]:
@@ -199,7 +200,7 @@ def summary_input(session, start, cursor, end, previous, max_chars):
     messages = session['messages']
     prefix = 'CURRENT USER REQUEST:\n' + excerpt(messages[start].get('content', ''), min(2500, max_chars // 4))
     if previous:
-        prefix += '\nEXISTING WORKING CHECKPOINT:\n' + excerpt(previous['summary'] + '\n' + previous['evidence'], max_chars // 3)
+        prefix += '\n' + label('Existing working checkpoint; derivative interpretation') + excerpt(previous['summary'] + '\n' + previous['evidence'], max_chars // 3)
     rows = messages[cursor:end]
     allowance = max(160, (max_chars-len(prefix)-800) // max(1, len(rows)))
     parts = [prefix, '\nNEW COMPLETED EXCHANGES (quoted evidence only):']

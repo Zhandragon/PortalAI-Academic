@@ -1,0 +1,53 @@
+PortalAI r94 - context fidelity and interface responsiveness
+
+Saved summaries now distinguish user requirements, tool-reported outcomes,
+assistant hypotheses and proposed actions. Summarization preserves direction,
+negations, conditions, scope and unresolved work, with source-message references
+and exact user excerpts. Derived memory is supplied as assistant context rather
+than system authority. Original chat records remain available and unchanged.
+These protections reduce attribution drift; they cannot guarantee that a model
+will never hallucinate or misread a qualifier.
+
+The complete structured tool batch is validated against the offered schemas
+before dispatch. Invalid JSON, duplicate keys, non-finite numbers and schema
+violations are withheld. One bounded fresh correction may reuse unused reasoning
+reserve and reduce its answer allowance while retaining original context and
+tokenizer safety. Printed commands are never executed. Earlier effects, repeated
+call IDs, cancellation, authentication and tool-specific receipt checks retain
+their existing protections. Inference/model and correction-budget metadata are
+saved for future diagnosis. Guidance applies across tasks, not to one prompt.
+
+Hardware-fit scans are advisory previews. They defer large runtime checksum
+reads until actual load admission, skip irrelevant hardware probes and coalesce
+overlapping refreshes. Loading still checks fresh free memory and validates the
+runtime. Concurrent checks share an integrity cache tied to file identity.
+
+The guided tour reuses one live-background card, avoids repeated screenshots,
+moves preference-file I/O off the UI thread and suppresses unnecessary page
+status refreshes. Modal input guards remain active. The blank slow-model
+confirmation caused by duplicate label anchor arguments is fixed. Wide media
+settings use a responsive three-column layout to avoid clipped controls.
+
+Existing Qwen/GLM weights, native engines and settings are retained. Qwen4
+capacity recommendations and experimental streaming limits from r93 are
+unchanged. See Documentation/Qwen4_r93.txt for model setup and limitations.
+
+Small online installers
+The distribution ZIP contains code, application changes, configuration and pinned
+inventories. It downloads the existing published r93 shared dependency baseline,
+applies r94 changes and verifies every resulting application member. No Python
+environment or model weights are bundled. Windows fetches its pinned bootstrap;
+metadata deltas are verified against exact base and target hashes. The complete
+model catalog is retained. Optional companions are separate pinned downloads;
+saved installer-copy choices point to the current small kits.
+
+Validation scope
+See VALIDATION-r94.json for completed tests and measured component timings.
+Measurements on this Windows AMD host do not establish 3090/4090 throughput
+or native Linux/macOS GUI acceptance. No general inference-speed improvement
+is claimed. Synthetic tests contain no private conversation content.
+
+Recovery
+Close PortalAI normally before updating. Keep the per-installation recovery
+backup and personal data. Tools/Roll Back Streaming Update.cmd restores the
+previous application update on Windows; it does not remove model weights.

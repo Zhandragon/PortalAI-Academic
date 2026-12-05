@@ -139,13 +139,13 @@ def chat_policy_signature(cfg):
             'models': copy.deepcopy(cfg.get('models', []))}
 
 
-def _model_for(level: str, root: Path, hardware: dict, backend: dict, cfg: dict) -> dict:
+def _model_for(level: str, root: Path, hardware: dict, backend: dict, cfg: dict, *, preview=False) -> dict:
     cfg = copy.deepcopy(cfg)
     if _model_preference(cfg)['explicit']:
         # Every explicit model choice is pinned, including standard models.
         # UI size changes save a new explicit pair; admission never overrides it.
         if level == 'fast': cfg['context_tokens'] = min(int(cfg.get('context_tokens', 8192)), 8192)
-        return runtime.select_model(root, hardware, backend, cfg)['selected']
+        return runtime.select_model(root, hardware, backend, cfg, **({'preview':True} if preview else {}))['selected']
     # Variant preference is independent of effort; unknown manual-only models stay excluded.
     standard = ('qwen1.7-q8', 'qwen4-q4') if level == 'fast' else ('qwen4-q4', 'qwen1.7-q8') if level == 'balanced' else (
         'qwen27-standard-q4', 'qwen4-q4', 'qwen1.7-q8')
@@ -169,7 +169,7 @@ def _model_for(level: str, root: Path, hardware: dict, backend: dict, cfg: dict)
         for context in contexts:
             candidate = {**cfg, "selection": model_id, "context_tokens": context}
             try:
-                selected = runtime.select_model(root, hardware, backend, candidate)['selected']
+                selected = runtime.select_model(root, hardware, backend, candidate, **({'preview':True} if preview else {}))['selected']
                 preferred = cfg.get('variant_preference', 'standard')
                 selected['variant_reason'] = ('Saved ' + preferred + ' preference' if runtime.model_variant(selected) == preferred
                     else 'Standard fallback: no installed uncensored model fits current hardware')
@@ -191,9 +191,9 @@ def _plan(level: str, root: Path, hw: dict, cfg: dict, backend: dict,
         raise RuntimeError("SSD free-space floor would be crossed; free space before running chat")
     if require_vision:
         from chat_vision_policy import select
-        model = select(level, root, hw, backend, cfg)
+        model = select(level, root, hw, backend, cfg, **({'preview':True} if preview else {}))
     else:
-        model = _model_for(level, root, hw, backend, cfg)
+        model = _model_for(level, root, hw, backend, cfg, **({'preview':True} if preview else {}))
     result['vision_request'] = require_vision
     context = int(model["context_tokens"])
     round_limit = _TOOL_ROUNDS[level]

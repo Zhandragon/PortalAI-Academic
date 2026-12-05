@@ -1,0 +1,146 @@
+{
+  "application_version": "2026.12.05-Desktop-r94",
+  "application_matrix": [
+    {
+      "edition": "PortalAI",
+      "platform": "Windows",
+      "tests": 595,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": 94.3
+    },
+    {
+      "edition": "PortalAI",
+      "platform": "Linux",
+      "tests": 532,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": 104.38
+    },
+    {
+      "edition": "PortalAI",
+      "platform": "Mac",
+      "tests": 532,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": 100.31
+    },
+    {
+      "edition": "PortalAI-Academic",
+      "platform": "Windows",
+      "tests": 596,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": 93.17
+    },
+    {
+      "edition": "PortalAI-Academic",
+      "platform": "Linux",
+      "tests": 532,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": 99.84
+    },
+    {
+      "edition": "PortalAI-Academic",
+      "platform": "Mac",
+      "tests": 532,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": 110.25
+    }
+  ],
+  "installer_regressions": [
+    {
+      "repo": "PortalAI",
+      "passed": true,
+      "seconds": 35.57,
+      "tests": 190,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    {
+      "repo": "PortalAI-Academic",
+      "passed": true,
+      "seconds": 36.52,
+      "tests": 175,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    }
+  ],
+  "added_packaging_tests": {
+    "metadata_delta": 4,
+    "online_suite_staging_and_cancellation": 5,
+    "transient_publication_lock": 3,
+    "all_passed": true
+  },
+  "native_windows_bootstrap": {
+    "full": true,
+    "trial": true,
+    "python": "3.13.16",
+    "embedded_python": false
+  },
+  "online_kits": {
+    "kits": 12,
+    "reconstructions": 18,
+    "application_members_match_declared_inventory": true,
+    "archive_sha256_verified": true,
+    "baseline": "v2026.12.04-Desktop-r93"
+  },
+  "live_synthetic_cpu": {
+    "model": "Qwen3-1.7B-Q8_0.gguf",
+    "runtime_generation": 2,
+    "runtime_integrity_verified": true,
+    "cases": [
+      {
+        "case": "scheduling",
+        "passed": true,
+        "seconds": 4.33
+      },
+      {
+        "case": "coding",
+        "passed": true,
+        "seconds": 1.66
+      }
+    ],
+    "tools_executed": 0,
+    "private_conversation_used": false
+  },
+  "previous_running_session_probe": {
+    "result": "Timed out at 45 seconds; no live pass claimed for that process"
+  },
+  "hardware_preview": {
+    "cold_total_seconds": 3.761,
+    "warm_preview_seconds": 0.004,
+    "mandatory_integrity_seconds": 35.727,
+    "preview_hashed_runtime_files": 0,
+    "admission_hashed_runtime_files": 31,
+    "memory_denial_preserved": true,
+    "whole_gui_benchmark": false
+  },
+  "guided_tour": {
+    "synthetic_fixture": true,
+    "widgets": 800,
+    "old_median_step_seconds": 0.185,
+    "new_median_step_seconds": 0.101,
+    "old_surfaces": 8,
+    "new_surfaces": 1,
+    "old_capture_requests": 8,
+    "new_capture_requests": 0
+  },
+  "limitations": [
+    "All source variants tested on this Windows host; native Linux/macOS GUI acceptance not established.",
+    "Linux process-ownership tests skipped on Windows.",
+    "Private-release browser-download test paths remain manual.",
+    "No physical 3090/4090 throughput acceptance or general hallucination-elimination claim.",
+    "Streaming remains experimental and opt-in."
+  ]
+}
