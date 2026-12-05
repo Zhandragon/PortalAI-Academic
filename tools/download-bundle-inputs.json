@@ -144,10 +144,10 @@
     "Universal": "8bb0bd2e20241a20c6721736279983a34942bb8a2f0f3ce9755bbee31cd4e094"
   },
   "reviewed_archives": {
-    "PortalAI-Academic-Windows-Bundle-2026.12.04-bundle14.zip": "03db45340580d44609d2ec32859b1a57da2d7581f0e9683c595bfb7b40fbb4f6",
-    "PortalAI-Academic-Mac-Bundle-2026.12.04-bundle14.zip": "38134b5da292853b75a3a1c813e4851670fdb9564519fb3bf210a05903a5c91d",
-    "PortalAI-Academic-Linux-Bundle-2026.12.04-bundle14.zip": "6b89450ae83be610acbf5381ea744ee1cc27bf72ad52b0f97ee5f2d604bfc3a1",
-    "PortalAI-Academic-Universal-Bundle-2026.12.04-bundle14.zip": "5407e163b856a2855b2101e63e0150a69e57a35a0ec2900e5df57ddb0c692a0d"
+    "PortalAI-Academic-Windows-Bundle-2026.12.04-bundle14.zip": "137c8ad26ab94700f8dd969f026f40552cef275d8481d06946fe6eb58842e612",
+    "PortalAI-Academic-Mac-Bundle-2026.12.04-bundle14.zip": "527851d2672da305e8aa6ebc224cb647ece11fd6b39ac7fde84e8188ee6c127a",
+    "PortalAI-Academic-Linux-Bundle-2026.12.04-bundle14.zip": "d6235a274fab1c2befea2baf6652cab82809aa9a75c33ea7da580293b8047887",
+    "PortalAI-Academic-Universal-Bundle-2026.12.04-bundle14.zip": "3ae849c04d09417fc630344d2ae7c1e75a8bb282af777da2161e65e2f8d3d8fa"
   },
   "setup_launcher": {
     "name": "PortalAI-Setup.exe",

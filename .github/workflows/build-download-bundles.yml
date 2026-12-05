@@ -31,6 +31,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: reviewed-bundle14-artifacts
-          path: build/output/*
+          path: |
+            build/output/*.zip
+            build/output/*.json
+            build/output/*.txt
           compression-level: 0
           retention-days: 7
