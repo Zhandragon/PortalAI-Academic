@@ -1,0 +1,23 @@
+PortalAI r95: portable model choices and maintenance fixes
+
+Full includes separate, optional standard GLM-5.3-Flash IQ2_XXS and
+Lucid abliterated Q2_K_XL entries. The previous Full model ID continues
+to select its existing abliterated weights. Academic keeps one standard
+GLM entry and accepts the new standard ID as an alias.
+
+Settings and the Chat effort editor use the same model-selection hooks.
+An explicit standard choice cannot silently select abliterated weights.
+Existing selections are preserved. Both GLM options remain manual-only,
+experimental and subject to current memory/runtime checks. No new model
+weights are embedded in these installers; no speed claim is made.
+
+A blocked memory-mode change restores the previously saved mode. Small
+private mission metadata writes use the user-output storage budget while
+asset downloads retain their additional download-reserve requirement.
+The existing storage policy and user preferences are not changed.
+
+Thin installers include the current source/configuration and reuse exact
+publisher-pinned dependency downloads. They preserve the preceding r94
+harness, summary, tool-call, hardware-scan and UI responsiveness fixes.
+Native Linux/macOS execution and large-model performance remain separate
+from archive reconstruction and source-level regression validation.

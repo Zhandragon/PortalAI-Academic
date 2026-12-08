@@ -192,6 +192,7 @@ class SettingsPage(tk.Frame):
         self.statuses={key:tk.StringVar(self,value='') for key in ('chat','media')}
         self.status=self.statuses['chat'];self.results=queue.Queue();self.probing=set()
         self._probe_serial = {'chat': 0, 'media': 0}
+        self._probe_pending = set()
         self.saved_values = policy_values(policy)
         allowed=can_user(root,session)
         model_note = model_inventory_note(d['models'])
@@ -335,14 +336,15 @@ class SettingsPage(tk.Frame):
         self._probe_serial[scope] += 1
         # The running probe remains single-flight until its result is drained.
 
-    def refresh_saved(self, models=None, *, policy=None):
+    def refresh_saved(self, models=None, *, policy=None, profile_choices=None):
         """Refresh clean fields only; preserve local drafts and ignore stale scan policy."""
         current = policy_values(load_effective_policy(self.root_dir) if policy is None else policy)
         if models is not None:
             note = model_inventory_note(models)
             if self.inventory_label.cget('text') != note:self.inventory_label.configure(text=note)
         choices = self._installed_choices if models is None else [(m['label'], m['id']) for m in models if m['installed'] and not m.get('vision_only')]
-        profile_choices=weight_profile_choices(self.root_dir,current['weight_edit_profile'])
+        profile_choices=dict(weight_profile_choices(self.root_dir,current['weight_edit_profile'])
+                             if profile_choices is None else profile_choices)
         if current == self.saved_values and choices == self._installed_choices and profile_choices==self.weight_profile_ids:return
         before = dict(self.saved_values)
         drafts = self.values()
@@ -415,7 +417,9 @@ class SettingsPage(tk.Frame):
             return False
 
     def probe(self, scope='chat'):
-        if scope in self.probing:return
+        if scope in self.probing:
+            self._probe_pending.add(scope)
+            return
         self.probing.add(scope);self.statuses[scope].set('Checking current hardware and available memory…')
         self._probe_serial[scope] += 1
         serial = self._probe_serial[scope]
@@ -438,6 +442,10 @@ class SettingsPage(tk.Frame):
         try:
             while True:
                 scope,serial,text=self.results.get_nowait();self.probing.discard(scope)
+                if scope in self._probe_pending:
+                    self._probe_pending.discard(scope)
+                    self.probe(scope)
+                    continue
                 self.section_buttons[scope][0].configure(state='normal')
                 if serial == self._probe_serial[scope]:self.statuses[scope].set(text)
         except queue.Empty:pass

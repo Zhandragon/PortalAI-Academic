@@ -28,6 +28,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -569,9 +570,14 @@ def _tool_arguments(raw):
         if not math.isfinite(value):
             raise ValueError('non-finite JSON number')
         return value
-    parsed = json.loads(raw, parse_constant=invalid_constant, object_pairs_hook=pairs, parse_float=finite)
+    try:
+        parsed = json.loads(raw, parse_constant=invalid_constant, object_pairs_hook=pairs, parse_float=finite)
+    except RecursionError as exc:
+        raise ValueError('argument nesting exceeds parser limits') from exc
     if not isinstance(parsed, dict):
         raise ValueError('arguments must decode to a JSON object')
+    from tool_schema import validate_json
+    validate_json(parsed)
     return parsed
 
 
@@ -579,11 +585,21 @@ def validate_tool_batch(calls, *, previous_ids=(), schemas=None):
     """Validate the complete batch before saving call metadata or any effect."""
     if not isinstance(calls, list):
         raise InvalidToolBatch('Tool-call batch is not a list.')
+    metadata = [_tool_metadata(call) for call in calls]
+    # Availability and scheduling are hard preconditions, not argument syntax.
+    # Check them before the repairable JSON/schema gate on every inference path.
+    for isolated in ('tool_help', 'chat_checkpoint'):
+        if len(calls) != 1 and any(name == isolated for _, name, _ in metadata):
+            raise InvalidToolBatch(isolated + ' must be called alone, between completed tool batches.')
+    if schemas is not None:
+        offered = {row['function']['name'] for row in schemas}
+        if any(name not in offered for _, name, _ in metadata):
+            raise InvalidToolBatch('A tool was called before loading its definition or outside the current menu. '
+                                   'Use tool_help alone when available. No actions from this response were executed.')
     seen = set(previous_ids)
     actions = set()
     prepared = []
-    for index, call in enumerate(calls, 1):
-        identifier, name, function = _tool_metadata(call)
+    for index, (call, (identifier, name, function)) in enumerate(zip(calls, metadata), 1):
         if identifier in seen:
             raise InvalidToolBatch(f'Tool call {index} reuses an existing ID; automatic replay was blocked.')
         seen.add(identifier)
@@ -5189,6 +5205,7 @@ class NativeChat:
             'output_tokens': max(0, admitted), 'admitted': fits}
         if not fits:
             raise InvalidToolBatch(('Nice returned a truncated tool call' if truncated else 'Nice printed a tool call as text') +
+                (': ' + repair_state.get('serialization_failure', '') if truncated else '') +
                 ', but a correction does not fit the current context. No tool from that response was executed.')
         self._check_login()
         if self.cancel_event.is_set():
@@ -5404,8 +5421,6 @@ class NativeChat:
                 previous_ids.update(row.get('tool_call_id') for row in self.session['messages'] if row.get('role') == 'tool')
                 prepared = validate_tool_batch(calls, previous_ids=previous_ids, schemas=_request_tools(self))
                 if any(name=='chat_checkpoint' for _call,name,_args in prepared):
-                    if len(prepared)!=1:
-                        raise InvalidToolBatch('chat_checkpoint must be called alone, between completed tool batches.')
                     try: checkpoint_validate(prepared[0][2],self.session['messages'])
                     except ValueError as exc: raise InvalidToolBatch(str(exc)) from exc
                 if repaired and any((name, json.dumps(args, sort_keys=True, ensure_ascii=True)) in attempted_actions
@@ -5537,7 +5552,7 @@ class NativeChat:
                 try:
                     self._check_login()
                     self.session['messages'].append({'role': 'assistant', 'content': diagnostic,
-                        'tool_validation_error': str(exc),
+                        'tool_validation_error': str(exc), 'incomplete': True,
                         'inference': dict(getattr(self, '_last_generation_metadata', {}) or {}),
                         'tool_correction': dict(repair_state.get('format_budget') or {})})
                     self.store.save_session(self.session)

@@ -81,6 +81,9 @@ class ToolArgumentStream:
                 self.containers[-1][1] = self.containers[-1][0] == '{'
             elif char in '{[':
                 self.depth += 1
+                from tool_schema import MAX_JSON_DEPTH
+                if self.depth > MAX_JSON_DEPTH:
+                    raise ValueError('Tool argument nesting exceeds 32 levels')
                 self.containers.append([char, char == '{'])
             elif char in '}]':
                 if not self.containers or self.containers[-1][0] != {'}':'{', ']':'['}[char]:
@@ -322,7 +325,7 @@ def correction_message(tool_names=()) -> dict:
         "That text was not executed. For an action authorized by the user's current request, issue an actual structured "
         "API tool_calls response using only the supplied functions: " + ", ".join(names) + ". "
         "Do not print <tool_call>, <function=...>, tool JSON, or a fenced command as a substitute for invoking a tool. "
-        "Autoedit is an ai_tools.py command invoked through the supplied shell function, not a separate function name. "
+        "Use each supplied function's own schema and workflow guidance; do not invent function names or argument fields. "
         "Earlier tool results in this conversation remain valid: do not repeat a completed or uncertain action; continue only remaining authorized work. "
         "If the user only requested an explanation or example, answer it without executing anything. "
         "Do not claim that any action completed until its tool result confirms completion."

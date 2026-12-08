@@ -34,6 +34,24 @@ class MissionCatalogTests(unittest.TestCase):
         disarm(self.root, row['id'])
         return self.store.load(row['id'])
 
+    def test_metadata_uses_output_headroom_but_preserves_storage_floor(self):
+        from types import SimpleNamespace
+        from runtime_policy import require_space, GIB
+        row = self.stopped()
+        (self.root/'Agent/hardware_profiles.json').write_text(json.dumps({'storage': {
+            'minimum_free_gib':25, 'minimum_free_fraction':0, 'output_reserve_gib':100}}))
+        usage = SimpleNamespace(total=500*GIB, used=474*GIB, free=26*GIB)
+        with patch('runtime_policy.shutil.disk_usage', return_value=usage):
+            self.catalog.mark_origin(row['id'])
+            self.assertEqual(self.catalog.read(row['id'])['origin']['kind'], 'user')
+            with self.assertRaisesRegex(RuntimeError, 'reserve'):
+                require_space(self.root, 4096)
+            before = self.catalog.path(row['id']).read_bytes()
+            usage.free = 24*GIB
+            with self.assertRaisesRegex(RuntimeError, 'reserve'):
+                self.catalog.mark_origin(row['id'], 'validation', 'fixture')
+            self.assertEqual(self.catalog.path(row['id']).read_bytes(), before)
+
     def test_default_user_view_excludes_unknown_and_groups_legacy_diagnostics(self):
         ordinary = self.store.create('My weekly research')
         legacy = self.store.create('Stop lifecycle test: do not execute any model actions')

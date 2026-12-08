@@ -2744,6 +2744,8 @@ def main(authenticated=None):
         from effort_policy import load_preferences as load_effort_preferences
         saved_effort = load_effort_preferences(root, policy=current_policy['policy'])
         cfg=current_policy["policy"];budget=current_policy["storage"]
+        from settings_page import weight_profile_choices
+        saved_weight_profiles=weight_profile_choices(root,cfg.get("weight_edit_profile","original"))
         from mission_runner import Missions, ACTIVE
         from mission_supervisor import read_policy
         mission_store=Missions(root)
@@ -2768,6 +2770,7 @@ def main(authenticated=None):
             'process_text':format_processes(process_rows, activity_sample.get('gpu_processes'), activity_sample.get('process_counters'))+'\n\n'+'\n'.join(stages),
             'observed_events':process_events+stage_events,
             'settings_models':current_policy['models'],
+            'weight_profile_choices':saved_weight_profiles,
             'settings_policy':current_policy['policy'], 'saved_effort':saved_effort,
             'policy_sampled_at':policy_sampled_at,
             'storage_budget':budget,
@@ -3815,7 +3818,8 @@ def main(authenticated=None):
                 # Policy I/O belongs to the monitor worker. A sample started
                 # before a deliberate save cannot overwrite that newer UI choice.
                 if data.get('policy_sampled_at', 0) >= last_policy_edit[0]:
-                    settings_page.refresh_saved(data.get('settings_models'), policy=data['settings_policy'])
+                    settings_page.refresh_saved(data.get('settings_models'), policy=data['settings_policy'],
+                        profile_choices=data['weight_profile_choices'])
                     if native_chat_panel is not None and not native_chat_panel.busy:
                         native_chat_panel.effort.sync_saved_choice(
                             policy=data['settings_policy'], preferences=data['saved_effort'])

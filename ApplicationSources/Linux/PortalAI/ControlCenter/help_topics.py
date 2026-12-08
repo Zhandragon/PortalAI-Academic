@@ -23,6 +23,10 @@ class TopicList(tk.Canvas):
         if first==0 and last=='end':self.items=[];self.selected=None;self._draw()
         else:super().delete(first)
     def insert(self,index,text):self.items.append(str(text));self._draw()
+    def replace_items(self,items,selected=None):
+        self.items=[str(item) for item in items]
+        self.selected=selected if selected is not None and 0<=selected<len(self.items) else None
+        self._draw()
     def curselection(self):return () if self.selected is None else (self.selected,)
     def selection_clear(self,*_):self.selected=None;self._draw()
     def selection_set(self,index):self.selected=int(index);self._draw()

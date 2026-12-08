@@ -79,7 +79,7 @@ class MissionCatalog:
         path = self.path(mid)
         encoded = json.dumps(entry, indent=2, ensure_ascii=True)
         if len(encoded.encode('utf-8')) > 128 * 1024: raise ValueError('Mission catalogue entry is too large')
-        require_space(self.root, len(encoded.encode('utf-8')) + 4096)
+        require_space(self.root, len(encoded.encode('utf-8')) + 4096, for_outputs=True)
         self.check(path.parent).mkdir(parents=True, exist_ok=True)
         part = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
         identity = None

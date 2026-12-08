@@ -39,7 +39,9 @@ def register_installed(root,policy):
     # A saved shared policy must not restore an obsolete edition variant or
     # make an incomplete split model appear installed after an upgrade.
     policy['models']=[m for m in policy['models'] if m['id'] not in managed]
+    from academic_policy import asset_allowed
     for model in data['models']:
+        if not asset_allowed(model):continue
         try:
             complete=weight_bytes(Path(root)/model['path'])==model['bytes']
             if model.get('projector_bytes'):

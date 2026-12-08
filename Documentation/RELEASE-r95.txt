@@ -1,0 +1,62 @@
+PortalAI r95 — model selection, harness and interface maintenance
+Release preparation: source and local package validation are documented below.
+Publication is a separate delivery step.
+
+This update adds a separate optional standard GLM-5.3-Flash IQ2_XXS choice in
+Full alongside Lucid abliterated Q2_K_XL. Existing Full selections retain their
+previous meaning. Academic keeps its standard model and accepts the compatible
+standard-ID alias. Settings and Chat effort use shared selection hooks; an
+explicit standard choice cannot silently switch to abliterated weights.
+
+The Qwen4 35B standard/abliterated pair and Qwen3.6 35B-A3B MoE integration
+remain available through their compatible native engines. This release does
+not establish new large-model intelligence or speed results. Qwen4 capacity
+recommendations distinguish 24 GB VRAM / 32 GB RAM and 24 GB VRAM / 64 GB RAM systems;
+fresh memory checks remain authoritative. GLM is manual-only and experimental.
+
+Harness maintenance makes syntax correction depend on the currently supplied
+tool schemas, keeps unsupported/unloaded tool calls outside the repair loop,
+bounds nested/nonfinite JSON, and records incomplete tool failures clearly.
+General guidance distinguishes finishing one operation from completing the
+user's whole request. Summary provenance continues to distinguish original
+requirements, assistant hypotheses, proposed work and actual tool receipts.
+No prompt-specific ethical phrase or benchmark answer was added as guidance.
+
+The streaming editor moves storage and runtime checks to an ordered worker;
+stale results cannot overwrite newer choices. Hardware-preview requests queue
+the latest selection instead of being discarded during an existing scan, and
+edited weight profiles invalidate stale previews. Help filtering now redraws
+once; current Expert streaming help covers shared controls, memory gates and
+previous-engine/uninstall behavior. Blocked memory-mode edits restore the saved
+mode. Small mission metadata writes use the user-output storage budget, while
+new downloads retain their additional storage reserve.
+
+Installers remain small online kits. They contain installer code, application
+changes and checksum-pinned metadata. Dependencies, environments and optional
+model weights download separately. Existing models and user choices are
+preserved. The immutable public r93 dependency baseline is verified and combined
+with the included r95 changes; the resulting complete application inventory is
+checked. Platform-specific features and host requirements still apply.
+
+Validation: accepted candidate 12 kits and 18 platform reconstructions passed;
+all 20 local artifact hashes were freshly rechecked on 8 December. Six source
+variants passed the targeted GLM/selection/storage/interface suites. The later
+installer/catalog suite ran 47 cases per edition and suite-route checks 48 per
+edition, plus 14 direct label/downgrade checks and 11 deployment fixture cases.
+These are repeated checks across variants, not unique benchmark questions.
+All 12 promoted kits and 18 fresh reconstructions passed; matching checksums
+and source provenance accompany these packages.
+
+Limited CPU live checks used Qwen3 1.7B and Qwen3 4B, not Qwen4 35B. The 4B
+95-token explanation sample decoded at 6.85 tokens/sec; it is not a general
+throughput benchmark. A semantic negation failure remained despite preserved
+source context, so valid tool JSON and provenance labels do not guarantee a
+model's reasoning. No new native Linux/macOS GUI/inference, Radeon GPU, RTX 3090
+or RTX 4090 large-model acceptance is claimed. Streaming v2 remains experimental,
+disabled by default, reversible, and gated by current hardware/memory.
+
+Publication artifacts: application 2026.12.06-Desktop-r95; bundle 2026.12.06-bundle16;
+Full online25; Trial-online22. Final checksums and source commit provenance
+will be supplied with the promoted packages. Model weights are optional and
+remain subject to their publishers' licences; no weights are embedded or sold
+as part of these installers.

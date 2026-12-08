@@ -143,12 +143,14 @@ def choices(catalog, edition, platform, primary=None):
         if edition == 'Academic' and asset['edition'] == 'Full':
             continue
         if asset['kind'] == 'installer':
+            version_label = asset.get('version_label')
+            suffix = ' (' + version_label.strip() + ')' if isinstance(version_label, str) and version_label.strip() else ''
             title = asset['edition'] + ' ' + asset['platform']
             rows.append({'id': 'copy:' + asset['id'], 'action': 'copy', 'asset': asset,
-                         'label': 'Keep ' + title + ' installer copy'})
+                         'label': 'Keep ' + title + ' installer copy' + suffix})
             if asset['platform'] == platform and asset['edition'] != primary:
                 rows.append({'id': 'app:' + asset['edition'], 'action': 'application', 'asset': asset,
-                             'label': 'Install PortalAI ' + asset['edition'] + ' for ' + platform})
+                             'label': 'Install PortalAI ' + asset['edition'] + ' for ' + platform + suffix})
         elif asset['platform'] == platform:
             title = 'PortalAI Abliterator' if asset['utility'] == 'abliterator' else 'PortalAI Home Assistant Projection'
             rows.append({'id': 'utility:' + asset['id'], 'action': 'utility', 'asset': asset, 'label': title})

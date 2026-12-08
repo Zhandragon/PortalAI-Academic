@@ -890,6 +890,36 @@ TOPICS = {
                 'enabling OS features or booting a guest. Explicit VM tests must never fall back to a host '
                 'shell or TCG under a secure-VM label.'}}
 
+TOPICS['expert_streaming'] = {
+    'title': 'Expert streaming and model loading',
+    'category': 'Chat, history and vision',
+    'aliases': ['streaming acceleration', 'expert cache', 'Qwen4', 'MoE', 'GLM', 'MTP', 'previous engine'],
+    'body': (
+        'The Chat effort bar selects Fast 1.7B, Balanced 4B, Deep 27B, Qwen 3.6 MoE 35B-A3B, '
+        'Qwen4 35B-A3B, or GLM 5.3 Flash. The larger choices use Deep reasoning budgets. '
+        'Only installed models allowed by this edition are selectable; large-model routes remain experimental. '
+        'Settings and Chat share the saved model, variant and Model loading choices. Automatic fits the hardware; '
+        'a session unlock permits a slower route but never overrides RAM/VRAM admission.\n\n'
+        'Open Streaming acceleration (experimental) from Settings > Chat model and memory, '
+        'or Chat > … > Effort. Both open the same immediate-save editor and reflect saved changes. '
+        'Streaming v2 is optional, installed alongside the previous engine, and disabled by default. '
+        'Changes apply on the next model launch; they do not alter a running inference.\n\n'
+        'Adaptive cache allocates GPU and managed RAM expert storage within current reserves. '
+        'Asynchronous transfers and read-ahead may reduce stalls; the prefetch choice is a ceiling. '
+        'Separate prompt processing uses its own memory budget. CPU share distributes uncached experts. '
+        'The RAM cache cap can reduce automatic allocation, not force more memory. '
+        'GLM MTP verifies draft tokens and activates only for supported models with enough memory; '
+        'it is not available for every Qwen route. Any feature can be disabled or reduced by admission.\n\n'
+        'Use previous engine disables v2. To remove it, stop the model, then choose Uninstall v2; '
+        'the manager checks active processes and verified runtime files. Model weights and the previous engine remain. '
+        'Runtime checks and file operations run in the background so a slow drive does not freeze the editor. '
+        'CPU sharing, cache choices and MTP can be slower on some hardware. Limited Windows checks do not establish '
+        'general throughput gains or native Linux/macOS inference acceptance. Fresh integrity and memory checks still run before loading.')}
+ACTION_TOPICS.update({'Streaming acceleration': 'expert_streaming', 'Use previous engine': 'expert_streaming',
+                      'Uninstall v2': 'expert_streaming'})
+TOPIC_ALIASES['streaming_acceleration'] = 'expert_streaming'
+
+
 def canonical_topic(key):
     return TOPIC_ALIASES.get(key, key)
 

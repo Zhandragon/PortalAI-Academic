@@ -25,8 +25,8 @@ sys.path.insert(0,str(REPO/'InstallerSources/Windows'))
 sys.path.insert(0,str(SOURCE))
 import prepare
 
-VERSION='2026.12.05-Desktop-r94'
-REVISION='2026.12.05-PayHip-online24'
+VERSION='2026.12.06-Desktop-r95'
+REVISION='2026.12.06-PayHip-online25'
 BASE_PINS={}
 SHARED_INPUTS=None
 SHARED_VERSION=None
@@ -96,7 +96,8 @@ def make_spec(system,inputs,work,native_exe):
   overlay=pin(overlay_path);overlay['file']='editions/'+overlay.pop('path')
   base_pin=pin(base.path);base_pin['file']=base_pin.pop('path');base_pin['url']=f'https://github.com/Zhandragon/PortalAI-Academic/releases/download/v{SHARED_VERSION or version}/'+base.path.name
   base_pin['root']=base.root.rstrip('/')
-  result=dict(platform=system,application_version=version,packaging_revision=REVISION,base=base_pin,base_outer=base_outer,
+  source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()
+  result=dict(source_commit=source_commit,platform=system,application_version=version,packaging_revision=REVISION,base=base_pin,base_outer=base_outer,
     overlay=overlay,outer_overlay=outer_overlay,outer_remove=sorted(set(base.members)-set(full.members)),
     payload_overlay=payload_overlay,payload_remove=removed,full_payload_inventory=inventories['Full'],
     full_baseline_sha256=full_sha,edition=TARGET_EDITION,output_folder=f'PortalAI-{TARGET_EDITION}-{system}-{version}',preparation_reserve_bytes=8*1024**3)
@@ -130,7 +131,7 @@ def kit_readme(profile):
  return f'''PORTALAI FULL — {profile.upper()} — PAYHIP ONLINE INSTALLER
 One Full/uncensored offering. Standard and abliterated model options.
 
-Windows, Mac and Linux applications: 2026.12.05-Desktop-r94.
+Windows, Mac and Linux applications: 2026.12.06-Desktop-r95.
 Packaging: {REVISION}. Platform features differ; this is not a claim of new
 Mac/Linux feature parity or physical Mac/Linux acceptance.
 
@@ -164,8 +165,10 @@ uses up to 8,192 context; RTX 4090 + 64 GiB RAM uses up to 16,384 context.
 Fresh free-memory checks still gate loading. Qwen4 has its own compatible
 engine and uses the shared Settings/Chat effort and experimental streaming
 controls. These are capacity recommendations, not measured speed claims.
-GLM uses the merged Lucid abliterated Q2_K_XL model (101.25 GiB); Academic
-retains the standard upstream model. Published Q8 results do not prove Q2 quality.
+Full offers separate standard GLM IQ2_XXS (94.85 GiB) and merged Lucid
+abliterated Q2_K_XL (101.25 GiB) options. Academic retains one standard GLM
+entry. Both choices are manual-only and memory-gated; explicit standard choices
+do not fall back to abliterated weights. Published Q8 results do not prove Q2 quality.
 Initial shared downloads are about 633 MiB Windows, 563 MiB Mac and 509 MiB Linux;
 the universal kit retrieves all three. Large selected models download later and
 can require tens or hundreds of GB. Reserve at least 8 GiB to prepare one kit,

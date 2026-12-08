@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "application_version": "2026.12.06-Desktop-r95",
+  "bundle_version": "2026.12.06-bundle16",
+  "edition": "Academic",
+  "application_source_commit": "f3f968c7a2717b3b9d7f6a9f8401a0bf0a5b5d8a",
+  "candidate_manifest_sha256": "85d81dfd9de9890a02021d35150928d00bbbd54b6f62543351ee2588ae303a88",
+  "promotion_scope": "Outer installer guides, publication/provenance metadata, checksum layers and bound Windows bootstrap launchers; application/native payload bytes stay unchanged.",
+  "immutable_baseline_tag": "v2026.12.04-Desktop-r93",
+  "optional_remote_installer_version_label": "published r94",
+  "claims": {
+    "model_weights_embedded": false,
+    "environment_embedded": false,
+    "new_large_model_inference_acceptance": false,
+    "new_native_Mac_Linux_acceptance": false,
+    "throughput_improvement": false
+  },
+  "final_artifact_manifest": "tools/minimal-online-release.json",
+  "prepared_local_installer_manifest_sha256": "58f66cb64faefbadacc665ca15087bc3faba5df1569ce04e4cb2c74ea8e3dbd5",
+  "prepared_artifacts_verified": true
+}

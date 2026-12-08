@@ -61,6 +61,18 @@ class ChatEffortUITests(unittest.TestCase):
         control._sync_linked_voice('fast')
         self.assertEqual(control.panel.settings['tts_model'],'qwen')
 
+    def test_failed_loading_save_restores_named_saved_memory_mode(self):
+        control=controls()
+        control.panel.app=SimpleNamespace(_portalai_account_session=None)
+        control._saved_memory_mode='offload'
+        control._choice_signature=('model','standard','cpu',8192,'deep',None,'offload','original')
+        control.memory_mode=Mock();control.memory_mode.get.return_value='resident'
+        control._module.return_value=SimpleNamespace(save=Mock(side_effect=OSError('read only')))
+        with patch('account_permissions.require_user'):
+            control._memory_changed()
+        control.memory_mode.set.assert_called_once_with('offload')
+        control.panel._notice.assert_called_once()
+
     def test_locked_profile_does_not_change_preference(self):
         control = controls()
         control.capability_data = {'profiles': {'deep': {

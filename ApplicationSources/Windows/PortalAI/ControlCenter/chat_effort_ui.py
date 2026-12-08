@@ -102,6 +102,7 @@ class ChatEffortControls:
         self._details = None
         self.on_choice_saved = None
         self._choice_signature = None
+        self._saved_memory_mode = 'auto'
         self._automatic_model = None
         self.size_profile = self.profile
         self._choice_notice_pending = False
@@ -230,7 +231,8 @@ class ChatEffortControls:
         # arrives with it. Automatic observations are scoped to this exact choice.
         profile = selection.tier_for_model(policy.get('selection')) or preferences['chat']
         signature = (policy.get('selection'), variant, policy.get('backend'),
-                     policy.get('context_tokens'), preferences['chat'], policy.get('_profile_id'), policy.get('memory_mode', 'auto'))
+                     policy.get('context_tokens'), preferences['chat'], policy.get('_profile_id'), policy.get('memory_mode', 'auto'),
+                     policy.get('weight_edit_profile', 'original'))
         automatic = getattr(self, '_automatic_model', None)
         if automatic and automatic[0] != signature: automatic = None
         if policy.get('selection') == 'auto' and isinstance(loaded_model, dict):
@@ -249,7 +251,8 @@ class ChatEffortControls:
         self.profile = profile
         self.size_profile = size
         self.scale.set(SIZE_LEVELS.index(size)); self.uncensored.set(variant == 'uncensored')
-        if hasattr(self, 'memory_mode'): self.memory_mode.set(policy.get('memory_mode', 'auto'))
+        self._saved_memory_mode = policy.get('memory_mode', 'auto')
+        if hasattr(self, 'memory_mode'): self.memory_mode.set(self._saved_memory_mode)
         self.active_options = {}; self.active_plan = None; self.capability_data = None
         self._probe_serial += 1  # Discard an old variant/model probe immediately.
         self._render()
@@ -454,8 +457,8 @@ class ChatEffortControls:
 
     def details_text(self):
         lines = [
-            'The five slider positions select 1.7B, 4B, 27B, Qwen MoE 35B-A3B, and GLM 5.3 Flash. '
-            'The last two use Deep reasoning budgets and select the installed edition variant. They are manual choices, not automatic recommendations. '
+            'The '+str(len(SIZE_LEVELS))+' slider positions select '+', '.join(SIZE_LABELS[name] for name in SIZE_LEVELS)+'. '
+            'The MoE and GLM choices use Deep reasoning budgets and select the installed edition variant. They are manual choices, not automatic recommendations. '
             'Uncensored independently chooses the matching abliterated variant; unchecked uses Standard. '
             'The model and variant synchronize with Settings. Automatic in Settings retains hardware fallback. '
             'After Startup, Auto shows the model that loaded; this does not save a different model choice.',
@@ -635,7 +638,7 @@ class ChatEffortControls:
 
 
     def _memory_changed(self, _event=None):
-        previous = self._choice_signature[-1]
+        previous = self._saved_memory_mode
         if self.panel.busy:
             self.memory_mode.set(previous); return
         try:

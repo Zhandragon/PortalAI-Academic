@@ -54,6 +54,18 @@ class SuiteInstallerTests(unittest.TestCase):
         rows=suite.choices(self.catalog,'Full','Windows','Full');ids={r['id'] for r in rows}
         self.assertIn('app:Academic',ids);self.assertIn('copy:mac',ids)
         self.assertNotIn('app:Full',ids)
+    def test_optional_published_version_label_preserves_choice_ids(self):
+        before=suite.choices(self.catalog,'Full','Windows','Full')
+        self.catalog['assets'][0]['version_label']='published r94'
+        after=suite.choices(self.catalog,'Full','Windows','Full')
+        self.assertEqual([r['id'] for r in before],[r['id'] for r in after])
+        for row in after:
+            if row['asset']['id']=='test':
+                self.assertTrue(row['label'].endswith(' (published r94)'))
+            else:
+                self.assertNotIn('published r94',row['label'])
+        self.assertEqual(suite.plan(self.catalog,[],'Full','Windows','Full')['rows'],[])
+
     def test_utility_filtered_to_native_os(self):
         self.assertFalse(any(r['action']=='utility' for r in suite.choices(self.catalog,'Full','Linux')))
     def test_duplicate_and_unknown_rejected(self):

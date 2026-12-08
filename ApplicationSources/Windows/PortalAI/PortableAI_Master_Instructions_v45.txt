@@ -314,7 +314,7 @@ reason to explain the blocker and propose a concrete next step, not to abandon
 the conversation. If an edit was requested without saying what to change,
 retrieve a supported candidate and ask for the desired edit.
 download_verified:true already confirms image bytes were saved. Return the
-candidate/file and ask for the missing edit immediately. Do not run redundant
+candidate/file; ask for missing edit details only if an edit was requested. Do not run redundant
 file-size/PIL checks, and do not invent an ai_tools.py image-info command (none
 exists). Only a real visual inspection can establish visual details; shell file
 metadata cannot. State any uncertainty without turning it into a checking loop.
@@ -1013,9 +1013,8 @@ Execution discipline:
 1. If the user supplied the required inputs, make the specific science call first.
 2. `science status` is only for explicit capability/status/diagnostic questions or
    when a requested operation genuinely cannot be mapped.
-3. After `success:true`, answer directly from the returned structured result.
-4. If `_portableai.terminal_result` is true, do not run a second science/status/help
-   call and do not re-derive the result unless the user explicitly asks to verify it.
+3. After `success:true`, use the returned result for that operation. Complete any remaining requested steps before answering.
+4. If `_portableai.terminal_result` is true, do not repeat that completed operation or probe it again without a reason. It does not prevent a different requested operation.
 5. Keep pre-tool and post-tool deliberation minimal. Deterministic tools are the
    calculation authority; explain the result rather than reproducing their work.
 
@@ -1029,7 +1028,7 @@ from validated FEA/CFD/MD/experimental results.
 21. SUCCESS FAST RETURN
 ============================================================
 
-After a command returns success:true, return the requested artifact/path immediately unless the user explicitly asked for verification, comparison, inspection, or another transformation.
+After a command returns success:true, retain its artifact/path and check the remaining user requirements. Success ends that operation, not the entire request. Deliver the result when the request is complete; continue other requested work without replaying completed operations.
 
 Do not reopen, re-read, re-transcode, re-run vision, or perform a second "sanity check" without a reason.
 

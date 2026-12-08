@@ -33,7 +33,7 @@ class AssistantGuidanceTests(unittest.TestCase):
             self.assertEqual(first, missing)
             self.assertLess(len(first), 4000)
             self.assertIn(REVISION, first)
-            self.assertIn("Your conversational name is Nice", first)
+            self.assertIn("You are Nice, hosted by PortalAI", first)
             self.assertIn("structured function tools", first)
             self.assertNotIn(str(ROOT), first)
 
@@ -46,9 +46,9 @@ class AssistantGuidanceTests(unittest.TestCase):
 
     def test_runtime_limits_survive_compact_guidance(self):
         guide = host_guidance(ROOT)
-        for required in ("evidence-guided plan", "elapsed time and progress", "image_url and page_url",
-                         "Search limits do not block other requested work",
-                         "not limited to Wikipedia", "_portableai.terminal_result:true",
+        for required in ("For existing images", "image_url/page_url",
+                         "Search time limits do not block other work",
+                         "_portableai.terminal_result:true",
                          "English-only CPU Piper", "voice-clone/voice-design",
                          "signed-in account", "incremental snapshots", "account denials",
                          "Only explicitly armed missions run", "Never escalate mode",
@@ -58,12 +58,12 @@ class AssistantGuidanceTests(unittest.TestCase):
 
     def test_image_fetch_edit_clarification_and_timeout_recovery_are_explicit(self):
         guide = host_guidance(ROOT)
-        for required in ('fetch URL returns readable text AND images/image_urls',
-                         'Use these with download-image', 'Ask for the desired edit if unspecified',
+        for required in ('fetch returns text and image URLs',
+                         'for download-image', 'For requested edits, clarify missing requirements',
                          'Downloading verifies bytes, not subject identity',
                          'Never guess URL variants after a 404',
                          'Timeouts preserve completed results', 'never replay uncertain effects',
-                         'Report the blocker instead of ending silently'):
+                         'Continue or report the blocker'):
             with self.subTest(required=required):self.assertIn(required, guide)
 
     def test_master_has_no_superseded_execution_claims(self):

@@ -25,6 +25,7 @@ MODEL_LABELS = {"qwen1.7-abliterated-q8": "Qwen 3 · 1.7B Abliterated · Q8_0 ·
 
 MODEL_LABELS.update({
     'qwen36-moe-q3': 'Qwen 3.6 - 35B-A3B Standard - Q3_K_M',
+    'glm53-flash-standard-iq2xxs': 'GLM 5.3 Flash Standard - IQ2_XXS (experimental)',
     'glm53-flash-iq2xxs': 'GLM 5.3 Flash Standard - IQ2_XXS (experimental)',
     'glm53-flash-abliterated-q2xl': 'GLM 5.3 Flash Abliterated (Lucid) - Q2_K_XL (experimental)',
 })

@@ -62,9 +62,11 @@
   ],
   "selection_aliases": {
     "glm53-flash-abliterated-q2xl": "glm53-flash-iq2xxs",
-    "qwen4-moe-abliterated-q4": "qwen4-moe-standard-q4"
+    "qwen4-moe-abliterated-q4": "qwen4-moe-standard-q4",
+    "glm53-flash-standard-iq2xxs": "glm53-flash-iq2xxs"
   },
   "replaced_model_ids": [
-    "glm53-flash-abliterated-q2xl"
+    "glm53-flash-abliterated-q2xl",
+    "glm53-flash-standard-iq2xxs"
   ]
 }

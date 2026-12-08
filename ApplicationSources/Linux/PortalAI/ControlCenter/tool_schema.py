@@ -7,6 +7,34 @@ from __future__ import annotations
 
 import math
 
+MAX_JSON_DEPTH = 32
+
+
+def validate_json(value):
+    """Bound every JSON value, including schema-free extension/tool inputs.
+
+    Iterative traversal keeps malformed model output out of Python recursion;
+    permissive schemas relax field constraints, not JSON framing or finiteness.
+    """
+    pending = [(value, 0)]
+    while pending:
+        item, depth = pending.pop()
+        if isinstance(item, (dict, list)):
+            if depth >= MAX_JSON_DEPTH:
+                raise ValueError('argument nesting exceeds 32 levels')
+            if isinstance(item, dict):
+                if any(not isinstance(key, str) for key in item):
+                    raise ValueError('JSON object keys must be strings')
+                children = item.values()
+            else:
+                children = item
+            pending.extend((child, depth + 1) for child in children)
+        elif type(item) is float:
+            if not math.isfinite(item):
+                raise ValueError('JSON number must be finite')
+        elif item is not None and type(item) not in (str, int, bool):
+            raise ValueError('argument must contain only JSON values')
+
 KEYS = {'type', 'properties', 'required', 'additionalProperties', 'items', 'enum', 'const',
         'oneOf', 'anyOf', 'allOf', 'minItems', 'maxItems', 'uniqueItems', 'minLength', 'maxLength',
         'minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum',
@@ -52,6 +80,8 @@ def _unique_key(value, depth=0):
 
 
 def validate(value, schema, path='$', *, depth=0):
+    if depth == 0:
+        validate_json(value)
     if depth > 32:
         raise ValueError(path + ': argument nesting exceeds 32 levels')
     if schema is True:

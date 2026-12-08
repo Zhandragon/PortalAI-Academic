@@ -10,11 +10,12 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import zipfile
 
-VERSION = '2026.12.05-Desktop-r94'
-GUIDE = 'Documentation/Harness_r94.txt'
+VERSION = '2026.12.06-Desktop-r95'
+GUIDE = 'Documentation/Portable_Models_r95.txt'
 
 def sha(path):
     with Path(path).open('rb') as stream:
@@ -40,6 +41,7 @@ def build(repo, previous, stage, runtime_root, trial=False):
     old = release['distribution_version']
     assert old == '2026.11.27-Desktop-r87'
     edition = release['upgrade']['edition']
+    source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
     assert bool(release.get('trial')) == trial
     original_components = json.dumps(release['components'], sort_keys=True)
     assert sha(package/'payload.zip') == release['payload']['sha256']
@@ -97,10 +99,10 @@ def build(repo, previous, stage, runtime_root, trial=False):
                 dest.writestr(name, data)
     replacement.replace(package/'payload.zip')
     release['payload'].update(bytes=(package/'payload.zip').stat().st_size, sha256=sha(package/'payload.zip'), members=rows)
-    release.update(distribution_version=VERSION, release='PortalAI-'+VERSION+'-suite-'+edition+('-Trial' if trial else '')+'-Windows', supersedes_release=old)
+    release.update(source_commit=source_commit, distribution_version=VERSION, release='PortalAI-'+VERSION+'-suite-'+edition+('-Trial' if trial else '')+'-Windows', supersedes_release=old)
     upgrade = {**release['upgrade'], **json.loads((package/'upgrade.json').read_text())}
     upgrade['version'] = VERSION
-    upgrade['compatible_versions'] = list(dict.fromkeys(upgrade.get('compatible_versions', [])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92','2026.12.04-Desktop-r93']))
+    upgrade['compatible_versions'] = list(dict.fromkeys(upgrade.get('compatible_versions', [])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92','2026.12.04-Desktop-r93','2026.12.05-Desktop-r94']))
     release['upgrade'] = upgrade
     release['streaming_memory_workflow'] = {'guide':'PortalAI Windows/'+GUIDE,'automatic_action_replay':False,'native_other_platforms_tested':False}
     assert json.dumps(release['components'], sort_keys=True) == original_components
@@ -147,7 +149,7 @@ def build(repo, previous, stage, runtime_root, trial=False):
         for row in rows:
             with archive.open(row['member']) as stream:
                 assert hashlib.file_digest(stream, 'sha256').hexdigest() == row['sha256']
-    report = dict(version=VERSION, edition=edition, trial=trial, archive=str(output), sha256=sha(output), payload_files=len(rows), changed_source_files=sorted(overlay), existing_component_pins_unchanged=True, optional_streaming_added=True, bundled_new_model_bytes=0, native_installer_unchanged=True, archive_and_payload_verified=True, minimum_and_full_install_plans_passed=True, recipient_install_tested=False)
+    report = dict(source_commit=source_commit, version=VERSION, edition=edition, trial=trial, archive=str(output), sha256=sha(output), payload_files=len(rows), changed_source_files=sorted(overlay), existing_component_pins_unchanged=True, optional_streaming_added=True, bundled_new_model_bytes=0, native_installer_unchanged=True, archive_and_payload_verified=True, minimum_and_full_install_plans_passed=True, recipient_install_tested=False)
     dump(stage/'validation.json', report)
     print(json.dumps(report), flush=True)
 

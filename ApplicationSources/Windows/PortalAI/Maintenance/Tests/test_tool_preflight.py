@@ -87,7 +87,8 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(complete.call_count,2)
         p.tool_runtime._execute.assert_not_called()
         self.assertTrue(p.session['messages'][-1]['incomplete'])
-        self.assertIn('schema-guided correction',p.session['messages'][-1]['content'])
+        self.assertIn('correction',p.session['messages'][-1]['content'])
+        self.assertTrue(p.session['messages'][-1]['tool_validation_error'])
         self.assertIsNone(p._web_argument_repair)
 
     def test_dispatched_timeout_still_prevents_automatic_duplicate(self):

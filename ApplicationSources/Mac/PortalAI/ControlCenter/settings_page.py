@@ -162,6 +162,7 @@ class SettingsPage(tk.Frame):
         self.statuses={key:tk.StringVar(self,value='') for key in ('chat','media')}
         self.status=self.statuses['chat'];self.results=queue.Queue();self.probing=set()
         self._probe_serial = {'chat': 0, 'media': 0}
+        self._probe_pending = set()
         self.saved_values = policy_values(policy)
         allowed=can_user(root,session)
         model_note = model_inventory_note(d['models'])
@@ -377,7 +378,9 @@ class SettingsPage(tk.Frame):
             return False
 
     def probe(self, scope='chat'):
-        if scope in self.probing:return
+        if scope in self.probing:
+            self._probe_pending.add(scope)
+            return
         self.probing.add(scope);self.statuses[scope].set('Checking current hardware and available memory…')
         self._probe_serial[scope] += 1
         serial = self._probe_serial[scope]
@@ -400,6 +403,10 @@ class SettingsPage(tk.Frame):
         try:
             while True:
                 scope,serial,text=self.results.get_nowait();self.probing.discard(scope)
+                if scope in self._probe_pending:
+                    self._probe_pending.discard(scope)
+                    self.probe(scope)
+                    continue
                 self.section_buttons[scope][0].configure(state='normal')
                 if serial == self._probe_serial[scope]:self.statuses[scope].set(text)
         except queue.Empty:pass

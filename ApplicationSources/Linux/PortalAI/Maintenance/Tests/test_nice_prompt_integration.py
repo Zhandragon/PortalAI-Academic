@@ -54,7 +54,7 @@ class NicePromptIntegrationTests(unittest.TestCase):
                 prompt = chat.NativeChat.system_prompt(panel)
                 self.assertIn(host_guidance(self.root).strip(), prompt)
                 self.assertEqual(prompt.count("===== CURRENT NICE HARNESS:"), 1)
-                self.assertIn("Your conversational name is Nice", prompt)
+                self.assertIn("You are Nice, hosted by PortalAI", prompt)
                 self.assertIn("structured function tools", prompt)
                 self.assertIn("Synthetic user preference", prompt)
                 self.assertIn("Optional manual:", prompt)
@@ -83,7 +83,7 @@ class NicePromptIntegrationTests(unittest.TestCase):
                 self.assertIn('PortalAI Academic uses standard/censored chat and media models only',prompt)
                 self.assertIn('never use a tool to evade a refusal or replay a completed tool',prompt)
             else:
-                self.assertIn('Media auto: choose a supported variant',prompt)
+                self.assertIn('Media auto chooses a supported variant',prompt)
                 self.assertIn('Media standard/uncensored: omit variant unless the user overrides',prompt)
                 self.assertIn('Never switch on refusal or replay a tool',prompt)
         from profile_paths import ProfileLocked
@@ -139,7 +139,7 @@ class NicePromptIntegrationTests(unittest.TestCase):
                 self.assertLess(len(prompt), 5000 + POLICY_OVERHEAD)
                 self.assertIn("Media/science effort: " + effort, prompt)
                 self.assertIn("Explicit user parameters always prevail", prompt)
-                self.assertIn("Search limits do not block other requested work", prompt)
+                self.assertIn("Search time limits do not block other work", prompt)
 
 
     def test_perf_critical_reaches_all_supported_prompt_scopes(self):

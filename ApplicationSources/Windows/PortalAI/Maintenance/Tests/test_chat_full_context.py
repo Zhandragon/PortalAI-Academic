@@ -58,7 +58,7 @@ class FullContextTests(unittest.TestCase):
                             api,total=p.api_messages();meta=p._last_context_meta
                             self.assertLessEqual(total,meta['budget'])
                             self.assertGreaterEqual(p._admitted_output_tokens(),256)
-                            self.assertIn('Your conversational name is Nice',api[0]['content'])
+                            self.assertIn('You are Nice, hosted by PortalAI',api[0]['content'])
                             self.assertEqual(meta['safety_tokens'],500)
                             self.assertGreater(meta['checkpoint_reserve'],0)
                             if turn==0:

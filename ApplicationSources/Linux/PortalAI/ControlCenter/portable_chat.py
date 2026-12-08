@@ -87,28 +87,43 @@ def main():
       {'type':'function','function':{'name':'write_file','description':'Write a text file inside PortableAI.','parameters':{'type':'object','properties':{'path':{'type':'string'},'content':{'type':'string'}},'required':['path','content']}}},
       {'type':'function','function':{'name':'edit_file','description':'Replace one exact text occurrence in a file inside PortableAI.','parameters':{'type':'object','properties':{'path':{'type':'string'},'old':{'type':'string'},'new':{'type':'string'}},'required':['path','old','new']}}},
     ]
+    events=queue.SimpleQueue(); busy=[False]
+
     def agent_turn():
         try:
-            status.configure(text='Thinking…')
+            events.put(('status','Thinking…'))
             for _ in range(12):
                 data=post_json(api+'/chat/completions',{'model':model,'messages':messages,'tools':tools,'tool_choice':'auto','temperature':0.4})
                 msg=data['choices'][0]['message']; messages.append(msg)
                 calls=msg.get('tool_calls') or []
                 if not calls:
-                    content=msg.get('content') or ''; app.after(0,lambda c=content:add('Qwen',c)); break
+                    content=msg.get('content') or ''; events.put(('message','Qwen',content)); break
                 for call in calls:
                     name=call['function']['name']; raw=call['function'].get('arguments','{}')
                     try: args=json.loads(raw) if isinstance(raw,str) else raw; result=funcs[name](args)
                     except Exception as e: result=f'ERROR: {type(e).__name__}: {e}'
-                    app.after(0,lambda n=name,r=result:add('Tool · '+n,r[-4000:]))
+                    events.put(('message','Tool · '+name,result[-4000:]))
                     messages.append({'role':'tool','tool_call_id':call['id'],'content':result})
-            else: app.after(0,lambda:add('System','Tool-call limit reached.'))
-        except Exception as e: app.after(0,lambda:add('Error',repr(e)))
-        finally: app.after(0,lambda:status.configure(text=f'Qwen · {model}'))
+            else: events.put(('message','System','Tool-call limit reached.'))
+        except Exception as e: events.put(('message','Error',repr(e)))
+        finally: events.put(('idle',f'Qwen · {model}'))
     def submit(event=None):
+        if busy[0]:return 'break'
         s=prompt.get('1.0','end').strip()
         if not s:return 'break'
+        busy[0]=True
         prompt.delete('1.0','end'); messages.append({'role':'user','content':s}); add('You',s); threading.Thread(target=agent_turn,daemon=True).start(); return 'break'
     prompt.bind('<Control-Return>',submit)
+    def drain_events():
+        try:
+            while True:
+                event=events.get_nowait()
+                if event[0]=='message':add(event[1],event[2])
+                else:
+                    status.configure(text=event[1])
+                    if event[0]=='idle':busy[0]=False
+        except queue.Empty:pass
+        app.after(50,drain_events)
+    drain_events()
     app.mainloop(); return 0
 if __name__=='__main__': raise SystemExit(main())

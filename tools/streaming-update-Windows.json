@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.05-Desktop-r94",
+  "version": "2026.12.06-Desktop-r95",
   "status": "experimental-opt-in",
   "files": [
     {
@@ -8,14 +8,19 @@
       "sha256": "85fc7437275c02006c78c31e60c7bdbb711d52ee686e15ad3c0bddf90f89c99b"
     },
     {
+      "path": "Agent/assistant_guidance.py",
+      "bytes": 5597,
+      "sha256": "878d2162e8cf5254c97bea5f6f210be713f2be96ef76f20a869e146d96aca407"
+    },
+    {
       "path": "Agent/chat_model_switch.py",
       "bytes": 24260,
       "sha256": "be0e05dc51eb5e6d09b2ca2aa0cad81793b351d5df42d361c36c97c09ce7f673"
     },
     {
       "path": "Agent/chat_selection.py",
-      "bytes": 4300,
-      "sha256": "9230f3214e994d0e6de20f11d700709e26d2efe9903b81e5dc50610e750e0601"
+      "bytes": 4714,
+      "sha256": "b5007c9989fc661c771af9582e548380c72fc6ad8b3cdfed50064fe099dcdfe8"
     },
     {
       "path": "Agent/chat_vision_policy.py",
@@ -41,6 +46,11 @@
       "path": "Agent/metal_hardware.py",
       "bytes": 1501,
       "sha256": "334884f22da1bbd6eebbb8227e24379e4977499ce0cb60d734c4ef875c3db7f9"
+    },
+    {
+      "path": "Agent/mission_catalog.py",
+      "bytes": 15066,
+      "sha256": "2ddb9ec0c9a224ed7d76b463aa93de8aa64542013f5454e816b2afc788977b47"
     },
     {
       "path": "Agent/model_preferences.py",
@@ -84,8 +94,8 @@
     },
     {
       "path": "Agent/streaming_engine.py",
-      "bytes": 12893,
-      "sha256": "62bbabe04a3e42f7b50b021b06dddf41d7feb73fcca57b2022af70ad0ba3f524"
+      "bytes": 12984,
+      "sha256": "1883072ddd8c4355614e6233cb61bf8d57b3a31b6cfe41a2df610d025f7cd926"
     },
     {
       "path": "Agent/streaming_host_memory.py",
@@ -99,8 +109,8 @@
     },
     {
       "path": "Agent/streaming_models.json",
-      "bytes": 2331,
-      "sha256": "e69d84845944f911cd2f2816b74ec2e83b0982f95ac5845407e49898735a96ea"
+      "bytes": 2423,
+      "sha256": "f9f84d78fa3f9e143e3f9e5b84d6a707cb16ea28bdd9101859bd6b9b2f58f7b3"
     },
     {
       "path": "Agent/streaming_runtimes.json",
@@ -119,8 +129,8 @@
     },
     {
       "path": "ControlCenter/PortableAI_GUI.py",
-      "bytes": 238896,
-      "sha256": "dee1c8f29c7cad1d05da26af5b75bdaed2e89589f58b52af8b375f38946bc5e9"
+      "bytes": 239186,
+      "sha256": "350aefe06cac9d056a2fff47f1c2c1d2375af54550455d34a7bff244f52a9221"
     },
     {
       "path": "ControlCenter/account_presentation.py",
@@ -139,13 +149,13 @@
     },
     {
       "path": "ControlCenter/bundle_inventory.py",
-      "bytes": 17695,
-      "sha256": "09306b691d7c91a6e5b3c4ddca0b2ba47cf91e5978ef26db9689df2b2b28915a"
+      "bytes": 17781,
+      "sha256": "d7f3ece7c93b3e64b0eda7dda63659a7063fcae7c1b27ff648f80ccdda6be603"
     },
     {
       "path": "ControlCenter/chat_effort_ui.py",
-      "bytes": 36041,
-      "sha256": "7c4078e495eea03fd7cf9d19f7377fb205fb8da1728a339459652790f7e7382f"
+      "bytes": 36243,
+      "sha256": "e6a1995c11c6bb755e806729278344e361b138c5d2ca21ba2efcd636032dabaf"
     },
     {
       "path": "ControlCenter/chat_progress.py",
@@ -163,9 +173,24 @@
       "sha256": "90933a3d435e3b5997f24e24e3a2ff484d1f47ab5215c32f34f65800e3483691"
     },
     {
+      "path": "ControlCenter/chat_tool_menu.py",
+      "bytes": 25171,
+      "sha256": "16b41c360f8844538bf7fd5a93f4477bd3268e367901ea95e31c5000cecabd7c"
+    },
+    {
       "path": "ControlCenter/chat_working_memory.py",
       "bytes": 12923,
       "sha256": "cab000dc285c08a2eccde6449c14ca727e737c35bbc7c2069c162f84cfc58eba"
+    },
+    {
+      "path": "ControlCenter/help_catalog.py",
+      "bytes": 86550,
+      "sha256": "9ee4765258f2d9be0d62b007f1c64ec67e1622c339426c6bf25866d14c1c092d"
+    },
+    {
+      "path": "ControlCenter/help_topics.py",
+      "bytes": 3686,
+      "sha256": "2a55a2bb3e78ddcf1b46cfc78b7a4516e954138716ab095767214b25c4d110f3"
     },
     {
       "path": "ControlCenter/modal_guard.py",
@@ -179,8 +204,13 @@
     },
     {
       "path": "ControlCenter/native_chat.py",
-      "bytes": 419915,
-      "sha256": "58121e33a7fa67666c1e60cbf7ad626d98943ddb1b2ea294f73e6076d372ad0c"
+      "bytes": 420198,
+      "sha256": "656e04f9a3fbc88b878817d5c128131f4abdcae58a02f51c65be6692f9fcf3fd"
+    },
+    {
+      "path": "ControlCenter/observed_tool_menu.py",
+      "bytes": 3147,
+      "sha256": "d52c32a72f002b71d32a56bc0c1f216c1a6c5476824ac5d4c0681826be9505d2"
     },
     {
       "path": "ControlCenter/persistent_memory.py",
@@ -188,34 +218,44 @@
       "sha256": "f9713545110f033a5a951d7a422a4f061be32a015e3c94619b121946fe33f2bd"
     },
     {
+      "path": "ControlCenter/portable_chat.py",
+      "bytes": 8956,
+      "sha256": "0e0136b423c5f5122ee5926385dc20d1b8e126f81ee843e9c5db24385dc70fef"
+    },
+    {
       "path": "ControlCenter/release_version.py",
       "bytes": 89,
-      "sha256": "3438f2752577fd38268fb1668602ae63c29c8cf1fba9f20a378acc148872f7ce"
+      "sha256": "cdd8faa69f01f0a47c2954187ff776f57a6df9931141efed48fad2b8cc5c6a97"
     },
     {
       "path": "ControlCenter/settings_page.py",
-      "bytes": 34277,
-      "sha256": "be62b94b812d8e9957650ccd67ccffe5f50b6c575632a9f4432432c88fd47d7e"
+      "bytes": 34645,
+      "sha256": "572d4dcc9e075fd6c82732573517bbd61f05ef453b38678833a41011957b1ada"
     },
     {
       "path": "ControlCenter/streaming_acceleration_ui.py",
-      "bytes": 4967,
-      "sha256": "0403e63624b957f950cf83ed5adb784c5aceea68b14d5438f3a7dfc7c2ca3671"
+      "bytes": 9477,
+      "sha256": "d91a5cb3970f452b91238a88c3b3b4dc9363efd27c97ee053ed331ecb4388f67"
     },
     {
       "path": "ControlCenter/tool_protocol.py",
-      "bytes": 16316,
-      "sha256": "7b3447c455fdeb01767a50bdbb3700c976600b3dc7e2b7e0a2234536e6002b32"
+      "bytes": 16501,
+      "sha256": "da5916ecdf4d396a13b99d98e230f2045f7ca4f2401a9e2126ee3b12124020f9"
     },
     {
       "path": "ControlCenter/tool_schema.py",
-      "bytes": 6680,
-      "sha256": "8cfb52e3ba21e9f9d9275cadd3f7399de6cde8c1e5466e0b078868863ced3fbf"
+      "bytes": 7872,
+      "sha256": "65ace6227439ca2cb56411133f8ce951474ff6a74c3d9f963c5d3294c8b4fbe8"
+    },
+    {
+      "path": "ControlCenter/ui_extensions.py",
+      "bytes": 18458,
+      "sha256": "550f2eee81f8bed94cc5ccbc70392a64516f458d9734e601f90ad628709aa912"
     },
     {
       "path": "Documentation/Chat_Loading_r90.txt",
-      "bytes": 2709,
-      "sha256": "da586b4ac833430af50bb15c8ab88b0f6ec63904ad39241fea3d1396171c6880"
+      "bytes": 2814,
+      "sha256": "ca7156c3fe4f49436ac28cf72f4ce4abf27dc3675eda51a1dc035347cd6df589"
     },
     {
       "path": "Documentation/GLM-VARIANT-SELECTION-r89.json",
@@ -246,6 +286,11 @@
       "path": "Documentation/Native_Streaming_r88.txt",
       "bytes": 5139,
       "sha256": "2ab162ff3e98ce6b780e378fd1374580883ffb8bedfdc23afb8e024b1e324fd1"
+    },
+    {
+      "path": "Documentation/Portable_Models_r95.txt",
+      "bytes": 1321,
+      "sha256": "b46e3aabd061253a27273a92337de7fbd0cd6ad3c4002b841fca85d1318b6f0e"
     },
     {
       "path": "Documentation/Qwen4_r93.txt",
@@ -284,8 +329,8 @@
     },
     {
       "path": "Maintenance/Tests/test_chat_effort_ui.py",
-      "bytes": 13212,
-      "sha256": "b980531b8ed8cd3338ee19142d2544c51ffb6c078fd5adae96b4fca65216f267"
+      "bytes": 13936,
+      "sha256": "6a8f798c36d5f0be9078bd37310e97df1d5fee04ce910bd34cd0b2d90714680b"
     },
     {
       "path": "Maintenance/Tests/test_chat_followups.py",
@@ -314,8 +359,8 @@
     },
     {
       "path": "Maintenance/Tests/test_glm_variants.py",
-      "bytes": 7733,
-      "sha256": "5012ff7be709d75d4ec42d0abaf8676621396ec50ad30e2ea3ab2ba7ee85e8ca"
+      "bytes": 15626,
+      "sha256": "f596b15017e1c7559298f2c368a37f439130a809113efb473717a2d534533079"
     },
     {
       "path": "Maintenance/Tests/test_hardware_preview.py",
@@ -394,8 +439,8 @@
     },
     {
       "path": "Maintenance/Tests/test_tool_protocol.py",
-      "bytes": 9700,
-      "sha256": "4782aea638799b8de8ce45538df00e27d6d299c038e4d06e064f97258e7b2cad"
+      "bytes": 9752,
+      "sha256": "e92093c8fe2dceb31153001d779f26bcdfaa0043cc2a1d0244f7f686ef4dc1a5"
     },
     {
       "path": "Maintenance/Tests/test_tool_protocol_recovery.py",
@@ -416,6 +461,11 @@
       "path": "Maintenance/Tests/test_vulkan_hardware.py",
       "bytes": 723,
       "sha256": "f9eb2575a16e16ca2b31f3652202122b7d2cfed620be20b03207a88f5c3a3919"
+    },
+    {
+      "path": "PortableAI_Master_Instructions_v45.txt",
+      "bytes": 67128,
+      "sha256": "7137f77506b910bb27106fd93035b756435a2faddef685f8e52f4552bca64ce2"
     },
     {
       "path": "Tools/Manage Streaming v2.cmd",
@@ -446,6 +496,11 @@
       "path": "Tools/smoke_chat_handoff.py",
       "bytes": 13873,
       "sha256": "6fb4d7ec76a11b86604348baa19c6fbc5f14b0658ef72a0a0c3153e08af85422"
+    },
+    {
+      "path": "Tools/suite_installer.py",
+      "bytes": 27861,
+      "sha256": "69f6c3b25838ed9a868a2ffb4649344ed316f874c5fc2eab0d7e6ee764cebe43"
     }
   ],
   "validation": {
@@ -455,5 +510,6 @@
     "native_builds": "Windows x64, Linux x64, macOS arm64/x64; GitHub Actions run 47454152582",
     "performance_claims": false,
     "qwen4_physical_target_gpu_tested": false
-  }
+  },
+  "source_coverage_base": "ba5d07a25f6ef127a8954d60192bcdde90064948"
 }

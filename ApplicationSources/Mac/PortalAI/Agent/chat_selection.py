@@ -5,7 +5,7 @@ import runtime_policy as runtime
 TIERS = {
     'fast': {'standard': ('qwen1.7-q8',), 'uncensored': ('qwen1.7-abliterated-q8',)},
     'balanced': {'standard': ('qwen4-q4',), 'uncensored': ('qwen4-abliterated-q4',)},
-    'deep': {'standard': ('qwen27-standard-q4', 'qwen36-moe-q3', 'glm53-flash-iq2xxs'), 'uncensored': ('qwen27-q4', 'qwen27-q5', 'glm53-flash-abliterated-q2xl')},
+    'deep': {'standard': ('qwen27-standard-q4', 'qwen36-moe-q3', 'glm53-flash-standard-iq2xxs', 'glm53-flash-iq2xxs'), 'uncensored': ('qwen27-q4', 'qwen27-q5', 'glm53-flash-abliterated-q2xl')},
 }
 SIZE_LEVELS = ('fast', 'balanced', 'deep', 'moe', 'qwen4', 'glm')
 SIZE_LABELS = {'fast': 'Fast · 1.7B', 'balanced': 'Balanced · 4B', 'deep': 'Deep · 27B',
@@ -14,7 +14,7 @@ SIZE_LABELS = {'fast': 'Fast · 1.7B', 'balanced': 'Balanced · 4B', 'deep': 'De
 
 def size_for_model(selection):
     if selection in ('qwen4-moe-standard-q4', 'qwen4-moe-abliterated-q4'): return 'qwen4'
-    if selection in ('glm53-flash-iq2xxs', 'glm53-flash-abliterated-q2xl'): return 'glm'
+    if selection in ('glm53-flash-standard-iq2xxs', 'glm53-flash-iq2xxs', 'glm53-flash-abliterated-q2xl'): return 'glm'
     if selection == 'qwen36-moe-q3': return 'moe'
     return tier_for_model(selection)
 
@@ -54,8 +54,13 @@ def choice_changes(root, policy, *, level=None, uncensored=None, selection=None)
         level = level or size_for_model(current)
         if level not in SIZE_LEVELS: raise ValueError('Choose a supported chat size before changing its variant.')
         if level == 'glm':
-            preferred = 'glm53-flash-abliterated-q2xl' if variant == 'uncensored' else 'glm53-flash-iq2xxs'
-            candidates = (preferred,) if uncensored is not None else (preferred, 'glm53-flash-abliterated-q2xl', 'glm53-flash-iq2xxs')
+            # Full keeps the legacy ID as an abliterated-selection alias;
+            # Academic still registers its standard model under that ID.
+            standard = ('glm53-flash-standard-iq2xxs', 'glm53-flash-iq2xxs')
+            preferred = ('glm53-flash-abliterated-q2xl',) if variant == 'uncensored' else standard
+            candidates = preferred
+            if uncensored is None:
+                candidates += tuple(m for m in (*standard, 'glm53-flash-abliterated-q2xl') if m not in preferred)
         elif level == 'moe':
             candidates = () if uncensored else ('qwen36-moe-q3',)
         elif level == 'qwen4':
@@ -66,6 +71,7 @@ def choice_changes(root, policy, *, level=None, uncensored=None, selection=None)
     for model_id in candidates:
         model = models.get(model_id)
         if model is None: continue
+        if uncensored is not None and runtime.model_variant(model) != variant: continue
         paths = [model['path']] + ([model['projector']] if model.get('projector') else [])
         if all(runtime.portable_path(Path(root), path).is_file() for path in paths):
             from native_streaming import weight_bytes

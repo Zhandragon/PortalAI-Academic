@@ -1,0 +1,21 @@
+{
+  "application_version": "2026.12.06-Desktop-r95",
+  "source_commits": {
+    "Full": "1128aa7fca94086684af5143c091fc36a2c78b1a",
+    "Academic": "f3f968c7a2717b3b9d7f6a9f8401a0bf0a5b5d8a"
+  },
+  "packaging_source_commits": {
+    "Full": "91ebc32f9b6add13ea9313f7012fb4984fb8ad47",
+    "Academic": "86cd79dc5d86080fbcc4a8803108daeb412e000a"
+  },
+  "promoted_kits": 12,
+  "fresh_reconstructions": 18,
+  "all_reconstructions_match_declared_inventory": true,
+  "prior_installer_catalog_cases_per_edition": 47,
+  "prior_suite_cases_per_edition": 48,
+  "prior_label_downgrade_checks": 14,
+  "prior_deployment_fixture_checks": 11,
+  "new_native_Linux_Mac_or_large_model_inference_claimed": false,
+  "model_weights_or_environments_embedded": false,
+  "publication_verified": false
+}

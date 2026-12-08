@@ -6,7 +6,7 @@ upgrade history. No recipient execution or new runtime acceptance is implied.
 import argparse, ast, copy, hashlib, io, json, math, shutil, subprocess, tarfile
 from pathlib import Path
 
-VERSION='2026.12.05-Desktop-r94'
+VERSION='2026.12.06-Desktop-r95'
 
 def digest(path):
     with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -80,6 +80,8 @@ def build(repo,previous,stage,platform):
     after={r['path']:r for r in inventory}
     for name,row in before.items():
         if name not in updated:assert after[name]['sha256']==row['sha256']
+    source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
+    manifest['source_commit']=source_commit
     manifest['distribution_version']=VERSION
     manifest['supersedes_release']=manifest['release']
     manifest['release']=f'PortalAI-{VERSION}-suite-{edition}-{platform}'
@@ -89,7 +91,7 @@ def build(repo,previous,stage,platform):
         manifest['application'].update(files=len(inventory),payload_bytes=sum(r['bytes'] for r in inventory),payload_sha256=digest(package/'payload.tar.gz'))
     contract=json.loads((package/'upgrade.json').read_text())
     contract['version']=VERSION
-    contract['compatible_versions']=list(dict.fromkeys(contract.get('compatible_versions',[])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92','2026.12.04-Desktop-r93']))
+    contract['compatible_versions']=list(dict.fromkeys(contract.get('compatible_versions',[])+[old,'2026.12.01-Desktop-r88','2026.12.01-Desktop-r89','2026.12.01-Desktop-r90','2026.12.01-Desktop-r91','2026.12.01-Desktop-r92','2026.12.04-Desktop-r93','2026.12.05-Desktop-r94']))
     manifest['upgrade']=contract
     manifest['followup_queue']={'guide':'Documentation/Followup_Queue_r74.md','current_chat_only':True,'maximum_pending':32,'new_dependencies':False}
     manifest['science_examples']={'guide':'Documentation/Science_Examples_r73.md','native_recipient_acceptance':False,'new_dependencies':False,'matching_workspace_sources_included':True,'updated_members':updated}
@@ -133,7 +135,7 @@ def build(repo,previous,stage,platform):
     with tarfile.open(output,'r:gz') as verify:
         for item in verify:
             with verify.extractfile(item) as f:assert hashlib.file_digest(f,'sha256').hexdigest()==digest(package/item.name.split('/',1)[1])
-    report={'version':VERSION,'edition':edition,'platform':platform,'archive':str(output),'sha256':digest(output),'bytes':output.stat().st_size,'previous_sha256':expected,'changed_members':updated,'payload_members':len(inventory),'dependency_pins_unchanged':True,'unmodified_payload_members_verified':True,'native_recipient_execution':False}
+    report={'source_commit':source_commit,'version':VERSION,'edition':edition,'platform':platform,'archive':str(output),'sha256':digest(output),'bytes':output.stat().st_size,'previous_sha256':expected,'changed_members':updated,'payload_members':len(inventory),'dependency_pins_unchanged':True,'unmodified_payload_members_verified':True,'native_recipient_execution':False}
     (stage/'validation.json').write_bytes(encoded(report));(stage/'payload-inventory.json').write_bytes(encoded(inventory));print(json.dumps(report),flush=True)
 
 if __name__=='__main__':

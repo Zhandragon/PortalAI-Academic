@@ -1,3 +1,5 @@
+Historical r90 release note. Current choices and controls: Help > Expert streaming and model loading.
+
 PortalAI r90: model size and loading controls
 
 Chat effort now has five positions: Fast 1.7B, Balanced 4B, Deep 27B,

@@ -92,7 +92,8 @@ class TextToolProtocolTests(unittest.TestCase):
         self.assertIn('not executed', message['content'])
         self.assertIn('actual structured API tool_calls', message['content'])
         self.assertNotIn('example.jpg', message['content'])
-        self.assertIn('Autoedit is an ai_tools.py command', message['content'])
+        self.assertNotIn('autoedit', message['content'].lower())
+        self.assertIn("function's own schema", message['content'])
 
 
 class ReadOnlyFormatRepairBoundaryTests(unittest.TestCase):

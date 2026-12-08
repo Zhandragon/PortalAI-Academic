@@ -179,11 +179,8 @@ class DocumentationPanel:
     def _refill(self):
         keys = filtered_topic_keys(self.search_var.get(), self.category_var.get())
         self.keys = keys
-        self.listbox.delete(0, "end")
-        for key in keys:
-            self.listbox.insert("end", TOPICS[key]["title"])
-        if self.current_topic in keys:
-            self.listbox.selection_set(keys.index(self.current_topic))
+        selected=keys.index(self.current_topic) if self.current_topic in keys else None
+        self.listbox.replace_items([TOPICS[key]["title"] for key in keys], selected)
         self.filter_hint.configure(text=f"{len(keys)} topics · A–Z · Search above" if keys else "No matching topics")
         self.listbox.yview_moveto(0)
 
